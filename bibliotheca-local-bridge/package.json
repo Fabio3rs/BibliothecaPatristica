@@ -1,0 +1,11 @@
+{
+  "name": "bibliotheca-local-bridge-prototype",
+  "version": "0.2.0-local",
+  "private": true,
+  "description": "Protótipo local de OAuth Sign in with ChatGPT para Bibliotheca Patristica",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "bin": { "bibliotheca-bridge": "./src/cli.mjs" },
+  "scripts": { "start": "node src/cli.mjs serve", "test": "node --test test/*.test.mjs" },
+  "license": "MIT"
+}
