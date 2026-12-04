@@ -10,6 +10,7 @@ import sqlite3
 import unicodedata
 import uuid
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -161,6 +162,7 @@ def connect_store(path: Path, *, create: bool) -> sqlite3.Connection | None:
     if create:
         path.parent.mkdir(parents=True, exist_ok=True)
         con = sqlite3.connect(path)
+        con.execute("PRAGMA journal_mode = WAL")
     else:
         con = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
         con.execute("PRAGMA query_only = ON")
@@ -485,6 +487,7 @@ def inventory(
 def run(
     catalog_path: Path, store_path: Path, *, languages: list[str], volume: str | None,
     item_id: str | None, max_api_calls: int, model: str | None,
+    workers: int = 1,
     provider: str = "openai-compatible", base_url: str = "https://api.openai.com/v1",
     api_key_env: str = "OPENAI_API_KEY", timeout: int = 180,
     alphabetical_path: Path = DEFAULT_ALPHABETICAL, general_path: Path = DEFAULT_GENERAL,
@@ -494,6 +497,8 @@ def run(
         raise ValueError("run requires --volume or --item-id")
     if max_api_calls < 0:
         raise ValueError("--max-api-calls must be >= 0")
+    if workers < 1:
+        raise ValueError("--workers must be >= 1")
     catalog = connect_catalog(catalog_path)
     store = connect_store(store_path, create=True)
     assert store is not None
@@ -505,7 +510,60 @@ def run(
     except ValueError:
         legacy_source = str(alphabetical_path)
     counts: Counter[str] = Counter()
+    batch: dict[tuple[str, str, tuple[str, ...]], dict[str, Any]] = {}
+    completed: dict[tuple[str, str, tuple[str, ...]], tuple[dict[str, str], Any, str]] = {}
+
+    def save_result(item: dict[str, Any], missing: list[str], translations: dict[str, str],
+                    usage: Any, api_call_id: str) -> None:
+        for language in missing:
+            append_revision(
+                store, item, language=language, translated_text=translations[language],
+                provider=provider, model=model or "", origin="api",
+                api_call_id=api_call_id, usage=usage,
+            )
+        store.commit()
+        counts["api_languages"] += len(missing)
+
+    def record_failure(item: dict[str, Any], missing: list[str], exc: Exception) -> None:
+        store.rollback()
+        store.execute(
+            """INSERT INTO translation_attempts (
+                item_id,source_hash,context_hash,languages_json,provider,model,state,error,created_at
+            ) VALUES (?,?,?,?,?,?,?,?,?)""",
+            (item["id"], item["source_hash"], item["context_hash"], canonical_json(missing),
+             provider, model, "failed", str(exc)[:2000], now_iso()),
+        )
+        store.commit()
+
+    def flush_batch(executor: ThreadPoolExecutor) -> None:
+        if not batch:
+            return
+        futures = {executor.submit(translate_candidate_worker, group["task"]): (key, group)
+                   for key, group in batch.items()}
+        batch.clear()
+        first_error: Exception | None = None
+        for future in as_completed(futures):
+            key, group = futures[future]
+            try:
+                result = future.result()
+                translations = validate_translation_payload(
+                    dict(result["translations"]), group["missing"])
+                call_id = uuid.uuid4().hex
+                usage = result.get("usage") or None
+                for item in group["items"]:
+                    save_result(item, group["missing"], translations, usage, call_id)
+                completed[key] = (translations, usage, call_id)
+            except Exception as exc:
+                for item in group["items"]:
+                    record_failure(item, group["missing"], exc)
+                if first_error is None:
+                    first_error = exc
+        if first_error is not None:
+            raise first_error
+
+    executor: ThreadPoolExecutor | None = None
     try:
+        executor = ThreadPoolExecutor(max_workers=workers) if workers > 1 else None
         for row in iter_items(catalog, volume=volume, item_id=item_id):
             item = occurrence(row, root=root)
             counts["scanned_occurrences"] += 1
@@ -531,7 +589,17 @@ def run(
             if reused:
                 store.commit()
             missing = [language for language in missing if language not in reused]
-            if not missing or counts["api_calls"] >= max_api_calls:
+            if not missing:
+                continue
+            key = (item["source_hash"], item["context_hash"], tuple(missing))
+            if executor is not None and key in completed:
+                translations, usage, call_id = completed[key]
+                save_result(item, missing, translations, usage, call_id)
+                continue
+            if executor is not None and key in batch:
+                batch[key]["items"].append(item)
+                continue
+            if counts["api_calls"] >= max_api_calls:
                 continue
             if not model:
                 raise ValueError("--model is required when API calls are allowed")
@@ -553,32 +621,25 @@ def run(
                 "tools_enabled": False,
             }
             counts["api_calls"] += 1
+            if executor is not None:
+                batch[key] = {"task": task, "items": [item], "missing": missing}
+                if len(batch) >= workers:
+                    flush_batch(executor)
+                continue
             try:
                 result = translate_candidate_worker(task)
                 translations = validate_translation_payload(dict(result["translations"]), missing)
-                api_call_id = uuid.uuid4().hex
-                for language, translated in translations.items():
-                    append_revision(
-                        store, item, language=language, translated_text=translated,
-                        provider=provider, model=model, origin="api",
-                        api_call_id=api_call_id,
-                        usage=result.get("usage") or None,
-                    )
-                store.commit()
-                counts["api_languages"] += len(translations)
+                save_result(item, missing, translations, result.get("usage") or None,
+                            uuid.uuid4().hex)
             except Exception as exc:
-                store.rollback()
-                store.execute(
-                    """INSERT INTO translation_attempts (
-                        item_id,source_hash,context_hash,languages_json,provider,model,state,error,created_at
-                    ) VALUES (?,?,?,?,?,?,?,?,?)""",
-                    (item["id"], item["source_hash"], item["context_hash"], canonical_json(missing),
-                     provider, model, "failed", str(exc)[:2000], now_iso()),
-                )
-                store.commit()
+                record_failure(item, missing, exc)
                 raise
+        if executor is not None:
+            flush_batch(executor)
         return {"volume": volume, "item_id": item_id, **dict(counts)}
     finally:
+        if executor is not None:
+            executor.shutdown(wait=True)
         catalog.close()
         store.close()
         if alpha is not None:

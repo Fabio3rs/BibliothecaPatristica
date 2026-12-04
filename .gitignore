@@ -90,3 +90,7 @@ data/playgrounds/kg_extractor_playground*
 # Selective OCR reprocessing plans, per-volume logs and execution locks.
 .work/ocr_reprocess_current/
 .work/ocr_reprocess_locks/
+
+# Local onomastic vectors (generated; can be several GB).
+data/index_catalog/onomastic_vectors.sqlite*
+.goal-checklist.md

@@ -34,6 +34,8 @@ def parse_args() -> argparse.Namespace:
             command.add_argument("--out", type=Path, help="Optional JSONL report of pending occurrences")
         elif name == "run":
             command.add_argument("--max-api-calls", type=int, required=True)
+            command.add_argument("--workers", type=int, default=1,
+                                 help="Concurrent API requests within one volume (default: 1)")
             command.add_argument("--provider", default="openai-compatible")
             command.add_argument("--model")
             command.add_argument("--base-url", default="https://api.openai.com/v1")
@@ -72,6 +74,7 @@ def main() -> int:
                 result = run(args.catalog, args.store, languages=languages,
                              volume=args.volume, item_id=args.item_id,
                              max_api_calls=args.max_api_calls, model=args.model,
+                             workers=args.workers,
                              provider=args.provider, base_url=args.base_url,
                              api_key_env=args.api_key_env, timeout=args.timeout,
                              alphabetical_path=args.alphabetical_db,

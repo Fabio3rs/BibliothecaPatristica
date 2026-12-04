@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -220,6 +221,80 @@ def test_api_budget_and_store_survive_catalog_rebuild(
     rebuilt = make_catalog(tmp_path, rows)
     assert rebuilt == catalog
     assert pipeline.inventory(rebuilt, store, languages=["en"], root=tmp_path)["by_language"]["en"] == {"valid": 1, "missing": 1}
+
+
+def test_parallel_run_deduplicates_only_identical_context_and_resumes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    source = make_source(tmp_path, "PG003", "page.txt")
+    other = make_source(tmp_path, "PG003", "other.txt")
+    catalog = make_catalog(tmp_path, [
+        ("a", "PG003", "INDEX RERUM", "De gratia", str(source)),
+        ("b", "PG003", "INDEX RERUM", "De gratia", str(source)),
+        ("c", "PG003", "INDEX RERUM", "De gratia", str(other)),
+    ])
+    store = tmp_path / "translations.sqlite"
+    barrier = threading.Barrier(2, timeout=5)
+    calls: list[str] = []
+    lock = threading.Lock()
+
+    def fake_worker(task: dict) -> dict:
+        with lock:
+            calls.append(task["catalog_context"]["source_page"])
+        barrier.wait()
+        return {"translations": {"en": "On grace", "fr": "Sur la grâce"},
+                "usage": [{"total_tokens": 9}]}
+
+    monkeypatch.setattr(pipeline, "translate_candidate_worker", fake_worker)
+    monkeypatch.setenv("TRANSLATION_TEST_KEY", "fixture-key")
+    kwargs = dict(languages=["en", "fr"], volume="PG003", item_id=None,
+                  max_api_calls=2, model="fixture-model", workers=2,
+                  api_key_env="TRANSLATION_TEST_KEY",
+                  alphabetical_path=tmp_path / "none.db",
+                  general_path=tmp_path / "none2.db", root=tmp_path)
+    result = pipeline.run(catalog, store, **kwargs)
+    assert result["api_calls"] == 2
+    assert result["api_languages"] == 6
+    assert len(calls) == 2
+    assert len(set(calls)) == 2
+    with pipeline.connect_store(store, create=False) as con:
+        assert con.execute("SELECT COUNT(*) FROM translation_revisions").fetchone()[0] == 6
+        assert con.execute("SELECT COUNT(DISTINCT api_call_id) FROM translation_revisions").fetchone()[0] == 2
+    assert pipeline.run(catalog, store, **kwargs).get("api_calls", 0) == 0
+    assert len(calls) == 2
+
+
+def test_parallel_failure_preserves_successful_results(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    a = make_source(tmp_path, "PG003", "a.txt")
+    b = make_source(tmp_path, "PG003", "b.txt")
+    catalog = make_catalog(tmp_path, [
+        ("a", "PG003", "INDEX RERUM", "De gratia", str(a)),
+        ("b", "PG003", "INDEX RERUM", "De pace", str(b)),
+    ])
+    store = tmp_path / "translations.sqlite"
+    failed = True
+
+    def fake_worker(task: dict) -> dict:
+        if task["source_text"] == "De pace" and failed:
+            raise RuntimeError("fixture failure")
+        return {"translations": {"en": task["source_text"] + " translated"}}
+
+    monkeypatch.setattr(pipeline, "translate_candidate_worker", fake_worker)
+    monkeypatch.setenv("TRANSLATION_TEST_KEY", "fixture-key")
+    kwargs = dict(languages=["en"], volume="PG003", item_id=None,
+                  max_api_calls=2, model="fixture-model", workers=2,
+                  api_key_env="TRANSLATION_TEST_KEY",
+                  alphabetical_path=tmp_path / "none.db",
+                  general_path=tmp_path / "none2.db", root=tmp_path)
+    with pytest.raises(RuntimeError, match="fixture failure"):
+        pipeline.run(catalog, store, **kwargs)
+    with pipeline.connect_store(store, create=False) as con:
+        assert con.execute("SELECT COUNT(*) FROM translation_revisions").fetchone()[0] == 1
+        assert con.execute("SELECT COUNT(*) FROM translation_attempts").fetchone()[0] == 1
+    failed = False
+    assert pipeline.run(catalog, store, **kwargs)["api_calls"] == 1
 
 
 def test_context_change_and_review_preserve_revisions(tmp_path: Path) -> None:
