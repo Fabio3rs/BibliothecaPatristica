@@ -30,10 +30,8 @@ export const it: BaseTranslations = {
 
   // ─── Disclaimer (avviso editoriale sui modelli) ───────────────────────────
   disclaimerTitle: 'Informazioni sulle trascrizioni e sulle risorse automatiche',
-  disclaimerLine1:
-    'Le pagine sono state trascritte automaticamente dalle immagini e sottoposte a controlli di struttura e concordanza. Possono comunque contenere errori.',
-  disclaimerLine2:
-    'Riassunti, parole chiave e informazioni di supporto sono stati generati da queste trascrizioni, soprattutto in portoghese brasiliano, per facilitare la scoperta.',
+  disclaimerLine1: "Le trascrizioni sono automatiche e possono contenere errori.",
+  disclaimerLine2: "Il progetto è stato sviluppato con sistemi automatizzati, tra cui modelli linguistici. Il materiale pubblicato non è stato sottoposto a revisione da parte di specialisti.",
   disclaimerLine3:
     'Per la ricerca accademica o le citazioni, verifica la trascrizione e, quando possibile, l’immagine digitalizzata della pagina.',
   disclaimerDataLang:
@@ -41,7 +39,7 @@ export const it: BaseTranslations = {
   disclaimerAriaLabel: 'Nota sulla produzione e sull’affidabilità del materiale',
 
   // ─── Footer ────────────────────────────────────────────────────────────────
-  footerLeft: 'Progetto collaborativo • <a href="https://github.com/Fabio3rs/BibliothecaPatristica" target="_blank" rel="noopener noreferrer">codice aperto</a>',
+  footerLeft: "Progetto indipendente • <a href=\"https://github.com/Fabio3rs/BibliothecaPatristica\" target=\"_blank\" rel=\"noopener noreferrer\">codice sorgente aperto</a>",
   footerRight: 'GitHub Pages',
 
   // ─── Pagina iniziale (index) ───────────────────────────────────────────────
@@ -81,13 +79,13 @@ export const it: BaseTranslations = {
 
   // ─── Informazioni generali ────────────────────────────────────────────────
   aboutTitle: "Che cos'è la Bibliotheca Patristica?",
-  aboutP1: "Per i cattolici e gli studiosi che desiderano approfondire la propria fede, entrare nel mondo della Patristica e della Patrologia è come scoprire le radici profonde dell'albero che oggi ci nutre con i frutti della dottrina cristiana. Il progetto <strong>Bibliotheca Patristica</strong> nasce con l'obiettivo di facilitare questo recupero storico, intellettuale e spirituale, rendendo più accessibile il tesoro della Tradizione.",
-  aboutP2: "Anche se i termini sono spesso usati come sinonimi nella lingua comune, esiste una distinzione tecnica importante tra queste due aree di studio. La <strong>Patristica</strong> si dedica al pensiero e alla teologia dei Padri della Chiesa, concentrandosi sul ricchissimo contenuto dottrinale e filosofico che essi produssero. La <strong>Patrologia</strong>, invece, si occupa della storia e della letteratura di questi autori, indagandone le biografie, il contesto storico in cui vissero e l'autenticità dei loro preziosi scritti.",
+  aboutP1: "La Bibliotheca Patristica raccoglie gli scritti dei Padri della Chiesa per la lettura e lo studio.",
+  aboutP2: "La <strong>patristica</strong> studia il pensiero e la teologia dei Padri della Chiesa. La <strong>patrologia</strong> ne studia le vite, il contesto storico e la paternità degli scritti.",
   aboutP3: "Ma, in fondo, chi sono i cosiddetti «Padri della Chiesa»? Sono i grandi leader, pastori e teologi cristiani vissuti tra il I e l'VIII secolo d.C. Perché un autore riceva questo titolo da parte della Chiesa, deve soddisfare quattro criteri fondamentali: l'<em>antichità</em> (aver vissuto nell'epoca della Chiesa primitiva), la <em>santità di vita</em> (una testimonianza esemplare secondo il Vangelo), l'<em>ortodossia</em> (aver insegnato in piena comunione con la fede cattolica) e, infine, l'<em>approvazione ecclesiastica</em> (il riconoscimento ufficiale del suo lascito).",
-  aboutP4: "Lo studio di queste opere va ben oltre la curiosità storica; è una necessità per la solidità della fede. Fu proprio in questo periodo formativo che dottrine centrali del cristianesimo, come il mistero della Santissima Trinità e la divinità di Cristo, vennero definite e difese con forza contro le eresie del tempo. Inoltre, i primi Padri — detti «Apostolici» — furono discepoli diretti degli Apostoli o vissero a stretto contatto con persone vicine a loro. Bere a questa fonte è il modo più vicino per arrivare alla purezza e al fervore del cristianesimo delle origini.",
-  aboutP5: "Questi primi maestri ci hanno anche lasciato la chiave per la corretta interpretazione della Bibbia, insegnandoci a leggere le Sacre Scritture non in modo isolato, ma sempre illuminate dalla Tradizione. Sorprendentemente, molte delle sfide che affrontiamo nel mondo moderno — dalle crisi di fede agli attacchi alla moralità — erano già state affrontate con brillantezza da questi autori secoli fa.",
+  aboutP4: "Questi scritti aiutano a capire come i primi cristiani formularono dottrine come la Trinità e la divinità di Cristo.",
+  aboutP5: "Le opere mostrano anche come i Padri leggevano le Scritture alla luce della tradizione cristiana.",
   aboutP6: "In questa biblioteca, il lettore è invitato a incontrare giganti della nostra fede. Troverà echi di menti come sant'Agostino, il «Dottore della Grazia», la cui opera è essenziale per comprendere il peccato originale e l'amore di Dio; sant'Ireneo di Lione, instancabile difensore dell'unità della fede contro il gnosticismo; sant'Ignazio di Antiochia, discepolo dell'apostolo san Giovanni, le cui lettere rivelano la struttura della Chiesa già nel II secolo; e san Girolamo, il monumentale traduttore della Bibbia in latino (la Vulgata).",
-  aboutP7: "La <strong>Bibliotheca Patristica</strong> è un progetto <strong>open source</strong>, frutto di uno sforzo collaborativo per preservare e diffondere questo lascito. Puoi accedere al codice sorgente, segnalare problemi o contribuire al suo sviluppo nel nostro repository su <a href=\"https://github.com/Fabio3rs/BibliothecaPatristica\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.",
+  aboutP7: "La Bibliotheca Patristica è un progetto open source. Se trovi un problema, segnalalo o proponi una correzione su <a href=\"https://github.com/Fabio3rs/BibliothecaPatristica\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.",
 
   statVolumes: 'Volumi disponibili',
   statSeries: '3 serie',
@@ -109,8 +107,7 @@ export const it: BaseTranslations = {
   statsLoadError: 'Statistiche non caricate:',
 
   // ─── Personas ──────────────────────────────────────────────────────────────
-  aboutP8:
-    'Importante: la maggior parte della raccolta resta nelle lingue originali — greco, latino, siriaco, copto e altre lingue orientali. I <strong>riassunti, le parole chiave e le informazioni di supporto in portoghese sono stati prodotti automaticamente</strong> per facilitare la scoperta; non sostituiscono la lettura e la verifica della pagina.',
+  aboutP8: "La maggior parte dei testi è nelle lingue originali, tra cui greco, latino, siriaco e copto.",
   methodologyTitle: 'Come è stato preparato il materiale',
   methodologyIntro: 'Ogni risorsa mostrata nel sito nasce da una fase diversa. Conoscerne l’origine aiuta a scegliere cosa consultare e cosa verificare.',
   methodologyOcrTitle: '1. Trascrizione strutturata',
@@ -397,7 +394,7 @@ export const it: BaseTranslations = {
   scriptureIndexResults: 'risultati',
   scriptureIndexBooks: 'libri',
   scriptureIndexCompressedBytes: 'byte compressi',
-  scriptureIndexBrowseKicker: 'Uno shard per libro',
+  scriptureIndexBrowseKicker: "Esplora l’indice",
   scriptureIndexPagesShort: 'pagine',
   scriptureIndexPageShort: 'pagina',
   scriptureIndexResultsKicker: 'Riferimenti trovati',
@@ -414,7 +411,7 @@ export const it: BaseTranslations = {
   scriptureIndexNoResults: 'Nessun riferimento trovato',
   scriptureIndexNoResultsHint: 'Prova solo capitolo e versetto oppure modifica il tipo di evidenza.',
   scriptureIndexUnavailable: 'L’indice delle Scritture non è disponibile.',
-  scriptureIndexUnavailableHint: 'Impossibile caricare il manifesto o lo shard di questo libro.',
+  scriptureIndexUnavailableHint: "Impossibile caricare i riferimenti. Riprova.",
   scriptureIndexChooseBookHint: 'Seleziona un libro biblico per iniziare la ricerca.',
   scriptureReferenceTitle: '{reference} — tutte le pagine',
   scriptureReferenceSubtitle: 'Elenco completo delle {total} pagine associate a {reference} nell’indice combinato OCR e keyword.',

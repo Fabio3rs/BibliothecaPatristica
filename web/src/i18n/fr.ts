@@ -28,17 +28,15 @@ export const fr: Translations = {
   langSwitchFr: 'Français',
 
   disclaimerTitle: 'À propos des transcriptions et des ressources automatiques',
-  disclaimerLine1:
-    'Les pages ont été transcrites automatiquement à partir des images et soumises à des contrôles de structure et de concordance. Elles peuvent néanmoins contenir des erreurs.',
-  disclaimerLine2:
-    'Les résumés, mots-clés et informations complémentaires ont été produits à partir de ces transcriptions, principalement en portugais du Brésil, afin de faciliter la découverte.',
+  disclaimerLine1: "Les transcriptions sont automatiques et peuvent contenir des erreurs.",
+  disclaimerLine2: "Le projet a été développé à l’aide de systèmes automatisés, dont des modèles de langage. Le contenu publié n’a pas été relu par des spécialistes.",
   disclaimerLine3:
     'Pour la recherche universitaire ou la citation, vérifiez la transcription et, si possible, l’image numérisée de la page.',
   disclaimerDataLang:
     '🌐 Le résumé canonique est produit en portugais du Brésil. Une traduction française est affichée lorsqu’elle est disponible ; sinon, le texte portugais reste visible.',
   disclaimerAriaLabel: 'Note sur la production et la fiabilité du contenu',
 
-  footerLeft: 'Projet collaboratif • <a href="https://github.com/Fabio3rs/BibliothecaPatristica" target="_blank" rel="noopener noreferrer">code source ouvert</a>',
+  footerLeft: "Projet indépendant • <a href=\"https://github.com/Fabio3rs/BibliothecaPatristica\" target=\"_blank\" rel=\"noopener noreferrer\">code source ouvert</a>",
   footerRight: 'GitHub Pages',
 
   homeTitle: 'Bibliotheca Patristica Digital',
@@ -76,13 +74,13 @@ export const fr: Translations = {
   homeCollectionExplore: 'Explorer',
 
   aboutTitle: 'Qu’est-ce que la Bibliotheca Patristica ?',
-  aboutP1: 'Pour celles et ceux qui souhaitent approfondir leur compréhension de la foi chrétienne, entrer dans le monde de la patristique et de la patrologie revient à découvrir les racines profondes de l’arbre qui nous nourrit aujourd’hui des fruits de la doctrine chrétienne. Le projet <strong>Bibliotheca Patristica</strong> est né pour faciliter cette redécouverte historique, intellectuelle et spirituelle et rendre le trésor de la Tradition plus accessible.',
-  aboutP2: 'Bien que ces termes soient souvent employés comme synonymes, une distinction technique importante sépare ces deux domaines. La <strong>patristique</strong> étudie la pensée et la théologie des Pères de l’Église ainsi que leur riche production doctrinale et philosophique. La <strong>patrologie</strong> s’intéresse davantage à l’histoire et à la littérature de ces auteurs : leurs biographies, leur contexte historique et l’authenticité de leurs écrits.',
+  aboutP1: "La Bibliotheca Patristica réunit les écrits des Pères de l’Église pour la lecture et la recherche.",
+  aboutP2: "La <strong>patristique</strong> étudie la pensée et la théologie des Pères de l’Église. La <strong>patrologie</strong> étudie leur vie, leur contexte historique et l’attribution de leurs écrits.",
   aboutP3: 'Mais qui sont les « Pères de l’Église » ? Ce sont les grands responsables, pasteurs et théologiens chrétiens qui vécurent entre le Ier et le VIIIe siècle. Pour recevoir ce titre, un auteur doit répondre à quatre critères fondamentaux : l’<em>antiquité</em>, la <em>sainteté de vie</em>, l’<em>orthodoxie</em> de son enseignement et enfin l’<em>approbation ecclésiastique</em>, c’est-à-dire la reconnaissance officielle de son héritage.',
-  aboutP4: 'L’étude de ces œuvres dépasse largement la curiosité historique : elle contribue à la solidité de la foi. C’est précisément durant cette période fondatrice que des doctrines centrales du christianisme, comme le mystère de la Sainte Trinité et la divinité du Christ, furent définies et défendues contre les hérésies de l’époque. Les premiers Pères, dits « apostoliques », furent en outre des disciples directs des Apôtres ou vécurent auprès de leurs proches.',
-  aboutP5: 'Ces premiers maîtres nous ont également transmis une clé d’interprétation de la Bible : lire les Saintes Écritures non pas isolément, mais à la lumière de la Tradition. De nombreux défis du monde moderne, des crises de foi aux questions morales, avaient déjà reçu des réponses remarquables chez ces auteurs il y a plusieurs siècles.',
+  aboutP4: "Ces écrits aident à comprendre comment les premiers chrétiens ont formulé des doctrines comme la Trinité et la divinité du Christ.",
+  aboutP5: "Ces œuvres montrent aussi comment les Pères lisaient les Écritures à la lumière de la tradition chrétienne.",
   aboutP6: 'Dans cette bibliothèque, le lecteur est invité à rencontrer des figures majeures de la foi : saint Augustin, le « Docteur de la Grâce » ; saint Irénée de Lyon, défenseur infatigable de l’unité de la foi contre le gnosticisme ; saint Ignace d’Antioche, dont les lettres témoignent de l’organisation de l’Église dès le IIe siècle ; et saint Jérôme, le grand traducteur de la Bible en latin, la Vulgate.',
-  aboutP7: 'La <strong>Bibliotheca Patristica</strong> est un projet <strong>à code source ouvert</strong>, issu d’un effort collaboratif pour préserver et diffuser cet héritage. Vous pouvez consulter le code, signaler un problème ou contribuer au développement sur notre dépôt <a href="https://github.com/Fabio3rs/BibliothecaPatristica" target="_blank" rel="noopener noreferrer">GitHub</a>.',
+  aboutP7: "La Bibliotheca Patristica est un projet à code source ouvert. Si vous constatez un problème, signalez-le ou proposez une correction sur <a href=\"https://github.com/Fabio3rs/BibliothecaPatristica\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.",
 
   statVolumes: 'Volumes disponibles',
   statSeries: '3 séries',
@@ -100,7 +98,7 @@ export const fr: Translations = {
   tagCloudError: 'Impossible de charger les mots-clés.',
   statsLoadError: 'Statistiques non chargées :',
 
-  aboutP8: 'Important : la majeure partie de la collection est dans ses langues d’origine — grec, latin, syriaque, copte et autres langues orientales. Les <strong>résumés, mots-clés et informations complémentaires en portugais ont été produits automatiquement</strong> pour faciliter la découverte ; ils ne remplacent pas la lecture et la vérification de la page.',
+  aboutP8: "La plupart des textes sont dans leurs langues d’origine, dont le grec, le latin, le syriaque et le copte.",
   methodologyTitle: 'Comment le contenu a été préparé',
   methodologyIntro: 'Chaque ressource visible sur le site provient d’une étape différente. Connaître son origine aide à choisir ce qu’il faut consulter et vérifier.',
   methodologyOcrTitle: '1. Transcription structurée',
@@ -372,7 +370,7 @@ export const fr: Translations = {
   scriptureIndexResults: 'résultats',
   scriptureIndexBooks: 'livres',
   scriptureIndexCompressedBytes: 'octets compressés',
-  scriptureIndexBrowseKicker: 'Un shard par livre',
+  scriptureIndexBrowseKicker: "Explorer l’index",
   scriptureIndexPagesShort: 'pages',
   scriptureIndexPageShort: 'page',
   scriptureIndexResultsKicker: 'Références trouvées',
@@ -389,7 +387,7 @@ export const fr: Translations = {
   scriptureIndexNoResults: 'Aucune référence trouvée',
   scriptureIndexNoResultsHint: 'Essayez uniquement le chapitre et le verset, ou changez le type de preuve.',
   scriptureIndexUnavailable: 'L’index des Écritures est indisponible.',
-  scriptureIndexUnavailableHint: 'Impossible de charger le manifeste ou le shard de ce livre.',
+  scriptureIndexUnavailableHint: "Impossible de charger les références. Réessayez.",
   scriptureIndexChooseBookHint: 'Sélectionnez un livre biblique pour lancer la recherche.',
   scriptureReferenceTitle: '{reference} — toutes les pages',
   scriptureReferenceSubtitle: 'Liste complète des {total} pages associées à {reference} dans l’index combiné OCR et mots-clés.',

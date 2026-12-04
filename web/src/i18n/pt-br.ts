@@ -36,10 +36,8 @@ export const ptBR: Record<string, any> = {
 
   // ─── Disclaimer (aviso editorial sobre modelos) ───────────────────────────
   disclaimerTitle: 'Sobre as transcrições e recursos automáticos',
-  disclaimerLine1:
-    'As páginas foram transcritas automaticamente a partir das imagens e passaram por verificações de estrutura e concordância. Mesmo assim, podem conter erros.',
-  disclaimerLine2:
-    'As sínteses, palavras-chave e informações auxiliares foram geradas a partir dessas transcrições, principalmente em português do Brasil, para facilitar a descoberta.',
+  disclaimerLine1: "As transcrições são automáticas e podem conter erros.",
+  disclaimerLine2: "O projeto foi desenvolvido com sistemas automatizados, incluindo modelos de linguagem. O material publicado não passou por revisão de especialistas.",
   disclaimerLine3:
     'Para pesquisa acadêmica ou citação, confira a transcrição e, sempre que possível, a imagem digitalizada da página.',
   /** Aviso específico: dados gerados em PT-BR mesmo com UI em outro idioma */
@@ -48,7 +46,7 @@ export const ptBR: Record<string, any> = {
   disclaimerAriaLabel: 'Nota sobre a produção e a confiabilidade do material',
 
   // ─── Footer ────────────────────────────────────────────────────────────────
-  footerLeft: 'Projeto colaborativo • <a href="https://github.com/Fabio3rs/BibliothecaPatristica" target="_blank" rel="noopener noreferrer">código aberto</a>',
+  footerLeft: "Projeto independente • <a href=\"https://github.com/Fabio3rs/BibliothecaPatristica\" target=\"_blank\" rel=\"noopener noreferrer\">código aberto</a>",
   footerRight: 'GitHub Pages',
 
   // ─── Página inicial (index) ────────────────────────────────────────────────
@@ -88,13 +86,13 @@ export const ptBR: Record<string, any> = {
 
   // ─── Sobre (about section) ────────────────────────────────────────────────
   aboutTitle: 'O que é a Bibliotheca Patristica?',
-  aboutP1: 'Para os católicos e estudiosos que desejam aprofundar sua fé, adentrar o universo da Patrística e da Patrologia é como descobrir as raízes profundas da árvore que hoje nos nutre com os frutos da doutrina cristã. O projeto <strong>Bibliotheca Patristica</strong> nasce com o intuito de facilitar esse resgate histórico, intelectual e espiritual, tornando o tesouro da Tradição mais acessível.',
-  aboutP2: 'Embora os termos sejam frequentemente usados como sinônimos no dia a dia, existe uma distinção técnica importante entre essas duas áreas de estudo. A <strong>Patrística</strong> dedica-se ao pensamento e à teologia dos Padres da Igreja, debruçando-se sobre o riquíssimo conteúdo doutrinal e filosófico que eles produziram. Já a <strong>Patrologia</strong> volta-se para a história e a literatura desses autores, investigando suas biografias, o contexto histórico em que viveram e a autenticidade de seus preciosos escritos.',
+  aboutP1: "A Bibliotheca Patristica reúne textos dos Padres da Igreja para consulta e estudo.",
+  aboutP2: "A <strong>Patrística</strong> estuda o pensamento e a teologia dos Padres da Igreja. A <strong>Patrologia</strong> estuda suas vidas, o contexto histórico e a autoria de seus escritos.",
   aboutP3: 'Mas, afinal, quem são os chamados "Padres da Igreja"? Trata-se dos grandes líderes, pastores e teólogos cristãos que viveram entre os séculos I e VIII d.C. Para que um autor receba esse título pela Igreja, ele deve preencher quatro critérios fundamentais: a <em>antiguidade</em> (ter vivido na era da Igreja primitiva), a <em>santidade de vida</em> (um testemunho exemplar segundo o Evangelho), a <em>ortodoxia</em> (ter ensinado em plena comunhão com a fé católica) e, por fim, a <em>aprovação eclesiástica</em> (o reconhecimento oficial de seu legado).',
-  aboutP4: 'O estudo dessas obras vai muito além da curiosidade histórica; é uma necessidade para a solidez da fé. Foi exatamente nesse período formativo que doutrinas centrais do cristianismo, como o mistério da Santíssima Trindade e a divindade de Cristo, foram definidas e arduamente defendidas contra as heresias da época. Além disso, os primeiros Padres — conhecidos como "Apostólicos" — foram discípulos diretos dos Apóstolos ou conviveram com pessoas próximas a eles. Beber dessa fonte é o mais perto que podemos chegar da pureza e do fervor do cristianismo em seus primórdios.',
-  aboutP5: 'Esses primeiros mestres também nos legaram a chave para a correta interpretação da Bíblia, ensinando-nos a ler as Sagradas Escrituras não de maneira isolada, mas sempre iluminadas pela Tradição. Surpreendentemente, muitos dos desafios que enfrentamos no mundo moderno — desde crises de fé até ataques à moralidade — já foram respondidos com brilhantismo por esses autores há séculos.',
+  aboutP4: "Esses escritos ajudam a entender como os primeiros cristãos formularam doutrinas como a Trindade e a divindade de Cristo.",
+  aboutP5: "As obras também mostram como os Padres liam as Escrituras à luz da Tradição cristã.",
   aboutP6: 'Nesta biblioteca, o leitor é convidado a ter contato com gigantes da nossa fé. Encontrará ecos de mentes como Santo Agostinho, o "Doutor da Graça", cuja obra é essencial para compreender o pecado original e o amor de Deus; Santo Irineu de Lião, um incansável defensor da unidade da fé contra o gnosticismo; Santo Inácio de Antioquia, aluno do apóstolo São João, cujas cartas revelam a estrutura da Igreja já no século II; e São Jerônimo, o monumental tradutor da Bíblia para o latim (a Vulgata).',
-  aboutP7: 'A <strong>Bibliotheca Patristica</strong> é um projeto de <strong>código aberto</strong>, fruto de um esforço colaborativo para preservar e difundir este legado. Você pode acessar o código-fonte, reportar problemas ou contribuir para o seu desenvolvimento em nosso repositório no <a href="https://github.com/Fabio3rs/BibliothecaPatristica" target="_blank" rel="noopener noreferrer">GitHub</a>.',
+  aboutP7: "A Bibliotheca Patristica é um projeto de código aberto. Se encontrar um problema, relate-o ou sugira uma correção no <a href=\"https://github.com/Fabio3rs/BibliothecaPatristica\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.",
 
   statVolumes: 'Volumes Disponíveis',
   statSeries: '3 Séries',
@@ -116,8 +114,7 @@ export const ptBR: Record<string, any> = {
   statsLoadError: 'Stats não carregadas:',
 
   // ─── Personas ──────────────────────────────────────────────────────────────
-  aboutP8:
-    'Importante: a maior parte do acervo está em seus idiomas originais — grego, latim, siríaco, copta e outras línguas orientais. As <strong>sínteses, palavras-chave e informações auxiliares em português foram produzidas automaticamente</strong> para facilitar a descoberta; elas não substituem a leitura e a conferência da página.',
+  aboutP8: "A maioria dos textos está nas línguas originais, entre elas o grego, o latim, o siríaco e o copta.",
   methodologyTitle: 'Como o material foi preparado',
   methodologyIntro: 'Cada recurso visível no site nasce em uma etapa diferente. Saber a origem ajuda a escolher o que consultar e o que conferir.',
   methodologyOcrTitle: '1. Transcrição estruturada',
@@ -404,7 +401,7 @@ export const ptBR: Record<string, any> = {
   scriptureIndexResults: 'resultados',
   scriptureIndexBooks: 'livros',
   scriptureIndexCompressedBytes: 'bytes comprimidos',
-  scriptureIndexBrowseKicker: 'Um shard por livro',
+  scriptureIndexBrowseKicker: "Explorar o índice",
   scriptureIndexPagesShort: 'páginas',
   scriptureIndexPageShort: 'página',
   scriptureIndexResultsKicker: 'Referências encontradas',
@@ -421,7 +418,7 @@ export const ptBR: Record<string, any> = {
   scriptureIndexNoResults: 'Nenhuma referência encontrada',
   scriptureIndexNoResultsHint: 'Tente somente o capítulo e o versículo, ou altere o tipo de evidência.',
   scriptureIndexUnavailable: 'O índice das Escrituras está indisponível.',
-  scriptureIndexUnavailableHint: 'Não foi possível carregar o manifesto ou o shard deste livro.',
+  scriptureIndexUnavailableHint: "Não foi possível carregar as referências. Tente novamente.",
   scriptureIndexChooseBookHint: 'Selecione um livro bíblico para iniciar a pesquisa.',
   scriptureReferenceTitle: '{reference} — todas as páginas',
   scriptureReferenceSubtitle: 'Lista completa das {total} páginas associadas a {reference} no índice combinado de OCR e keywords.',

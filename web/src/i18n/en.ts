@@ -31,10 +31,8 @@ export const en: Translations = {
 
   // ─── Disclaimer (editorial notice about models) ───────────────────────────
   disclaimerTitle: 'About transcriptions and automatic resources',
-  disclaimerLine1:
-    'Pages were transcribed automatically from images and passed structural and agreement checks. They may still contain errors.',
-  disclaimerLine2:
-    'Summaries, keywords, and supporting information were generated from those transcriptions, mainly in Brazilian Portuguese, to aid discovery.',
+  disclaimerLine1: "Transcriptions are generated automatically and may contain errors.",
+  disclaimerLine2: "The project was developed using automated systems, including language models. The published material has not been reviewed by specialists.",
   disclaimerLine3:
     'For academic research or citation, check the transcription and, whenever possible, the digitized page image.',
   disclaimerDataLang:
@@ -42,7 +40,7 @@ export const en: Translations = {
   disclaimerAriaLabel: 'Note about how the material was produced and its reliability',
 
   // ─── Footer ────────────────────────────────────────────────────────────────
-  footerLeft: 'Collaborative project • <a href="https://github.com/Fabio3rs/BibliothecaPatristica" target="_blank" rel="noopener noreferrer">open source</a>',
+  footerLeft: "Independent project • <a href=\"https://github.com/Fabio3rs/BibliothecaPatristica\" target=\"_blank\" rel=\"noopener noreferrer\">open source</a>",
   footerRight: 'GitHub Pages',
 
   // ─── Home page (index) ─────────────────────────────────────────────────────
@@ -82,13 +80,13 @@ export const en: Translations = {
 
   // ─── About (about section) ─────────────────────────────────────────────────
   aboutTitle: 'What is Bibliotheca Patristica?',
-  aboutP1: 'For those who wish to deepen their understanding of the Christian faith, entering the world of Patristics and Patrology is like discovering the deep roots of the tree that nourishes us today with the fruits of Christian doctrine. The <strong>Bibliotheca Patristica</strong> project was born with the aim of facilitating this historical, intellectual, and spiritual recovery, making the treasure of Tradition more accessible.',
-  aboutP2: 'Although the terms are often used synonymously, there is an important technical distinction between these two areas of study. <strong>Patristics</strong> is dedicated to the thought and theology of the Church Fathers, focusing on the rich doctrinal and philosophical content they produced. <strong>Patrology</strong>, on the other hand, focuses on the history and literature of these authors, investigating their biographies, the historical context in which they lived, and the authenticity of their writings.',
+  aboutP1: "Bibliotheca Patristica brings together writings of the Church Fathers for reading and research.",
+  aboutP2: "<strong>Patristics</strong> studies the thought and theology of the Church Fathers. <strong>Patrology</strong> studies their lives, historical context, and the authorship of their writings.",
   aboutP3: 'But who are the "Church Fathers"? They are the great Christian leaders, pastors, and theologians who lived between the 1st and 8th centuries AD. For an author to receive this title, they must fulfill four fundamental criteria: <em>antiquity</em> (having lived in the era of the early Church), <em>holiness of life</em> (an exemplary testimony according to the Gospel), <em>orthodoxy</em> (having taught in full communion with the faith), and finally, <em>ecclesiastical approval</em> (official recognition of their legacy).',
-  aboutP4: 'The study of these works goes far beyond historical curiosity; it is a necessity for the solidity of faith. It was precisely during this formative period that central Christian doctrines, such as the mystery of the Holy Trinity and the divinity of Christ, were defined and defended against the heresies of the time. Furthermore, the first Fathers — known as "Apostolic Fathers" — were direct disciples of the Apostles or lived close to them. Drinking from this source is as close as we can get to the purity and fervor of early Christianity.',
-  aboutP5: 'These first masters also left us the key to the correct interpretation of the Bible, teaching us to read the Holy Scriptures not in isolation, but always illuminated by Tradition. Surprisingly, many of the challenges we face in the modern world — from crises of faith to attacks on morality — were already answered with brilliance by these authors centuries ago.',
+  aboutP4: "These writings help explain how early Christians formulated doctrines such as the Trinity and the divinity of Christ.",
+  aboutP5: "The works also show how the Fathers read Scripture in light of Christian tradition.",
   aboutP6: 'In this library, the reader is invited to connect with giants of the faith. You will find echoes of minds such as Saint Augustine, the "Doctor of Grace," whose work is essential for understanding original sin and the love of God; Saint Irenaeus of Lyons, a tireless defender of the unity of faith against Gnosticism; Saint Ignatius of Antioch, a student of the Apostle Saint John, whose letters reveal the structure of the Church as early as the 2nd century; and Saint Jerome, the monumental translator of the Bible into Latin (the Vulgate).',
-  aboutP7: '<strong>Bibliotheca Patristica</strong> is an <strong>open-source</strong> project, the result of a collaborative effort to preserve and disseminate this legacy. You can access the source code, report issues, or contribute to its development in our repository on <a href="https://github.com/Fabio3rs/BibliothecaPatristica" target="_blank" rel="noopener noreferrer">GitHub</a>.',
+  aboutP7: "Bibliotheca Patristica is an open-source project. If you find a problem, report it or suggest a correction on <a href=\"https://github.com/Fabio3rs/BibliothecaPatristica\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.",
 
   statVolumes: 'Available Volumes',
   statSeries: '3 Series',
@@ -110,8 +108,7 @@ export const en: Translations = {
   statsLoadError: 'Stats not loaded:',
 
   // ─── Personas ──────────────────────────────────────────────────────────────
-  aboutP8:
-    'Important: most of the collection is in its original languages — Greek, Latin, Syriac, Coptic, and other Eastern languages. The <strong>Portuguese summaries, keywords, and supporting information were produced automatically</strong> to aid discovery; they do not replace reading and checking the page.',
+  aboutP8: "Most texts are in their original languages, including Greek, Latin, Syriac, and Coptic.",
   methodologyTitle: 'How the material was prepared',
   methodologyIntro: 'Each resource shown on the site comes from a different stage. Knowing its origin helps you decide what to consult and what to verify.',
   methodologyOcrTitle: '1. Structured transcription',
@@ -398,7 +395,7 @@ export const en: Translations = {
   scriptureIndexResults: 'results',
   scriptureIndexBooks: 'books',
   scriptureIndexCompressedBytes: 'compressed bytes',
-  scriptureIndexBrowseKicker: 'One shard per book',
+  scriptureIndexBrowseKicker: "Browse the index",
   scriptureIndexPagesShort: 'pages',
   scriptureIndexPageShort: 'page',
   scriptureIndexResultsKicker: 'References found',
@@ -415,7 +412,7 @@ export const en: Translations = {
   scriptureIndexNoResults: 'No references found',
   scriptureIndexNoResultsHint: 'Try only the chapter and verse, or change the evidence type.',
   scriptureIndexUnavailable: 'The Scripture index is unavailable.',
-  scriptureIndexUnavailableHint: 'The manifest or this book shard could not be loaded.',
+  scriptureIndexUnavailableHint: "The references could not be loaded. Please try again.",
   scriptureIndexChooseBookHint: 'Select a biblical book to start searching.',
   scriptureReferenceTitle: '{reference} — all pages',
   scriptureReferenceSubtitle: 'Complete list of all {total} pages associated with {reference} in the combined OCR and keyword index.',
