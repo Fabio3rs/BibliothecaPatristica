@@ -58,7 +58,7 @@ Thumbs.db
 
 # environment files / secrets
 .env
-.env.* 
+.env.*
 .secret
 secrets.json
 
@@ -94,3 +94,10 @@ data/playgrounds/kg_extractor_playground*
 # Local onomastic vectors (generated; can be several GB).
 data/index_catalog/onomastic_vectors.sqlite*
 .goal-checklist.md
+
+# Local C++ scripting artifacts and language detection cache
+.cxxexecute/
+/pdfocr-idiomas.sqlite3
+/pdfocr-idiomas.sqlite3-*
+/idiomas-po*.jsonl
+/idiomas-po*.log
