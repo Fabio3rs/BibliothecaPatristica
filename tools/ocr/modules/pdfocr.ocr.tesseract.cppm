@@ -10,6 +10,7 @@ namespace pdfocr::ocr {
 export struct Recognition {
     std::string tsv;
     std::optional<std::string> hocr;
+    std::optional<std::string> text;
 };
 
 namespace {
@@ -17,14 +18,27 @@ struct PixDeleter {
     void operator()(Pix *pix) const noexcept { pixDestroy(&pix); }
 };
 
-Recognition recognize(Pix *image, const char *input_name, bool with_hocr) {
+Recognition recognize(Pix *image, const char *input_name, bool with_hocr,
+                      const std::string *raw_profile = nullptr) {
     if (!image) {
         throw std::runtime_error("Cannot load image");
     }
 
     tesseract::TessBaseAPI api;
-    if (api.Init(nullptr, "eng") != 0) {
+    const int status = raw_profile
+        ? api.Init(nullptr, raw_profile->c_str(), tesseract::OEM_LSTM_ONLY)
+        : api.Init(nullptr, "eng");
+    if (status != 0) {
         throw std::runtime_error("Cannot initialize Tesseract");
+    }
+    if (raw_profile) {
+        std::vector<std::string> loaded;
+        api.GetLoadedLanguagesAsVector(&loaded);
+        for (auto code : std::views::split(std::string_view(*raw_profile), '+')) {
+            if (std::ranges::find(loaded, std::string_view(code)) == loaded.end()) {
+                throw std::runtime_error("Perfil Tesseract indisponível: " + *raw_profile);
+            }
+        }
     }
     api.SetPageSegMode(tesseract::PSM_AUTO);
     if (input_name) {
@@ -39,13 +53,20 @@ Recognition recognize(Pix *image, const char *input_name, bool with_hocr) {
     if (!tsv) {
         throw std::runtime_error("Cannot extract TSV");
     }
-    Recognition result{tsv.get(), std::nullopt};
+    Recognition result{tsv.get(), std::nullopt, std::nullopt};
     if (with_hocr) {
         std::unique_ptr<char[]> hocr{api.GetHOCRText(0)};
         if (!hocr) {
             throw std::runtime_error("Cannot extract hOCR");
         }
         result.hocr.emplace(hocr.get());
+    }
+    if (raw_profile) {
+        std::unique_ptr<char[]> text{api.GetUTF8Text()};
+        if (!text) {
+            throw std::runtime_error("Falha ao extrair texto UTF-8");
+        }
+        result.text.emplace(text.get());
     }
     return result;
 }
@@ -54,6 +75,15 @@ Recognition recognize(Pix *image, const char *input_name, bool with_hocr) {
 export Recognition recognize_file(const std::filesystem::path &path) {
     const std::unique_ptr<Pix, PixDeleter> image{pixRead(path.c_str())};
     return recognize(image.get(), path.c_str(), true);
+}
+
+export Recognition recognize_raw_file(const std::filesystem::path &path,
+                                      const std::string &profile = "lat") {
+    if (profile.empty()) {
+        throw std::invalid_argument("Perfil Tesseract vazio");
+    }
+    const std::unique_ptr<Pix, PixDeleter> image{pixRead(path.c_str())};
+    return recognize(image.get(), path.c_str(), false, &profile);
 }
 
 export Recognition recognize_png(std::string_view png) {

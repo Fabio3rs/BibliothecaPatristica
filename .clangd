@@ -3,7 +3,7 @@ CompileFlags:
 ---
 If:
   PathMatch:
-    - '(tsv|dewarp|detect-languages|ocr-regions)\.cpp'
+    - '(tsv|dewarp|detect-languages|ocr-regions|xml-from-tsv)\.cpp'
     - 'scripts/playgrounds/gemma4-languages/gemma4-(ab|idiomas|rotas)\.cpp'
     - 'tools/ocr/tests/.*\.cpp'
 Diagnostics:
