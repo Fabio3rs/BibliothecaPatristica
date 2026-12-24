@@ -477,3 +477,75 @@ def test_resample_dry_run_is_rejected(tmp_path, monkeypatch, capsys):
 
     assert exc_info.value.code == 2
     assert "--resample não pode ser combinado" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Église, co\u0308te, æ, œ. 123", "Latin"),
+        ("Ἐν ἀρχῇ ἦν ὁ λόγος.", "Greek"),
+        ("λόγος — verbum ¹", "Mixed"),
+        ("123 — …", None),
+        ("ܫܠܡܐ", None),
+        ("العربية", None),
+        ("ab ሀ", None),
+        ("αβ Ϣ", None),  # copta no bloco Unicode Greek and Coptic
+        ("version Евангеліе", None),
+    ],
+)
+def test_po_unicode_scripts(text, expected):
+    assert sample.po_lines.line_script(text) == expected
+
+
+def test_po_priority_ignores_labels_and_notes(tmp_path):
+    path = tmp_path / "page.txt"
+    path.write_text(
+        '<pagina><bloco script="latino">Ἐν ἀρχῇ</bloco>'
+        '<notas>verbum</notas></pagina>', encoding="utf-8",
+    )
+    assert sample.page_priority("PO002-1", path) == "greek"
+    path.write_text(
+        '<pagina><bloco script="grego">ܫܠܡܐ\n[ilegivel]</bloco></pagina>',
+        encoding="utf-8",
+    )
+    assert sample.page_priority("PO002-1", path) is None
+    pairs = [(tmp_path / "page.png", path, "PO002-1")]
+    assert sample.select_prioritized_pages(pairs, 1, random.Random(1))[0] == []
+    path.write_text('<pagina><bloco script="latino">', encoding="utf-8")
+    assert sample.page_priority("PO002-1", path) is None
+
+
+def test_po_real_crops_keep_indices_and_per_line_script(tmp_path, monkeypatch):
+    volume = tmp_path / "PO002"
+    volume.mkdir()
+    assert sample.find_volumes(tmp_path) == [volume]
+    path = volume / "page.txt"
+    path.write_text(
+        '<pagina><bloco script="siriaco">Verbum Dei\nܫܠܡܐ\n'
+        'Ἐν ἀρχῇ ἦν ὁ λόγος\nλόγος verbum\nFrançais Евангеліе</bloco></pagina>',
+        encoding="utf-8",
+    )
+    assert sample.page_priority("PO002-237", path) == "mixed"
+    texts = ["Verbum Dei", "falsum latinum", "Ἐν ἀρχῇ ἦν ὁ λόγοs", "λόγος verbum",
+             "Français Евангеліе", "123"]
+    lines = [
+        {"text": text, "bbox": {"x": 2, "y": i * 20, "w": 70, "h": 15}}
+        for i, text in enumerate(texts)
+    ]
+    image = sample.np.full((130, 80), 255, dtype=sample.np.uint8)
+    monkeypatch.setattr(sample.cv2, "imread", lambda *_: image)
+    monkeypatch.setattr(sample, "preprocess_image", lambda **_: (image, image))
+    monkeypatch.setattr(sample, "tesseract_lines", lambda _: lines)
+    monkeypatch.setattr(sample.pytesseract, "image_to_osd", lambda *a, **kw: pytest.fail("OSD"))
+    result = sample._process_page("page.png", str(path), "PO002-237", "PO002", "adaptive_soft")
+    assert result["filtered_lines"] == 3
+    conn = sample.open_db(str(tmp_path / "test.db"))
+    session = sample.create_session(conn, "teste", 1, ["PO002"])
+    assert sample.insert_nonconflicting_page(conn, session, result) == (3, 0)
+    rows = conn.execute(
+        "SELECT line_index, detected_lang, tesseract_text FROM lines ORDER BY line_index"
+    )
+    assert [tuple(row) for row in rows] == [
+        (0, "Latin", texts[0]), (2, "Greek", texts[2]), (3, "Mixed", texts[3]),
+    ]
+    conn.close()

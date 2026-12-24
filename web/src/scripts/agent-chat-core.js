@@ -10,8 +10,8 @@ import {
   sourceCitationIds,
 } from './agent-chat-citations.js';
 
-const DEFAULT_MAX_ROUNDS = 8;
-const DEFAULT_MAX_TOOL_CALLS = 12;
+export const DEFAULT_MAX_ROUNDS = 8;
+export const DEFAULT_MAX_TOOL_CALLS = 12;
 const DEBUG_MAX_CHARS = 20_000;
 
 export class AgentChatError extends Error {
@@ -738,13 +738,14 @@ export async function runChatCompletionLoop(options) {
     fetchImpl = fetch,
     signal,
     onEvent,
+    resume,
     maxRounds = DEFAULT_MAX_ROUNDS,
     maxToolCalls = DEFAULT_MAX_TOOL_CALLS,
     reasoningEffort = 'none',
     temperature,
     topP,
     sourceRegistry = [],
-    contextState = {},
+    contextState: priorContext = {},
     contextPolicy: contextPolicyOverrides = {},
   } = options;
 
@@ -753,12 +754,13 @@ export async function runChatCompletionLoop(options) {
   if (typeof executeTool !== 'function') throw new AgentChatError('configuration', 'Tool executor is required.');
 
   const endpoint = normalizeChatEndpoint(apiUrl);
-  const registry = initializeSourceRegistry(sourceRegistry);
+  const contextState = resume?.contextState || priorContext;
+  const registry = initializeSourceRegistry(resume?.sourceRegistry || sourceRegistry);
   const { sources, sourceIds } = registry;
-  const toolCache = new Map();
-  const usage = { rounds: [], total: {} };
+  const toolCache = resume?.toolCache || new Map();
+  const usage = resume?.usage || { rounds: [], total: {} };
   const policy = contextPolicyForModel(model, contextPolicyOverrides);
-  const contextualMessages = appendTurnContext(conversationMessages, routeContext);
+  const contextualMessages = resume?.messages || appendTurnContext(conversationMessages, routeContext);
   if (signal?.aborted) throw new AgentChatError('aborted', 'Request aborted.');
   const beforeEstimate = Math.max(
     0,
@@ -866,10 +868,59 @@ export async function runChatCompletionLoop(options) {
   }
   const workingMessages = compaction.messages;
   const { messages: _compactedMessages, ...compactionReport } = compaction;
-  let totalToolCalls = 0;
+  let totalToolCalls = resume?.toolCalls || 0;
+  let rounds = resume?.rounds || 0;
+  let remainingCalls = maxToolCalls;
+  const currentContext = () => ({
+    epoch: Number(contextState?.epoch) || 0,
+    lastCompaction: contextState?.lastCompaction || null,
+    ...compactionRecovery?.contextState,
+    lastPromptTokens: latestPromptTokens(usage, compaction.afterTokens),
+  });
 
-  for (let round = 1; round <= maxRounds; round += 1) {
-    if (signal?.aborted) throw new AgentChatError('aborted', 'Request aborted.');
+  // Only expose complete assistant/tool exchanges to subsequent user turns.
+  function interrupted(error, pending = null) {
+    error.checkpoint = {
+      messages: workingMessages.slice(),
+      sourceRegistry: [...sources.values()],
+      contextState: currentContext(),
+      pending, toolCache, usage, rounds, toolCalls: totalToolCalls,
+    };
+    return recoverableError(error);
+  }
+
+  async function executeBatch(assistant, offset = 0) {
+    const calls = assistant.tool_calls.slice(offset, offset + remainingCalls);
+    if (calls.length) {
+      const results = await Promise.all(calls.map((call) => executeOneTool(call, executeTool, onEvent, signal, toolCache)));
+      // Restore the original batch when resuming, without duplicating its earlier results.
+      const completed = offset + calls.length;
+      const prefix = { ...assistant, tool_calls: assistant.tool_calls.slice(0, completed) };
+      if (offset) workingMessages[workingMessages.length - offset - 1] = prefix;
+      else workingMessages.push(prefix);
+      calls.forEach((call, index) => {
+        const result = results[index];
+        collectSources(result, sources, sourceIds);
+        workingMessages.push({
+          role: 'tool',
+          tool_call_id: String(call?.id || `tool-${rounds}-${offset + index}`),
+          content: JSON.stringify(toolResultForModel(result, sourceIds)),
+        });
+      });
+      totalToolCalls += calls.length;
+      remainingCalls -= calls.length;
+    }
+    if (remainingCalls === 0) {
+      const next = offset + calls.length;
+      const pending = next < assistant.tool_calls.length ? { assistant, offset: next } : null;
+      throw interrupted(new AgentChatError('tool_limit', `Tool call limit reached (${maxToolCalls}).`), pending);
+    }
+  }
+
+  if (resume?.pending) await executeBatch(resume.pending.assistant, resume.pending.offset);
+  for (let attempt = 0; attempt < maxRounds; attempt += 1) {
+    const round = rounds + 1;
+    if (signal?.aborted) throw interrupted(new AgentChatError('aborted', 'Request aborted.'));
     const requestMessages = [
       { role: 'system', content: String(systemPrompt).trim() },
       ...providerMessages(workingMessages),
@@ -880,7 +931,7 @@ export async function runChatCompletionLoop(options) {
       messages: providerMessages(workingMessages),
     });
     if (roundEstimate >= policy.hardLimitTokens) {
-      throw recoverableError(new AgentChatError(
+      throw interrupted(new AgentChatError(
         'context_limit',
         `Current agent turn exceeds the safe context limit (${policy.hardLimitTokens} tokens).`,
         { estimated_tokens: roundEstimate, context_window_tokens: policy.contextWindowTokens },
@@ -909,8 +960,9 @@ export async function runChatCompletionLoop(options) {
         round,
       });
     } catch (error) {
-      throw recoverableError(error);
+      throw interrupted(error);
     }
+    rounds = round;
     aggregateUsage(usage, payload?.usage, round);
     const choice = payload?.choices?.[0];
     const normalizedAssistant = normalizeAssistantMessage(choice?.message, toolDefinitions, round);
@@ -918,32 +970,22 @@ export async function runChatCompletionLoop(options) {
     if (normalizedAssistant.recovery) {
       emit(onEvent, 'response_repair', { round, ...normalizedAssistant.recovery });
     }
-    workingMessages.push(assistant);
 
     const calls = Array.isArray(assistant.tool_calls) ? assistant.tool_calls : [];
     if (!calls.length) {
       const rawContent = typeof assistant.content === 'string' ? assistant.content.trim() : '';
       const allSources = [...sources.values()];
       const content = sanitizeAssistantContent(rawContent, allSources);
-      if (!content) throw recoverableError(new AgentChatError('empty_response', 'Provider returned an empty answer.'));
+      if (!content) throw interrupted(new AgentChatError('empty_response', 'Provider returned an empty answer.'));
       assistant.content = content;
+      workingMessages.push(assistant);
       emit(onEvent, 'complete', { rounds: round, tool_calls: totalToolCalls, usage });
       return {
         content,
         messages: workingMessages,
         sources: allSources,
         sourceRegistry: allSources,
-        contextState: {
-          epoch: (Number(contextState?.epoch) || 0) + (compaction.changed ? 1 : 0),
-          lastPromptTokens: latestPromptTokens(usage, compaction.afterTokens),
-          lastCompaction: compaction.changed
-            ? {
-              strategy: compaction.strategy,
-              beforeTokens: compaction.beforeTokens,
-              afterTokens: compaction.afterTokens,
-            }
-            : contextState?.lastCompaction || null,
-        },
+        contextState: currentContext(),
         compaction: compactionReport,
         usage,
         rounds: round,
@@ -951,22 +993,8 @@ export async function runChatCompletionLoop(options) {
       };
     }
 
-    totalToolCalls += calls.length;
-    if (totalToolCalls > maxToolCalls) {
-      throw recoverableError(new AgentChatError('tool_limit', `Tool call limit exceeded (${maxToolCalls}).`));
-    }
-
-    const results = await Promise.all(calls.map((call) => executeOneTool(call, executeTool, onEvent, signal, toolCache)));
-    calls.forEach((call, index) => {
-      const result = results[index];
-      collectSources(result, sources, sourceIds);
-      workingMessages.push({
-        role: 'tool',
-        tool_call_id: String(call?.id || `tool-${round}-${index}`),
-        content: JSON.stringify(toolResultForModel(result, sourceIds)),
-      });
-    });
+    await executeBatch(assistant);
   }
 
-  throw recoverableError(new AgentChatError('round_limit', `Agent round limit exceeded (${maxRounds}).`));
+  throw interrupted(new AgentChatError('round_limit', `Agent round limit exceeded (${maxRounds}).`));
 }

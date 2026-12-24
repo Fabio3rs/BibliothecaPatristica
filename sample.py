@@ -7,10 +7,16 @@ Uso:
     python sample.py --root ./teste --db ocr.db --append --per-volume 10
     python sample.py --root ./teste --db ocr.db --append --dry-run --volume PG004
     python sample.py --root ./teste --db ocr.db --append --volume PG002 --page 377 --page 489
+    python sample.py --root ./teste --db po.db --volume PO002 --page 237 --page 538
+
+Na PO, as letras da transcrição e do OCR devem ser latinas ou gregas.
+O cotejo ignora caixa, acentos e pontuação. Linhas com menos de oito letras
+exigem igualdade e as demais exigem pelo menos 80% de similaridade. O índice
+e a caixa de cada recorte continuam os do TSV da imagem pré-processada.
 
 Estrutura esperada:
-    {root}/P{G|L}{vol}/images/*-{page}.png
-    {root}/P{G|L}{vol}/text/*-{page}.txt
+    {root}/P{G|L|O}{vol}/images/*-{page}.png
+    {root}/P{G|L|O}{vol}/text/*-{page}.txt
 """
 
 import argparse
@@ -31,13 +37,14 @@ from PIL import Image
 import cv2
 import numpy as np
 import pytesseract
+from tools import po_lines
 from tools.corpus_utils import discover_unique_pages, page_number
 
 # ---------------------------------------------------------------------------
 # Constantes
 # ---------------------------------------------------------------------------
 
-SUPPORTED_PREFIXES = ("PG", "PL")  # PO fica para fase 2
+SUPPORTED_PREFIXES = ("PG", "PL", "PO")
 TESS_LANG = "migne"
 MIN_LINES = 10
 DEFAULT_PER_VOLUME = 10  # páginas por volume
@@ -199,7 +206,7 @@ CREATE INDEX IF NOT EXISTS idx_lines_status_score_id
 
 
 def find_volumes(root: Path) -> list[Path]:
-    """Retorna diretórios PG*/PL* dentro de root."""
+    """Retorna diretórios PG*/PL*/PO* dentro de root."""
     vols = []
     for d in sorted(root.iterdir()):
         if d.is_dir() and any(d.name.upper().startswith(p) for p in SUPPORTED_PREFIXES):
@@ -262,6 +269,12 @@ def classify_ocr_text(text: str) -> str:
 
 def classify_ocr_file(path: Path) -> str:
     return classify_ocr_text(path.read_text(encoding="utf-8", errors="replace"))
+
+
+def page_priority(page_id: str, path: Path) -> str | None:
+    if page_id.upper().startswith("PO"):
+        return po_lines.priority(po_lines.references(path))
+    return classify_ocr_file(path)
 
 
 def priority_targets(total: int) -> dict[str, int]:
@@ -345,7 +358,9 @@ def select_prioritized_pages(
         if page_id in existing_page_ids or normalize_source_path(image_path) in existing_image_paths:
             existing_count += 1
             continue
-        buckets[classify_ocr_file(txt_path)].append(pair)
+        priority = page_priority(page_id, txt_path)
+        if priority is not None:
+            buckets[priority].append(pair)
 
     limit = min(per_volume, sum(len(items) for items in buckets.values()))
     counts = allocate_priority_counts(
@@ -777,7 +792,7 @@ def insert_nonconflicting_page(
                 "bbox": row["bbox"],
                 "line_image": row["line_image"],
                 "tesseract_text": row["tesseract_text"],
-                "detected_lang": result["detected_lang"],
+                "detected_lang": row.get("detected_lang", result["detected_lang"]),
             }
             if find_bbox_conflict(
                 conn,
@@ -1094,18 +1109,26 @@ def _process_page(
             "message": f"tesseract_lines failed: {e}",
         }
 
-    if len(lines) < MIN_LINES:
-        return {"status": "skip", "page_id": page_id, "num_lines": len(lines)}
-
-    # Detecta língua dominante (heurística simples)
-    try:
-        osd = pytesseract.image_to_osd(binaryzed, output_type=pytesseract.Output.DICT)
-        detected_lang = osd.get("script", "unknown")
-    except Exception:
-        detected_lang = "unknown"
+    is_po = volume.upper().startswith("PO")
+    detected_lang = "unknown"
+    if is_po:
+        refs = po_lines.references(Path(txt_path_str))
+    else:
+        if len(lines) < MIN_LINES:
+            return {"status": "skip", "page_id": page_id, "num_lines": len(lines)}
+        try:
+            osd = pytesseract.image_to_osd(binaryzed, output_type=pytesseract.Output.DICT)
+            detected_lang = osd.get("script", "unknown")
+        except Exception:
+            pass
 
     rows = []
     for idx, line in enumerate(lines):
+        script = detected_lang
+        if is_po:
+            script = po_lines.match_line(line["text"], refs)
+            if not script:
+                continue
         try:
             line_png = crop_line(binaryzed, line["bbox"])
         except Exception as e:
@@ -1121,6 +1144,7 @@ def _process_page(
                 "bbox": line["bbox"],
                 "line_image": line_png,
                 "tesseract_text": line["text"],
+                "detected_lang": script,
             }
         )
 
@@ -1128,6 +1152,7 @@ def _process_page(
         "status": "ok",
         "page_id": page_id,
         "num_lines": len(rows),
+        "filtered_lines": len(lines) - len(rows),
         "detected_lang": detected_lang,
         "image_path": str(img_path.resolve()),
         "volume": volume,
@@ -1229,7 +1254,7 @@ def sample_and_ingest(
                 volumes=missing,
             )
     if not volumes:
-        message = f"Nenhum volume PG/PL encontrado em {root}"
+        message = f"Nenhum volume PG/PL/PO encontrado em {root}"
         add_report_issue(report, "error", "no_volumes", message)
         if report is not None:
             report["status"] = "failed"
@@ -1278,9 +1303,14 @@ def sample_and_ingest(
                                      "Página já ingerida; preservando linhas e revisões.",
                                      page_id=page_id)
                     continue
+                priority = page_priority(page_id, txt_path)
+                if priority is None:
+                    add_report_issue(report, "info", "no_supported_script",
+                                     "Sem linhas latinas ou gregas.", page_id=page_id)
+                    continue
                 selected.append(pair)
                 existing_numbers.add(number)
-                class_counts[classify_ocr_file(txt_path)] += 1
+                class_counts[priority] += 1
         else:
             selected, class_counts, existing_count = select_prioritized_pages(
                 pairs,
@@ -1378,6 +1408,12 @@ def sample_and_ingest(
                     )
                     continue
 
+                if res.get("filtered_lines"):
+                    add_report_issue(
+                        report, "info", "po_filtered_lines",
+                        "Linhas sem escrita compatível ou sem correspondência na transcrição.",
+                        page_id=res["page_id"], count=res["filtered_lines"],
+                    )
                 inserted, conflicts = insert_nonconflicting_page(
                     conn, session_id, res, report=report
                 )
@@ -1479,7 +1515,7 @@ def main() -> None:
         description="Amostragem e segmentação para finetuning Tesseract"
     )
     parser.add_argument(
-        "--root", required=True, help="Diretório raiz com volumes PG*/PL*"
+        "--root", required=True, help="Diretório raiz com volumes PG*/PL*/PO*"
     )
     parser.add_argument(
         "--db", default="ocr.db", help="Caminho do SQLite (default: ocr.db)"

@@ -15,6 +15,7 @@ import random
 import re
 import socket
 import sqlite3
+import subprocess
 import time
 import uuid
 from typing import Optional
@@ -49,6 +50,7 @@ from tools.corpus_utils import resolve_page_file
 # Constantes
 # ---------------------------------------------------------------------------
 
+JEV_BIN = Path(__file__).resolve().with_name("jev.cpp")
 DEFAULT_MODEL = "qwen3.5:9b"
 DEFAULT_BASE_URL = "http://localhost:11434"
 DEFAULT_TOP_P = 0.9
@@ -142,10 +144,12 @@ def claim_batch(
     prefer_missing_backend: "BackendSpec | None" = None,
     conn: sqlite3.Connection | None = None,
     min_image_side: int = DEFAULT_MIN_IMAGE_SIDE,
+    prior_statuses: dict[int, str] | None = None,
 ) -> list[tuple]:
     """
     Reserva atomicamente até `batch_size` linhas pending → processing.
-    Retorna lista de (id, line_image, tesseract_text).
+    Retorna (id, image_path, bbox, line_image, tesseract_text) por linha.
+    Se solicitado, registra os estados anteriores na mesma transação da reserva.
     Quando `prefer_missing_backend` é informado, prioriza primeiro linhas sem
     versão registrada para esse `provider/model` em `line_versions`.
     Depois aplica `agreement_score ASC` e `id ASC` para desempate.
@@ -171,6 +175,12 @@ def claim_batch(
                 conn.commit()
                 return []
             placeholders = ",".join("?" * len(ids))
+            if prior_statuses is not None:
+                prior_statuses.update(
+                    conn.execute(
+                        f"SELECT id, status FROM lines WHERE id IN ({placeholders})", ids
+                    )
+                )
             rows = conn.execute(
                 f"""
                 UPDATE lines
@@ -1885,6 +1895,8 @@ def worker(args: dict) -> None:
         DEFAULT_RATE_LIMIT_BACKOFF_MAX,
     )
     api_semaphore = args.get("api_semaphore")
+    jev_mode = args.get("jev_filter")
+    quota = args.get("quota")
 
     prefix = f"[W{worker_id}]"
     processed = 0
@@ -1915,14 +1927,16 @@ def worker(args: dict) -> None:
         return buf.getvalue()
 
     try:
-        while True:
+        while quota is None or processed < quota:
             claim_started_at = time.perf_counter()
+            prior_statuses = {} if jev_mode else None
             batch = claim_batch(
                 db,
-                batch_size,
+                batch_size if quota is None else min(batch_size, quota - processed),
                 prefer_missing_backend=prefer_missing_backend,
                 min_image_side=min_image_side,
                 conn=conn,
+                prior_statuses=prior_statuses,
             )
             claim_elapsed = time.perf_counter() - claim_started_at
             if not batch:
@@ -2000,6 +2014,27 @@ def worker(args: dict) -> None:
                         processed += 1
                         continue
 
+                    if jev_mode:
+                        stage = "jev"
+                        command = [
+                            str(JEV_BIN), "--evaluate", "--store", str(db),
+                            str(line_id), run_id, jev_mode, prior_statuses[line_id],
+                            image_source,
+                        ]
+                        # O processo nativo grava a decisão antes de retornar.
+                        proc = _call_with_api_slot(
+                            lambda: subprocess.run(
+                                command, input=to_send, stdout=subprocess.PIPE, check=True
+                            ),
+                            semaphore=api_semaphore,
+                        )
+                        decision = json.loads(proc.stdout)
+                        print(f"{prefix} JEV id={line_id} {decision}", flush=True)
+                        if decision["applied"]:
+                            processed += 1
+                            continue
+
+                    stage = "prepare_prompt"
                     user_prompt = USER_PROMPT
 
                     if context and should_append_extra_context:
@@ -2127,6 +2162,11 @@ def worker(args: dict) -> None:
                         f"tess={repr((tesseract_text or '')[:64])}  consensus={repr(qwen_text[:64])}"
                     )
                 except Exception as e:
+                    if stage == "jev":
+                        # A CLI já registra falhas de serviço e mantém o OCR.
+                        # Se a persistência falhar, não sobrescrever uma transcrição
+                        # existente nem continuar gastando chamadas sem histórico.
+                        raise
                     now = time.perf_counter()
                     api_elapsed = (
                         now - api_started_at
@@ -2168,7 +2208,12 @@ def main() -> None:
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--openai-base-url", default=DEFAULT_OPENAI_BASE_URL)
     parser.add_argument("--openai-api-key", default=os.getenv("OPENAI_API_KEY"))
-    parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--limit", type=int, default=None, help="Limite de linhas por passagem.")
+    parser.add_argument(
+        "--jev-filter", choices=("audit", "apply"),
+        help="Avaliação visual paga do recorte. audit registra e mantém OCR. "
+             "apply também pula linhas classificadas como destruídas.",
+    )
     parser.add_argument("--delay", type=float, default=0.0)
     parser.add_argument("--jobs", type=int, default=1, help="Workers paralelos")
     parser.add_argument(
@@ -2314,6 +2359,14 @@ def main() -> None:
         ),
     )
     args = parser.parse_args()
+    if getattr(args, "jev_filter", None):
+        if (args.auto_refuse or args.rerun_tesseract or args.rerun_tesseract_empty
+                or args.recalc_agreement_score or args.dry_run):
+            parser.error("--jev-filter só pode ser usado durante inferência normal")
+        if not os.environ.get("AI_GATEWAY_API_KEY") or not os.access(JEV_BIN, os.X_OK):
+            parser.error("--jev-filter requer AI_GATEWAY_API_KEY e jev.cpp executável")
+        if args.limit is not None and args.limit < 1:
+            parser.error("--limit deve ser positivo para o JEV")
     args.min_image_side = getattr(args, "min_image_side", DEFAULT_MIN_IMAGE_SIDE)
     args.rate_limit_retries = getattr(
         args,
@@ -2417,6 +2470,8 @@ def main() -> None:
         )
         return
 
+    if getattr(args, "jev_filter", None):
+        subprocess.run([str(JEV_BIN), "--init-db", str(args.db)], check=True)
     conn = connect_db(args.db)
     recovered = conn.execute(
         "UPDATE lines SET status='pending', updated_at=datetime('now') WHERE status='processing'"
@@ -2548,6 +2603,8 @@ def _run_worker_pass(args: argparse.Namespace, run_id: str, pass_label: str, lim
                 DEFAULT_MIN_IMAGE_SIDE,
             ),
             "worker_id": i,
+            "jev_filter": getattr(args, "jev_filter", None),
+            "quota": (effective // args.jobs + int(i < effective % args.jobs)) if limit else None,
             "run_id": run_id,
             "prefer_missing_backend": prefer_missing_backend,
         }

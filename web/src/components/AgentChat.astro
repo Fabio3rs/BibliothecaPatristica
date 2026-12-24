@@ -56,6 +56,12 @@ const strings = {
   errorNetwork: t.agentChatErrorNetwork,
   errorInvalidResponse: t.agentChatErrorInvalidResponse,
   errorEmptyResponse: t.agentChatErrorEmptyResponse,
+  roundPause: t.agentChatRoundPause,
+  toolPause: t.agentChatToolPause,
+  continue: t.agentChatContinue,
+  retry: t.agentChatRetry,
+  pauseStatus: t.agentChatPauseStatus,
+  stop: t.agentChatStop,
   errorLoopLimit: t.agentChatErrorLoopLimit,
   errorContextLimit: t.agentChatErrorContextLimit,
   errorGeneric: t.agentChatErrorGeneric,
@@ -221,6 +227,15 @@ const clientConfig = JSON.stringify({
           <details class="agent-chat-advanced-settings">
             <summary>{t.agentChatAdvancedSettings}</summary>
             <div class="agent-chat-advanced-settings-body">
+              <label>
+                <span>{t.agentChatMaxRounds}</span>
+                <input data-agent-role="max-rounds" type="number" min="1" max="100" required />
+              </label>
+              <label>
+                <span>{t.agentChatMaxToolCalls}</span>
+                <input data-agent-role="max-tool-calls" type="number" min="1" max="500" required />
+                <small>{t.agentChatLimitsHint}</small>
+              </label>
               <label>
                 <span>{t.agentChatSystemPrompt}</span>
                 <textarea data-agent-role="system-prompt" rows="7"></textarea>
@@ -427,6 +442,7 @@ const clientConfig = JSON.stringify({
   }
   .agent-chat-provider-intro strong { color: var(--color-ink); }
   .agent-chat-provider-intro p { margin: var(--space-1) 0 0; }
+  .agent-chat :global(.agent-chat-resume) { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
   .agent-chat-settings-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .agent-chat-connection-test { min-height: 1.5rem; color: var(--color-muted); font-size: 0.78rem; line-height: 1.5; white-space: pre-line; }
   .agent-chat-settings-form label { display: grid; gap: var(--space-1); font-size: 0.82rem; font-weight: 700; }

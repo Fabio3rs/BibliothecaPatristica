@@ -861,3 +861,87 @@ test('keeps source IDs stable across user turns', async () => {
     ],
   );
 });
+
+test('pauses a large batch and resumes only pending tools with stable citations and one user request', async () => {
+  const executed = [];
+  const requests = [];
+  const options = {
+    apiUrl: 'http://provider.test/v1',
+    model: 'mock-model',
+    systemPrompt: 'Use tools.',
+    routeContext: 'Viewer context',
+    conversationMessages: [{ role: 'user', content: 'Natal' }],
+    maxToolCalls: 1,
+    executeTool: async (_, { page }) => {
+      executed.push(page);
+      return { ok: true, data: { page }, sources: [{ id: String(page) }] };
+    },
+    fetchImpl: async (_, request) => {
+      requests.push(JSON.parse(request.body).messages);
+      if (requests.length > 1) return jsonResponse(completion({ role: 'assistant', content: 'Natal [s1] [s3]' }));
+      return jsonResponse(completion({
+        role: 'assistant',
+        content: null,
+        tool_calls: [1, 2, 3].map((page) => ({
+          id: String(page), type: 'function', function: { name: 'lookup', arguments: JSON.stringify({ page }) },
+        })),
+      }));
+    },
+  };
+  let resume;
+  for (const count of [1, 2, 3]) {
+    await assert.rejects(runChatCompletionLoop({ ...options, resume }), (error) => {
+      assert.equal(error.code, 'tool_limit');
+      resume = error.checkpoint;
+      assert.equal(resume.messages[1].tool_calls.length, count);
+      assert.equal(resume.messages.filter((m) => m.role === 'tool').length, count);
+      return true;
+    });
+    assert.equal(requests.length, 1);
+    assert.equal(executed.length, count);
+  }
+  const result = await runChatCompletionLoop({ ...options, resume });
+  assert.deepEqual(executed, [1, 2, 3]);
+  assert.equal(result.toolCalls, 3);
+  assert.equal(result.rounds, 2);
+  assert.deepEqual(result.sources.map((s) => s.citationId), ['s1', 's2', 's3']);
+  assert.deepEqual(requests[1].map((m) => m.role), ['system', 'user', 'assistant', 'tool', 'tool', 'tool']);
+  assert.deepEqual(requests[1][1], requests[0][1]);
+  assert.deepEqual(requests[1][2].tool_calls.map((call) => call.id), ['1', '2', '3']);
+});
+
+test('a round pause followed by a network retry keeps completed work', async () => {
+  let requests = 0;
+  let calls = 0;
+  const options = {
+    apiUrl: 'http://provider.test/v1',
+    model: 'mock-model',
+    systemPrompt: 'Use tools.',
+    conversationMessages: [{ role: 'user', content: 'Natal' }],
+    maxRounds: 1,
+    executeTool: async () => ({ ok: true, data: { count: ++calls } }),
+    fetchImpl: async (_, request) => {
+      requests += 1;
+      if (requests === 1) return jsonResponse(completion({
+        role: 'assistant', content: null,
+        tool_calls: [{ id: 'a', type: 'function', function: { name: 'lookup', arguments: '{}' } }],
+      }));
+      if (requests === 2) throw new Error('offline');
+      assert.equal(JSON.parse(request.body).messages.at(-1).tool_call_id, 'a');
+      return jsonResponse(completion({ role: 'assistant', content: 'Done.' }));
+    },
+  };
+  let resume;
+  for (const code of ['round_limit', 'network']) {
+    await assert.rejects(runChatCompletionLoop({ ...options, resume }), (error) => {
+      assert.equal(error.code, code);
+      resume = error.checkpoint;
+      return true;
+    });
+    assert.equal(calls, 1);
+  }
+  const result = await runChatCompletionLoop({ ...options, resume });
+  assert.equal(result.content, 'Done.');
+  assert.equal(result.rounds, 2);
+  assert.equal(calls, 1);
+});
