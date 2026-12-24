@@ -1,5 +1,7 @@
 import {
   AgentChatError,
+  DEFAULT_MAX_ROUNDS,
+  DEFAULT_MAX_TOOL_CALLS,
   normalizeAssistantMessage,
   normalizeChatEndpoint,
   runChatCompletionLoop,
@@ -58,6 +60,8 @@ function loadSettings({ defaultPrompt, locale }) {
     : '';
   return {
     apiUrl: typeof stored.apiUrl === 'string' ? stored.apiUrl : '',
+    maxRounds: stored.maxRounds,
+    maxToolCalls: stored.maxToolCalls,
     model: typeof stored.model === 'string' ? stored.model : '',
     systemPrompt: promptOverride || defaultPrompt,
     promptOverrides,
@@ -76,6 +80,8 @@ function saveSettings(settings, config) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     apiUrl: settings.apiUrl,
     model: settings.model,
+    maxRounds: settings.maxRounds,
+    maxToolCalls: settings.maxToolCalls,
     promptOverrides,
     promptVersion: PROMPT_VERSION,
     debug: settings.debug,
@@ -367,6 +373,9 @@ function initializeAgentChat(root) {
   const apiUrlInput = find('api-url');
   const apiKeyInput = find('api-key');
   const modelInput = find('model');
+  const roundsInput = find('max-rounds');
+  const callsInput = find('max-tool-calls');
+  let resumeActions = null;
   const promptInput = find('system-prompt');
   const debugInput = find('debug-enabled');
   const revealKeyButton = find('reveal-key');
@@ -396,6 +405,10 @@ function initializeAgentChat(root) {
   function syncSettingsForm() {
     apiUrlInput.value = settings.apiUrl;
     modelInput.value = settings.model;
+    roundsInput.value = settings.maxRounds ?? DEFAULT_MAX_ROUNDS;
+    callsInput.value = settings.maxToolCalls ?? DEFAULT_MAX_TOOL_CALLS;
+    if (!roundsInput.validity.valid) roundsInput.value = DEFAULT_MAX_ROUNDS;
+    if (!callsInput.validity.valid) callsInput.value = DEFAULT_MAX_TOOL_CALLS;
     promptInput.value = settings.systemPrompt;
     debugInput.checked = settings.debug;
     apiKeyInput.value = apiKey;
@@ -447,6 +460,7 @@ function initializeAgentChat(root) {
     sendButton.hidden = busy;
     stopButton.hidden = !busy;
     input.disabled = busy;
+    newChatButton.disabled = busy;
     settingsForm.querySelectorAll('input, textarea, button').forEach((element) => {
       if (element !== stopButton) element.disabled = busy;
     });
@@ -734,6 +748,7 @@ function initializeAgentChat(root) {
   }
 
   function resetConversation() {
+    resumeActions = null;
     conversationMessages = [];
     conversationSources = [];
     conversationContextState = { epoch: 0, lastPromptTokens: 0 };
@@ -852,15 +867,49 @@ function initializeAgentChat(root) {
     }
   }
 
-  async function submitMessage(event) {
-    event.preventDefault();
+  function offerResume(article, checkpoint, limited) {
+    const actions = document.createElement('div');
+    actions.className = 'agent-chat-resume';
+    const proceed = document.createElement('button');
+    proceed.type = 'button';
+    proceed.className = 'button';
+    proceed.textContent = limited ? strings.continue : strings.retry;
+    proceed.addEventListener('click', () => submitMessage(null, checkpoint));
+    const stop = document.createElement('button');
+    stop.type = 'button';
+    stop.className = 'button secondary';
+    stop.textContent = strings.stop;
+    stop.addEventListener('click', () => {
+      actions.remove();
+      resumeActions = null;
+      setStatus(strings.statusReady);
+      input.focus();
+    });
+    actions.append(proceed, stop);
+    article.append(actions);
+    resumeActions = actions;
+    scrollTranscript(true);
+  }
+
+  async function submitMessage(event, resume = null) {
+    event?.preventDefault();
     if (activeController) return;
     const userText = input.value.trim();
-    if (!userText) return;
+    if (!resume && !userText) return;
+    const invalid = [roundsInput, callsInput].find((field) => !field.validity.valid);
+    if (invalid) {
+      activateTab('debug');
+      settingsDetails.open = true;
+      invalid.closest('details').open = true;
+      invalid.reportValidity();
+      return;
+    }
     const previousConnection = `${settings.apiUrl}\n${settings.model}`;
     settings = {
       apiUrl: apiUrlInput.value.trim(),
       model: modelInput.value.trim(),
+      maxRounds: roundsInput.valueAsNumber,
+      maxToolCalls: callsInput.valueAsNumber,
       systemPrompt: promptInput.value.trim(),
       debug: debugInput.checked,
       promptOverrides: settings.promptOverrides,
@@ -883,9 +932,13 @@ function initializeAgentChat(root) {
     }
 
     const messagesBeforeTurn = conversationMessages.length;
-    conversationMessages.push({ role: 'user', content: userText });
-    appendMessage('user', userText);
-    input.value = '';
+    resumeActions?.remove();
+    resumeActions = null;
+    if (!resume) {
+      conversationMessages.push({ role: 'user', content: userText });
+      appendMessage('user', userText);
+      input.value = '';
+    }
     const activityGroup = createActivityGroup();
     let streamingMessage = null;
     activeController = new AbortController();
@@ -897,6 +950,9 @@ function initializeAgentChat(root) {
         apiKey,
         model: settings.model,
         systemPrompt: composeAgentSystemPrompt(settings.systemPrompt, config.requiredPrompt),
+        resume,
+        maxRounds: settings.maxRounds,
+        maxToolCalls: settings.maxToolCalls,
         routeContext: routeContext(),
         conversationMessages,
         sourceRegistry: conversationSources,
@@ -931,16 +987,27 @@ function initializeAgentChat(root) {
       setStatus(strings.statusReady);
     } catch (error) {
       streamingMessage?.article.remove();
-      if (error?.compactionRecovery) {
+      const checkpoint = error?.checkpoint || resume;
+      if (checkpoint) {
+        conversationMessages = checkpoint.messages;
+        conversationSources = checkpoint.sourceRegistry;
+        conversationContextState = checkpoint.contextState;
+      } else if (error?.compactionRecovery) {
         conversationMessages = error.compactionRecovery.messages;
         conversationContextState = error.compactionRecovery.contextState;
       } else {
         conversationMessages = conversationMessages.slice(0, messagesBeforeTurn);
       }
       const normalized = error instanceof AgentChatError ? error : new AgentChatError('generic', error?.message || strings.errorGeneric);
-      appendMessage('assistant', errorMessage(normalized, strings), [], { error: true });
-      setStatus(normalized.code === 'aborted' ? strings.statusAborted : strings.statusError, normalized.code === 'aborted' ? '' : 'error');
-      if (normalized.code !== 'aborted' && !input.value) input.value = userText;
+      const pause = normalized.code === 'tool_limit'
+        ? strings.toolPause.replace('{limit}', settings.maxToolCalls)
+        : normalized.code === 'round_limit' ? strings.roundPause.replace('{limit}', settings.maxRounds) : '';
+      const article = appendMessage('assistant', pause || errorMessage(normalized, strings), [], { error: !pause });
+      if (checkpoint && normalized.code !== 'aborted') offerResume(article, checkpoint, Boolean(pause));
+      if (pause) setStatus(strings.pauseStatus);
+      else if (normalized.code === 'aborted') setStatus(strings.statusAborted);
+      else setStatus(strings.statusError, 'error');
+      if (!checkpoint && normalized.code !== 'aborted' && !input.value) input.value = userText;
     } finally {
       activeController = null;
       setBusy(false);
@@ -983,6 +1050,8 @@ function initializeAgentChat(root) {
     settings = {
       apiUrl: apiUrlInput.value.trim(),
       model: modelInput.value.trim(),
+      maxRounds: roundsInput.valueAsNumber,
+      maxToolCalls: callsInput.valueAsNumber,
       systemPrompt: promptInput.value.trim() || config.defaultPrompt,
       debug: debugInput.checked,
       promptOverrides: settings.promptOverrides,

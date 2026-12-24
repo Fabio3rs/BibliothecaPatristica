@@ -499,3 +499,24 @@ def test_legacy_export_still_writes_png_and_gt(tmp_path):
     assert (out / "line_0000001.png").is_file()
     assert (out / "line_0000001.gt.txt").read_text(encoding="utf-8") == "Digitized by Google"
     assert len(json.loads((out / "manifest.json").read_text())) == 1
+
+
+def test_judge_manifest_uses_bundle_votes_and_ignores_overrides():
+    import argparse
+
+    conn = make_consensus_db()
+    for line_id in range(1, 5):
+        add_version(conn, line_id, "tesseract", "migne", "Historia vera", 1, "a")
+        add_version(conn, line_id, "tesseract", "migne", "Historia vera", 1, "b")
+        if line_id != 2:
+            add_version(conn, line_id, "vlm", "other", "Historia vera", 1, "c")
+    conn.execute("UPDATE lines SET reviewed_text='Manual review' WHERE id=3")
+    conn.execute("UPDATE lines SET volume='PL180' WHERE id=4")
+    args = argparse.Namespace(volume="PG001", filter_unicharset=None, seed=42,
+                              limit=None, min_consensus_score=3, exclude_conflicts=True)
+    [item] = et.judge_manifest(conn, args)
+    assert item["line_id"] == 1
+    assert item["text"] == "Historia vera"
+    assert item["models"] == ["migne", "other"]
+    assert item["consensus_score"] == 3
+    assert item["source_png_sha256"] == hashlib.sha256(png_bytes()).hexdigest()

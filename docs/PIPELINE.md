@@ -507,3 +507,33 @@ incerteza e comparação por ocorrência estão em
 - **Playground/diagnóstico**: `opencv_playground.py` (cadeias OpenCV), `color_band_compare.py` (deltaE borda/centro), `read_poribp.py` (lex PorIBP), `bbox_playground.py` (visual de layout).
 
 *Limitação de idioma*: prompts, resumos e keywords são mantidos somente em PT-BR; este README em inglês é apenas referência.
+
+## Utilitários de OCR em C++23
+
+Rode os scripts diretamente da raiz com `cxx_execute` no PATH. O ambiente
+de referência usa Clang 23.1.2 em `CXX`, com `clang-scan-deps` da mesma
+instalação. O Tesseract precisa do modelo `eng`. Os módulos `leptonica` e
+`tesseract` são interfaces instaladas no registro do `cxx_make_module`.
+Os provedores `argparse`, `dotenv`, `openai` e `sqlite3` precisam estar
+visíveis via descoberta de módulos (inclua o diretório dos arquivos `.pc`
+do SDK em `PKG_CONFIG_PATH` quando necessário). Para conferir, use
+`cxx_execute --script detect-languages.cpp modules find tesseract` e repita
+para os demais imports. O detector também usa o pacote OpenSSL via pkg-config.
+
+- `./tsv.cpp imagem.png` emite TSV no stdout e grava `/tmp/po771.tsv` e
+  `/tmp/po771.hocr`. Confira esses destinos antes de rodar.
+- `./dewarp.cpp imagem.png pasta-nova --adaptive` grava a imagem de referência,
+  as variantes corrigidas disponíveis e as métricas. As coordenadas de um OCR
+  feito sobre uma variante pertencem àquela imagem.
+- `./detect-languages.cpp imagem.png pagina.tsv --dry-run` aceita TSV com ou
+  sem cabeçalho e imprime o prompt local, sem chamar o modelo. Omitir o TSV
+  executa OCR. Para manter o cache habitual fora do teste, use `--no-cache`
+  ou um caminho temporário em `--db`.
+
+As interfaces próprias ficam em `tools/ocr/modules/`, com o nome do módulo
+no nome do arquivo. As referências do experimento Gemma ficam em
+`scripts/playgrounds/gemma4-languages/`. Rode a regressão com
+`./tools/ocr/tests/layout.cpp`. O launcher lê o `.cxx.conf` ao lado do script.
+As configurações apontam para a base na raiz, em
+`.cxxexecute/compile_commands.json`. Use `clangd --compile-commands-dir=.cxxexecute`
+e `clang-tidy -p .cxxexecute` com o caminho registrado na base.
