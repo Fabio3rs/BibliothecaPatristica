@@ -986,3 +986,55 @@ test('summary and answer limits are independent across compatible providers', as
     assert.deepEqual(bodies.map((body) => body.stream), [false, true]);
   }
 });
+
+test('rejects incomplete HTTP 200 streams and preserves partial output for retry', async () => {
+  for (const [end, code] of [
+    [[], 'incomplete'],
+    [['[DONE]'], 'incomplete'],
+    [[{ choices: [{ delta: {}, finish_reason: 'length' }] }, '[DONE]'], 'incomplete'],
+    [[{ error: { code: 'timeout_idle', message: 'Idle timeout' } }], 'timeout'],
+  ]) {
+    const events = [];
+    const options = {
+      apiUrl: 'http://127.0.0.1:1456/v1', model: 'mock', systemPrompt: 'Research.',
+      conversationMessages: [{ role: 'user', content: 'Natal' }],
+      bridgeTimeouts: { total: 1800, renew: true },
+      executeTool: async () => assert.fail('Unexpected tool call'),
+      onEvent: (event) => events.push(event),
+      fetchImpl: async (_, req) => {
+        assert.deepEqual(JSON.parse(req.body).bibliotheca_timeouts, { total: 1800, renew: true });
+        return streamResponse([{ choices: [{ delta: { content: '| Lucas | Visitação de' } }] }, ...end]);
+      },
+    };
+    await assert.rejects(runChatCompletionLoop(options), error => {
+      assert.equal(error.code, code);
+      assert.equal(error.partialContent, '| Lucas | Visitação de');
+      assert.deepEqual(error.checkpoint.messages, options.conversationMessages);
+      return true;
+    });
+    assert.equal(events.some(event => event.type === 'complete'), false);
+    assert.equal(events.at(-1).payload.status, 200);
+    if (code === 'timeout') assert.equal(events.at(-1).payload.error_code, 'timeout_idle');
+  }
+});
+
+test('long diagnostic retains finish reason and usage without sending bridge options to other providers', async () => {
+  const events = [];
+  await runChatCompletionLoop({
+    apiUrl: 'https://provider.test/v1', model: 'mock', systemPrompt: 'Research.',
+    bridgeTimeouts: { idle: 40 }, executeTool: async () => ({}),
+    onEvent: event => events.push(event),
+    fetchImpl: async (_, req) => {
+      assert.equal(JSON.parse(req.body).bibliotheca_timeouts, undefined);
+      return streamResponse([
+        { choices: [{ delta: { content: 'x'.repeat(25000) }, finish_reason: 'stop' }] },
+        { choices: [], usage: { total_tokens: 5000 } }, '[DONE]',
+      ]);
+    },
+  });
+  const event = events.find(event => event.type === 'response');
+  assert.equal(event.payload.truncated, true);
+  assert.equal(event.payload.finish_reason, 'stop');
+  assert.equal(event.payload.usage.total_tokens, 5000);
+  assert.equal(events.at(-1).type, 'complete');
+});

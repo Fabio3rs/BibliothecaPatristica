@@ -56,6 +56,8 @@ const strings = {
   errorMissingPrompt: t.agentChatErrorMissingPrompt,
   errorAuth: t.agentChatErrorAuth,
   errorRateLimit: t.agentChatErrorRateLimit,
+  incomplete: t.agentChatIncomplete,
+  timeout: t.agentChatTimeout,
   errorNetwork: t.agentChatErrorNetwork,
   errorInvalidResponse: t.agentChatErrorInvalidResponse,
   errorEmptyResponse: t.agentChatErrorEmptyResponse,
@@ -267,6 +269,32 @@ const clientConfig = JSON.stringify({
                 </label>
               </div>
               <small>{t.agentChatTokenHint}</small>
+              <fieldset class="agent-chat-timeouts">
+                <legend>{t.agentChatBridgeTimes}</legend>
+                <div class="agent-chat-token-limits">
+                  <label>
+                    <span>{t.agentChatConnectTime}</span>
+                    <input type="number" data-timeout="connect" min="1" max="86400" placeholder="30" />
+                  </label>
+                  <label>
+                    <span>{t.agentChatIdleTime}</span>
+                    <input type="number" data-timeout="idle" min="1" max="86400" placeholder="120" />
+                  </label>
+                  <label>
+                    <span>{t.agentChatTotalTime}</span>
+                    <input type="number" data-timeout="total" min="1" max="86400" placeholder="900" />
+                  </label>
+                </div>
+                <label>
+                  <span>{t.agentChatRenewTime}</span>
+                  <select data-agent-role="renew-timeout">
+                    <option value="">{t.agentChatAutomatic}</option>
+                    <option value="true">{t.agentChatRenewYes}</option>
+                    <option value="false">{t.agentChatRenewNo}</option>
+                  </select>
+                </label>
+                <small>{t.agentChatTimeHint}</small>
+              </fieldset>
               <label>
                 <span>{t.agentChatSystemPrompt}</span>
                 <textarea data-agent-role="system-prompt" rows="7"></textarea>
@@ -511,6 +539,18 @@ const clientConfig = JSON.stringify({
   .agent-chat-settings-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .agent-chat-connection-test { min-height: 1.5rem; color: var(--color-muted); font-size: 0.78rem; line-height: 1.5; white-space: pre-line; }
   .agent-chat-settings-form label { display: grid; gap: var(--space-1); font-size: 0.82rem; font-weight: 700; }
+  .agent-chat-timeouts {
+    display: grid;
+    min-width: 0;
+    margin: 0;
+    gap: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    padding: var(--space-3);
+  }
+  .agent-chat-timeouts legend { font-size: 0.85rem; font-weight: 700; }
+  .agent-chat-timeouts select { min-height: 2.6rem; min-width: 0; }
+  .agent-chat-timeouts select,
   .agent-chat-settings-form input,
   .agent-chat-settings-form textarea,
   .agent-chat-composer textarea {
