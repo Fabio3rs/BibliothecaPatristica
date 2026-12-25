@@ -7,6 +7,7 @@ import {
   normalizeChatEndpoint,
   runChatCompletionLoop,
   selectCitedSources,
+  sanitizeAssistantContent,
 } from './agent-chat-core.js';
 import {
   parseSourceCitationGroup,
@@ -61,6 +62,7 @@ function loadSettings({ defaultPrompt, locale }) {
     : '';
   return {
     apiUrl: typeof stored.apiUrl === 'string' ? stored.apiUrl : '',
+    bridgeTimeouts: stored.bridgeTimeouts || {},
     tokenLimits: stored.tokenLimits || {},
     maxRounds: stored.maxRounds,
     maxToolCalls: stored.maxToolCalls,
@@ -82,6 +84,7 @@ function saveSettings(settings, config) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     apiUrl: settings.apiUrl,
     model: settings.model,
+    bridgeTimeouts: settings.bridgeTimeouts,
     tokenLimits: settings.tokenLimits,
     maxRounds: settings.maxRounds,
     maxToolCalls: settings.maxToolCalls,
@@ -288,6 +291,8 @@ function errorMessage(error, strings) {
     missing_prompt: strings.errorMissingPrompt,
     auth: strings.errorAuth,
     rate_limit: strings.errorRateLimit,
+    timeout: strings.timeout,
+    incomplete: strings.incomplete,
     network: strings.errorNetwork,
     invalid_response: strings.errorInvalidResponse,
     empty_response: strings.errorEmptyResponse,
@@ -427,6 +432,8 @@ function initializeAgentChat(root) {
   const apiUrlInput = find('api-url');
   const apiKeyInput = find('api-key');
   const modelInput = find('model');
+  const timeoutFields = [...settingsForm.querySelectorAll('[data-timeout]')];
+  const renewTimeout = find('renew-timeout');
   const tokenFields = [...settingsForm.querySelectorAll('[data-token-limit]')];
   const roundsInput = find('max-rounds');
   const callsInput = find('max-tool-calls');
@@ -475,7 +482,13 @@ function initializeAgentChat(root) {
   }
 
   function readSettings() {
+    const bridgeTimeouts = {};
+    for (const field of timeoutFields) {
+      if (field.value) bridgeTimeouts[field.dataset.timeout] = field.valueAsNumber;
+    }
+    if (renewTimeout.value) bridgeTimeouts.renew = renewTimeout.value === 'true';
     return {
+      bridgeTimeouts,
       apiUrl: apiUrlInput.value.trim(),
       model: modelInput.value.trim(),
       maxRounds: roundsInput.valueAsNumber,
@@ -492,6 +505,8 @@ function initializeAgentChat(root) {
   function syncSettingsForm() {
     apiUrlInput.value = settings.apiUrl;
     modelInput.value = settings.model;
+    for (const field of timeoutFields) field.value = settings.bridgeTimeouts[field.dataset.timeout] ?? '';
+    renewTimeout.value = String(settings.bridgeTimeouts.renew ?? '');
     for (const field of tokenFields) field.value = settings.tokenLimits[field.dataset.tokenLimit] ?? '';
     syncTokenLimits();
     roundsInput.value = settings.maxRounds ?? DEFAULT_MAX_ROUNDS;
@@ -550,7 +565,7 @@ function initializeAgentChat(root) {
     stopButton.hidden = !busy;
     input.disabled = busy;
     newChatButton.disabled = busy;
-    settingsForm.querySelectorAll('input, textarea, button').forEach((element) => {
+    settingsForm.querySelectorAll('input, textarea, select, button').forEach((element) => {
       if (element !== stopButton) element.disabled = busy;
     });
     drawer.setAttribute('aria-busy', busy ? 'true' : 'false');
@@ -1008,7 +1023,7 @@ function initializeAgentChat(root) {
     const userText = input.value.trim();
     if (!resume && !userText) return;
     syncTokenLimits();
-    const invalid = [roundsInput, callsInput, ...tokenFields].find((field) => !field.validity.valid);
+    const invalid = [roundsInput, callsInput, ...tokenFields, ...timeoutFields].find((field) => !field.validity.valid);
     if (invalid) {
       activateTab('debug');
       settingsDetails.open = true;
@@ -1055,6 +1070,7 @@ function initializeAgentChat(root) {
         model: settings.model,
         systemPrompt: composeAgentSystemPrompt(settings.systemPrompt, config.requiredPrompt),
         resume,
+        bridgeTimeouts: settings.bridgeTimeouts,
         contextPolicy: manualContextPolicy(settings.model, settings.tokenLimits),
         maxTokens: settings.tokenLimits.maxTokens,
         maxRounds: settings.maxRounds,
@@ -1108,6 +1124,10 @@ function initializeAgentChat(root) {
       const pause = normalized.code === 'tool_limit'
         ? strings.toolPause.replace('{limit}', settings.maxToolCalls)
         : normalized.code === 'round_limit' ? strings.roundPause.replace('{limit}', settings.maxRounds) : '';
+      if (normalized.partialContent) {
+        const partial = sanitizeAssistantContent(normalized.partialContent, conversationSources);
+        if (partial) appendMessage('assistant', partial, conversationSources, { error: true });
+      }
       const article = appendMessage('assistant', pause || errorMessage(normalized, strings), [], { error: !pause });
       if (checkpoint && normalized.code !== 'aborted') offerResume(article, checkpoint, Boolean(pause));
       if (pause) setStatus(strings.pauseStatus);

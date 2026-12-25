@@ -74,6 +74,9 @@ export function sanitizeDebugPayload(value, maxChars = DEBUG_MAX_CHARS) {
     for (const key of ['round', 'tool', 'call_id', 'duration_ms', 'status']) {
       if (['string', 'number', 'boolean'].includes(typeof sanitized[key])) envelope[key] = sanitized[key];
     }
+    if ('finish_reason' in sanitized) envelope.finish_reason = sanitized.finish_reason;
+    if (sanitized.usage) envelope.usage = sanitized.usage;
+    if (sanitized.error_code) envelope.error_code = sanitized.error_code;
     const result = sanitized.result;
     if (result && typeof result === 'object') {
       const data = result.data && typeof result.data === 'object' ? result.data : {};
@@ -300,10 +303,12 @@ async function readCompletionStream(response, onEvent, round) {
   let finishReason = null;
   let usage;
   let providerError = null;
+  let ended = false;
 
   function consumeData(rawData) {
     const data = rawData.trim();
-    if (!data || data === '[DONE]') return;
+    if (data === '[DONE]') ended = true;
+    if (!data || ended || providerError) return;
     let chunk;
     try {
       chunk = JSON.parse(data);
@@ -344,23 +349,27 @@ async function readCompletionStream(response, onEvent, round) {
     if (final && buffer.startsWith('data:')) consumeData(buffer.slice(5));
   }
 
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    consumeLines();
-  }
-  buffer += decoder.decode();
-  consumeLines(true);
-
-  if (providerError) {
-    throw new AgentChatError('provider', providerMessage(providerError) || 'Provider returned an error inside the stream.');
+  try {
+    while (!ended && !providerError) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      consumeLines();
+    }
+    buffer += decoder.decode();
+    consumeLines(true);
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error;
+    providerError = { error: { code: 'stream_interrupted', message: error.message } };
+  } finally {
+    reader.cancel().catch(() => {});
   }
   const normalizedCalls = [...toolCalls.entries()]
     .sort(([left], [right]) => left - right)
     .map(([index, call]) => normalizeToolCall(call, `call-${round}-${index + 1}`))
     .filter(Boolean);
   return {
+    ...(providerError ? { error: providerError.error } : {}),
     choices: [{
       message: {
         role,
@@ -394,65 +403,65 @@ async function requestCompletion({ endpoint, apiKey, body, fetchImpl, signal, on
   }
 
   const contentType = response.headers.get('content-type') || '';
-  if (response.ok && contentType.includes('text/event-stream')) {
-    let payload;
-    try {
+  const streaming = response.ok && contentType.includes('text/event-stream');
+  let payload;
+  try {
+    if (streaming) {
       payload = await readCompletionStream(response, onEvent, round);
-    } catch (error) {
-      if (error?.name === 'AbortError') throw new AgentChatError('aborted', 'Request aborted.');
-      throw error;
+    } else {
+      const text = await response.text();
+      payload = text ? JSON.parse(text) : null;
     }
-    emit(onEvent, 'response', {
-      round,
-      status: response.status,
-      duration_ms: Math.round(performance.now() - startedAt),
-      body: payload,
-    });
-    return payload;
+  } catch (error) {
+    if (error?.name === 'AbortError') throw new AgentChatError('aborted', 'Request aborted.');
+    if (response.ok) throw new AgentChatError('invalid_response', 'Provider returned an invalid response.', { status: response.status });
+    payload = null;
   }
 
-  const text = await response.text();
-  let payload = null;
-  if (text) {
-    try {
-      payload = JSON.parse(text);
-    } catch {
-      throw new AgentChatError('invalid_response', 'Provider returned invalid JSON.', {
-        status: response.status,
-        preview: text.slice(0, 600),
-      });
-    }
-  }
-
+  const choice = payload?.choices?.[0];
+  const reason = choice?.finish_reason;
+  const errorCode = payload?.error?.code;
   emit(onEvent, 'response', {
     round,
     status: response.status,
     duration_ms: Math.round(performance.now() - startedAt),
+    finish_reason: reason ?? null,
+    usage: payload?.usage ?? null,
+    error_code: errorCode,
     body: payload,
   });
 
-  if (!response.ok) {
-    const message = providerMessage(payload);
-    if (
-      body.reasoning_effort
-      && (response.status === 400 || response.status === 422)
-      && /reasoning|unknown (?:field|parameter)|unsupported (?:field|parameter)/i.test(message)
-    ) {
-      const fallbackBody = { ...body };
-      delete fallbackBody.reasoning_effort;
-      emit(onEvent, 'capability_fallback', { round, capability: 'reasoning_effort', message });
-      return requestCompletion({ endpoint, apiKey, body: fallbackBody, fetchImpl, signal, onEvent, round });
+  if (response.ok) {
+    // Legacy JSON providers sometimes omit finish_reason. A streaming EOF or
+    // [DONE] alone, however, does not confirm that generation finished.
+    const incomplete = (streaming || reason !== undefined)
+      && !['stop', 'tool_calls', 'function_call'].includes(reason);
+    if (payload?.error || incomplete) {
+      const error = new AgentChatError(
+        errorCode?.startsWith?.('timeout_') ? 'timeout' : 'incomplete',
+        providerMessage(payload) || (reason ? `finish_reason: ${reason}` : ''),
+      );
+      error.partialContent = choice?.message?.content;
+      throw error;
     }
-    const code = response.status === 401 || response.status === 403
-      ? 'auth'
-      : response.status === 429
-        ? 'rate_limit'
-        : 'provider';
-    throw new AgentChatError(code, message || `Provider returned HTTP ${response.status}.`, {
-      status: response.status,
-    });
+    return payload;
   }
-  return payload;
+
+  const message = providerMessage(payload);
+  if (
+    body.reasoning_effort
+    && (response.status === 400 || response.status === 422)
+    && /reasoning|unknown (?:field|parameter)|unsupported (?:field|parameter)/i.test(message)
+  ) {
+    const fallbackBody = { ...body };
+    delete fallbackBody.reasoning_effort;
+    emit(onEvent, 'capability_fallback', { round, capability: 'reasoning_effort', message });
+    return requestCompletion({ endpoint, apiKey, body: fallbackBody, fetchImpl, signal, onEvent, round });
+  }
+  const code = { 401: 'auth', 403: 'auth', 429: 'rate_limit', 504: 'timeout' }[response.status] || 'provider';
+  throw new AgentChatError(code, message || `Provider returned HTTP ${response.status}.`, {
+    status: response.status,
+  });
 }
 
 export function normalizeAssistantMessage(message, toolDefinitions, round) {
@@ -741,6 +750,7 @@ export async function runChatCompletionLoop(options) {
     resume,
     maxRounds = DEFAULT_MAX_ROUNDS,
     maxToolCalls = DEFAULT_MAX_TOOL_CALLS,
+    bridgeTimeouts,
     maxTokens,
     reasoningEffort = 'none',
     temperature,
@@ -757,6 +767,8 @@ export async function runChatCompletionLoop(options) {
   const isGptModel = /(?:^|[/:_-])gpt-/i.test(String(model).trim());
   const tokenLimit = (limit) => isGptModel ? { max_completion_tokens: limit } : { max_tokens: limit };
   const endpoint = normalizeChatEndpoint(apiUrl);
+  const localOptions = bridgeTimeouts && new URL(endpoint).origin === 'http://127.0.0.1:1456'
+    ? { bibliotheca_timeouts: bridgeTimeouts } : {};
   const contextState = resume?.contextState || priorContext;
   const registry = initializeSourceRegistry(resume?.sourceRegistry || sourceRegistry);
   const { sources, sourceIds } = registry;
@@ -798,6 +810,7 @@ export async function runChatCompletionLoop(options) {
         onEvent,
         round: 'context-compaction',
         body: {
+          ...localOptions,
           model: String(model).trim(),
           messages: [
             {
@@ -940,6 +953,7 @@ export async function runChatCompletionLoop(options) {
       ));
     }
     const body = {
+      ...localOptions,
       model: String(model).trim(),
       messages: requestMessages,
       tools: toolDefinitions,
@@ -982,7 +996,7 @@ export async function runChatCompletionLoop(options) {
       if (!content) throw interrupted(new AgentChatError('empty_response', 'Provider returned an empty answer.'));
       assistant.content = content;
       workingMessages.push(assistant);
-      emit(onEvent, 'complete', { rounds: round, tool_calls: totalToolCalls, usage });
+      emit(onEvent, 'complete', { finish_reason: choice.finish_reason ?? null, rounds: round, tool_calls: totalToolCalls, usage });
       return {
         content,
         messages: workingMessages,
