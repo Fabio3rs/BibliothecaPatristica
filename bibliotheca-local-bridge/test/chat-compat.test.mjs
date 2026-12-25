@@ -132,3 +132,56 @@ test('rejects arbitrary tools, host scope escapes, malformed or missing bearer',
   assert.equal(evil.status, 403);
   assert.throws(() => chatToResponses(body([{role:'user',content:'x'}],true,[{type:'mcp'}]),new LocalReasoningStore()));
 });
+
+test('idle cut after HTTP 200 returns an SSE error instead of a successful terminator', async t => {
+  const url = await bridge(t, async (_url, options) => {
+    assert.equal(JSON.parse(options.body).bibliotheca_timeouts, undefined);
+    return new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"type":"response.output_text.delta","delta":"Partial"}\n\n'));
+      },
+    }));
+  });
+  const response = await post(url, {
+    ...body([{ role: 'user', content: 'Long report' }]),
+    bibliotheca_timeouts: { idle: 1, renew: true },
+  });
+  assert.equal(response.status, 200);
+  const text = await response.text();
+  assert.match(text, /Partial/);
+  assert.match(text, /timeout_idle/);
+  assert.doesNotMatch(text, /\[DONE\]|"finish_reason":"stop"/);
+});
+
+test('before headers a connection timeout returns 504, invalid settings return 400', async t => {
+  const url = await bridge(t, async (_url, { signal }) => new Promise((_, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+  }));
+  const payload = body([{ role: 'user', content: 'Long report' }]);
+  assert.equal((await post(url, { ...payload, bibliotheca_timeouts: { connect: -1 } })).status, 400);
+  const response = await post(url, { ...payload, bibliotheca_timeouts: { connect: 1 } });
+  assert.equal(response.status, 504);
+  assert.equal((await response.json()).error.code, 'timeout_connect');
+});
+
+test('active upstream data extends the configured deadline for aggregated chat too', async t => {
+  const url = await bridge(t, async () => new Response(new ReadableStream({
+    async start(controller) {
+      const encoder = new TextEncoder();
+      for (const delta of ['Long', ' answer']) {
+        await new Promise(resolve => setTimeout(resolve, 600));
+        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'response.output_text.delta', delta })}\n\n`));
+      }
+      controller.enqueue(encoder.encode('data: {"type":"response.completed"}\n\n'));
+      controller.close();
+    },
+  })));
+  const response = await post(url, {
+    ...body([{ role: 'user', content: 'Long report' }], false),
+    bibliotheca_timeouts: { total: 1, idle: 1, renew: true },
+  });
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.choices[0].message.content, 'Long answer');
+  assert.equal(result.choices[0].finish_reason, 'stop');
+});

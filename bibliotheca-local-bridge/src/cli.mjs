@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { LocalStore } from './storage.mjs';
 import { login, TokenManager, revokeAndClear } from './oauth.mjs';
-import { listModels, openResponseStream, printResponseStream } from './openai.mjs';
+import { listModels, printResponseStream } from './openai.mjs';
+import { withInference } from './inference.mjs';
 import { createBridgeServer } from './proxy.mjs';
 
 const store = new LocalStore();
@@ -42,12 +43,11 @@ Não publica nada no GitHub nem usa sua chave de API.`);
   } else if (command === 'ask') {
     const [model, ...prompt] = args;
     if (!model || !prompt.length) throw new Error('Uso: ask MODELO "Pergunta de teste"');
-    const response = await openResponseStream({
+    await withInference({
       manager, body: {
         model, input: [{ role: 'user', content: prompt.join(' ') }],
-      }, signal: AbortSignal.timeout(120000)
-    });
-    await printResponseStream(response);
+      },
+    }, printResponseStream);
   } else if (command === 'serve') {
     const bridge = createBridgeServer({ manager });
     await bridge.listen();
