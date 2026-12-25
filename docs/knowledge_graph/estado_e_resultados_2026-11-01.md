@@ -85,7 +85,7 @@ contexto. Não foi criada uma exceção por conter a palavra “Google”.
 No replay de 13 respostas já salvas, **12 passaram a `metadata_pending` e uma
 permaneceu `context_provisional`**. Foi revalidação em leitura, não reclassificação
 persistida nem promoção em massa. Regras e versão estão documentadas no
-[pipeline v2](../pipeline_resumos_v2.md).
+[pipeline v2](../resumos/pipeline_resumos_v2.md).
 
 ## 3. Benchmark obtido
 
@@ -232,7 +232,7 @@ pela aceitação do item inteiro por um revisor das mesmas fontes, considerando
 significado, identidade, atribuição, modalidade e direção. Não é probabilidade
 de verdade de uma doutrina, nota global ou medida de completude.
 
-A [pesquisa sobre confiança verbalizada](../kg_model_confidence.md), incluindo
+A [pesquisa sobre confiança verbalizada](kg_model_confidence.md), incluindo
 trabalhos consultados de 2026, fundamentou uma hipótese de experimento. Não
 demonstramos calibração: a implementação mostra e exporta notas brutas, não aceita
 relações por limiar e não calcula Brier/ECE sem referências adjudicadas.
@@ -471,7 +471,7 @@ python scripts/playgrounds/kg_extractor_playground.py corpus-run \
 Esse último comando **faz inferência e pode gerar cobrança**. O `serve` apenas
 monitora a campanha iniciada pelo CLI. Se mudar o caminho do banco, usar o mesmo
 `--db` em todos os comandos. Mais exemplos e opções estão no
-[manual operacional](../kg_extractor_playground.md).
+[manual operacional](kg_extractor_playground.md).
 
 ## 12. Limitações e próximos passos
 

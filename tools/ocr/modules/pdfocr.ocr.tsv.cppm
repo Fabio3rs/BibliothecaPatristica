@@ -36,11 +36,13 @@ T number(std::string_view field, int line, int column) {
 
 // As views dos campos de texto referenciam bytes.
 export std::vector<TsvNode> read_tsv_lossless(std::string_view bytes,
-                                              int input_width, int input_height) {
+                                              int input_width, int input_height,
+                                              std::optional<std::array<int, 4>> roi = {}) {
     if (input_width <= 0 || input_height <= 0) {
         throw std::invalid_argument("Dimensões inválidas para o TSV");
     }
 
+    const auto root = roi.value_or(std::array{0, 0, input_width, input_height});
     std::vector<TsvNode> nodes;
     std::array<std::size_t, 5> ancestors{};
     int line = 0;
@@ -91,8 +93,7 @@ export std::vector<TsvNode> read_tsv_lossless(std::string_view bytes,
 
         std::optional<int> parent_row;
         if (level == 1) {
-            if (!nodes.empty() || left != 0 || top != 0 ||
-                width != input_width || height != input_height) {
+            if (!nodes.empty() || std::array{left, top, width, height} != root) {
                 invalid(line, "esperada uma única raiz com as dimensões do raster");
             }
         } else {

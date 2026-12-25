@@ -1,0 +1,350 @@
+{
+  "version": "missing-volumes-full-review-v1",
+  "review_type": "assistant_not_human_gold",
+  "scope": "Presence and editorial notation; not complete extraction or destination validation",
+  "cases": [
+    {
+      "volume": "PG114",
+      "physical": 79,
+      "status": "unextracted_index",
+      "source": "teste/PG114/text/a299e027-72ba-48f4-a6be-9b346db10378-079.txt",
+      "source_sha256": "12c36a2b8c4b367ea11eedf8020ace2759bc68ad446e1f10166f484e3ced22e5",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "CERTI AUCTORES GRÆCI,",
+          "span": [
+            2548,
+            2569
+          ],
+          "occurrences": 1
+        },
+        {
+          "role": "editorial_notice",
+          "quote": "Numeri ad eos te revocant quos in textu inter uncos posuimus.",
+          "span": [
+            2659,
+            2720
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_facsimile_and_ocr",
+      "note": "Autores; marcadores internos entre colchetes; regiões mistas em 79 e 84.",
+      "proposed_grammar": "clause_entries_internal_bracket_numbers",
+      "canonical_change": false,
+      "facsimile": "teste/PG114/images/PG114-079.png"
+    },
+    {
+      "volume": "PO002",
+      "physical": 568,
+      "status": "unextracted_index",
+      "source": "teste/PO002/text/3a441df3-4fd8-43ea-8009-0db01b8869dc-568.txt",
+      "source_sha256": "ddd87f7a1c355639c3ea433c003b7a10e94683b9cbd708047521fc48f9fdc912",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "INDEX DES NOMS PROPRES",
+          "span": [
+            111,
+            133
+          ],
+          "occurrences": 1
+        },
+        {
+          "role": "editorial_notice",
+          "quote": "(A = Assémani; Bº = Bedjan; S = Synaxarium; voy. supra, p. 420.)",
+          "span": [
+            210,
+            274
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_ocr",
+      "note": "Nomes gregos/siríacos, páginas e linhas, variantes e referências a outras edições.",
+      "proposed_grammar": "multilingual_names_page_line_external_editions",
+      "canonical_change": false
+    },
+    {
+      "volume": "PO007",
+      "physical": 98,
+      "status": "unextracted_index",
+      "source": "teste/PO007/text/b12002a8-e127-40c6-8775-42b18821d10d-098.txt",
+      "source_sha256": "75bb2425c69fc8ca9957f340956c1c5c8a8176b2fcdcb7d02082723d7868ce32",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "TABLE DES NOMS PROPRES",
+          "span": [
+            111,
+            133
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_facsimile_and_ocr",
+      "note": "Fac-símile contém referências numéricas omitidas no OCR atual desta página. Índice bíblico em 100 tem números disponíveis.",
+      "proposed_grammar": "names_source_incomplete_and_scripture_dot_leaders",
+      "canonical_change": false,
+      "facsimile": "teste/PO007/images/PO007-098.png"
+    },
+    {
+      "volume": "PO008",
+      "physical": 706,
+      "status": "unextracted_index",
+      "source": "teste/PO008/text/b44b3c65-b6a1-4d11-84f8-04b95b885221-706.txt",
+      "source_sha256": "9da5e845164acaedef3cab04aade6b1481c45c97ede07b9676dddcc99dad1110",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "TABLE ALPHABÉTIQUE",
+          "span": [
+            103,
+            121
+          ],
+          "occurrences": 1
+        },
+        {
+          "role": "editorial_notice",
+          "quote": "Les chiffres romains indiquent le livre; les chiffres gras, le numéro du canon; les autres chiffres, la pagination du fascicule.",
+          "span": [
+            127,
+            255
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_facsimile_and_ocr",
+      "note": "Vários índices entre fascículos; livro/cânon/página devem permanecer distintos.",
+      "proposed_grammar": "book_canon_fascicle_page",
+      "canonical_change": false,
+      "facsimile": "teste/PO008/images/PO008-706.png"
+    },
+    {
+      "volume": "PO011",
+      "physical": 496,
+      "status": "unextracted_index",
+      "source": "teste/PO011/text/546d2e7f-bb41-4238-a098-562786dfb958-496.txt",
+      "source_sha256": "1a36b3aa512ce707fa2c98605858ec4fb9f0575e216035bb61bb6c2c6a1aab35",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "TABLE DES CITATIONS",
+          "span": [
+            194,
+            213
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_ocr",
+      "note": "Índices gregos/franceses, bíblicos, nomes e palavras siríacas em vários fascículos.",
+      "proposed_grammar": "scripture_names_and_multilingual_lexical",
+      "canonical_change": false,
+      "additional_evidence": [
+        {
+          "source": "teste/PO011/text/546d2e7f-bb41-4238-a098-562786dfb958-501.txt",
+          "physical": 501,
+          "quote": "Table de tous les mots syriaques du présent fascicule",
+          "span": [
+            201,
+            254
+          ]
+        }
+      ]
+    },
+    {
+      "volume": "PO013",
+      "physical": 333,
+      "status": "unextracted_index",
+      "source": "teste/PO013/text/ac92b354-30b3-4cd4-b259-03beecf0a57a-333.txt",
+      "source_sha256": "166348b525348cbe281f9bc68939609ee4768d24feab14aaff21d08a1f39383b",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "TABLE DES CITATIONS",
+          "span": [
+            104,
+            123
+          ],
+          "occurrences": 1
+        },
+        {
+          "role": "editorial_notice",
+          "quote": "Nous renvoyons a la pagination mise entre crochets.",
+          "span": [
+            129,
+            180
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_ocr",
+      "note": "Índices de nomes, palavras e Bíblia em pelo menos dois fascículos.",
+      "proposed_grammar": "fascicle_page_and_subscript_lines",
+      "canonical_change": false,
+      "additional_evidence": [
+        {
+          "source": "teste/PO013/text/35a2fc74-f8b6-46ae-9a24-837f08dfcb1b-109.txt",
+          "physical": 109,
+          "quote": "Les chiffres renvoient a la page et à la ligne correspondantes.",
+          "span": [
+            139,
+            202
+          ]
+        },
+        {
+          "source": "teste/PO013/text/35a2fc74-f8b6-46ae-9a24-837f08dfcb1b-110.txt",
+          "physical": 110,
+          "quote": "Le dernier chiffre renvoie à la page correspondante.",
+          "span": [
+            140,
+            192
+          ]
+        }
+      ]
+    },
+    {
+      "volume": "PO018",
+      "physical": 519,
+      "status": "unextracted_index",
+      "source": "teste/PO018/text/cd2a5d23-7480-4116-a783-fb49cc50a195-519.txt",
+      "source_sha256": "91f3d4e66520d686782ac7dfebb4b91cd43c88cce8da1cde6377ffde92c497ab",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "DES PASSAGES DE LA SAINTE ÉCRITURE.",
+          "span": [
+            108,
+            143
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_ocr",
+      "note": "Destinos nomeados: Amulette K, Textes divers 11, Liturgie 9; não são páginas simples.",
+      "proposed_grammar": "scripture_to_named_divisions",
+      "canonical_change": false
+    },
+    {
+      "volume": "PG060",
+      "physical": 15,
+      "status": "other_structured_material",
+      "source": "teste/PG060/text/bcaaad3d-4ae7-49d4-a7c5-ba9e7a27a855-015.txt",
+      "source_sha256": "e26d4702be5e05788406f4ca62c59717023d3c940bb456ee358065bb12b18fc1",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "INDEX.",
+          "span": [
+            189,
+            195
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_ocr",
+      "note": "Catálogo das obras do tomo, conhecido na sondagem anterior.",
+      "proposed_grammar": "work_catalog",
+      "canonical_change": false
+    },
+    {
+      "volume": "PG139",
+      "physical": 552,
+      "status": "other_structured_material",
+      "source": "teste/PG139/text/b5b80d88-ee61-4574-ad29-a85087f8c5c6-552.txt",
+      "source_sha256": "fb51da6c4754b5b735719c691353f7763bc9a44cc2b02915f4c030e13259ce11",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "INDEX LIBRORUM XIV",
+          "span": [
+            277,
+            295
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_ocr",
+      "note": "Resumos bilíngues dos quatorze livros do Thesaurus.",
+      "proposed_grammar": "book_summaries",
+      "canonical_change": false
+    },
+    {
+      "volume": "PG160",
+      "physical": 652,
+      "status": "other_structured_material",
+      "source": "teste/PG160/text/f8dafe43-5e57-4b74-968f-7c7054290b3a-652.txt",
+      "source_sha256": "213518008508859e3da0e6466773ec335d8acc946818c9520eb999f5a7fce637",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "ΠΙΝΑΞ",
+          "span": [
+            220,
+            225
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_ocr",
+      "note": "Capítulos gregos agrupados por livro, não paginação.",
+      "proposed_grammar": "greek_ordinal_capitula",
+      "canonical_change": false
+    },
+    {
+      "volume": "PL129",
+      "physical": 696,
+      "status": "other_structured_material",
+      "source": "teste/PL129/text/78270c3e-29c1-455a-a8be-c10b119284f1-696.txt",
+      "source_sha256": "dcea093d2d04dd126e572691369ff5539abaaebe4d1cccc00911eb11814944c8",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "FORMULÆ ANTIQUÆ DE EPISCOPATU",
+          "span": [
+            4254,
+            4283
+          ],
+          "occurrences": 1
+        },
+        {
+          "role": "editorial_notice",
+          "quote": "(Vide Patrologiæ tom. LXXXVII.)",
+          "span": [
+            4696,
+            4727
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_ocr",
+      "note": "Listas ordinais de fórmulas; remissão a PL087.",
+      "proposed_grammar": "ordinal_formulas_cross_volume",
+      "canonical_change": false
+    },
+    {
+      "volume": "PO017",
+      "physical": 549,
+      "status": "other_structured_material",
+      "source": "teste/PO017/text/ea108c0e-d110-499c-8ce9-f3665dcd85f7-549.txt",
+      "source_sha256": "c3f23bee1d60a87b3362f20299f06ba6d1adc70948b20790afce28c9f6f8ab04",
+      "evidence": [
+        {
+          "role": "title",
+          "quote": "INDEX",
+          "span": [
+            98,
+            103
+          ],
+          "occurrences": 1
+        }
+      ],
+      "review": "assistant_ocr",
+      "note": "Sumário de fascículos/obras com escopos de tomo distintos.",
+      "proposed_grammar": "cross_volume_contents",
+      "canonical_change": false
+    }
+  ]
+}

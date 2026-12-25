@@ -1,0 +1,437 @@
+{
+  "version": "bounded-lexical-case-reviews-v1",
+  "selection": "Targeted diagnostic cases, not random independent quality sample",
+  "scoped_results": "data/index_catalog/scoped_body_links_20261107_002/results.jsonl",
+  "plan": "docs/fixtures/scoped_body_numbering.json",
+  "cases": [
+    {
+      "id": "PG043-internal-82",
+      "volume": "PG043",
+      "number": 82,
+      "affected_items_in_scoped_results": 32,
+      "item_id": "region-entry:06ec62d74612fa2a27ff86e95576a8916844415bda81c7afae5f0dd3c426df28",
+      "index_source": "teste/PG043/text/762f8313-f6ce-495c-ab2e-9e784a568711-480.txt",
+      "owner_raw": "λυσίπονοις στομάτεσσι",
+      "owner_span": [
+        939,
+        960
+      ],
+      "reference_raw": "82",
+      "reference_span": [
+        961,
+        963
+      ],
+      "index_sha256": "691c3ce7e3208d1b9b68fc0ad93d28a4df725ac45790e981a6e5514eecac6cd2",
+      "bounds": {
+        "lower": {
+          "number": 81,
+          "physical": [
+            417
+          ]
+        },
+        "upper": {
+          "number": 84,
+          "physical": [
+            419
+          ]
+        }
+      },
+      "candidate_physical": 418,
+      "destination": {
+        "source": "teste/PG043/text/a0aa3a6d-935a-4642-a137-a7b3c4c0c5db-418.txt",
+        "sha256": "18f5392f49d207094d8b231ddb327f984067bc9b523f3fa6cff2c4c21bd3cb18",
+        "span": [
+          1342,
+          1564
+        ],
+        "quote": "32 Μὴ γὰρ Χριστὸς ἄναξ λαοσσόος εἰ πόθεν ἔλθοι,\n    Ἔργων ὧν κάμεν οὗτος ὑπέρτερα θαύματα ῥέξει\n    Λυσσιπόνοις στομάτεσσι; 32 Πολυγλώσσοιο δὲ λαοῦ\n    Μεμφομένην ἀχάλινον ὑποτρύζοντος ἰωὴν,\n    Ἔκλυε λαὸς ἄπιστος ἀμαρτινό"
+      },
+      "classification": "destination_marker_substituted",
+      "observation": "Facsimile418 shows bold82/83; current OCR reads32/33 at those places. The index query and destination also differ by a doubled sigma, so exact matching alone misses this phrase.",
+      "reviewed_images": [
+        {
+          "path": "teste/PG043/images/PG043-418.png",
+          "sha256": "8ee6a1e115982638197d6b035ab8cff88c79f0dfa907eef60cfa151eff990dfe"
+        }
+      ],
+      "reviewer": "assistant_visual_review",
+      "human_reviewed": false,
+      "canonical_write_allowed": false,
+      "certified": false
+    },
+    {
+      "id": "PG043-internal-116",
+      "volume": "PG043",
+      "number": 116,
+      "affected_items_in_scoped_results": 27,
+      "item_id": "region-entry:bb8c5a44da0a13727276a09e61c7d28b8c37edecc3d1137989b2c9d4044f0dbb",
+      "index_source": "teste/PG043/text/762f8313-f6ce-495c-ab2e-9e784a568711-483.txt",
+      "owner_raw": "ὑποκλέπτεις φρένα μύθοις",
+      "owner_span": [
+        3074,
+        3098
+      ],
+      "reference_raw": "116",
+      "reference_span": [
+        3099,
+        3102
+      ],
+      "index_sha256": "c7d0813e43e24bcbadc5ec757e093e8c6b4ebc756719a0c6c34c967863246570",
+      "bounds": {
+        "lower": {
+          "number": 115,
+          "physical": [
+            430
+          ]
+        },
+        "upper": {
+          "number": 117,
+          "physical": [
+            431
+          ]
+        }
+      },
+      "candidate_physical": 431,
+      "destination": {
+        "source": "teste/PG043/text/a0aa3a6d-935a-4642-a137-a7b3c4c0c5db-431.txt",
+        "sha256": "94133af5a7ef1461afc0b4a6abd934d7b2d9309e6ac3ebbbea972038823c3478",
+        "span": [
+          3370,
+          3594
+        ],
+        "quote": "οι στεφανηδὸν ὁμόζυγες εἷν ἐνὶ χώρῳ\nΧριστὸν ἐκυκλώσαντο, καὶ ἔννεπον ἄφρονι μύθῳ·\nἩμείων τέο μέχρις ὑποκλέπτεις φρένα μύθοις;\nΕἰ σὺ Χριστὸς ἵκανες ἐτήτυμος, ἀμφαδὸν ἡμῖν\nἈγρομένοισι ἀγόρευε· τί καὶ τεὸν οὔνομα κεύθεις;\n25 Ἰη"
+      },
+      "classification": "destination_marker_omitted",
+      "observation": "Facsimile431 has bold116 at right above verse21. Current OCR omits116 but preserves the indexed three-word phrase exactly.",
+      "reviewed_images": [
+        {
+          "path": "teste/PG043/images/PG043-431.png",
+          "sha256": "d3773c440d8c62271683a44120ddd686f1cba2a17d2c765eb9f154d07d836902"
+        }
+      ],
+      "reviewer": "assistant_visual_review",
+      "human_reviewed": false,
+      "canonical_write_allowed": false,
+      "certified": false
+    },
+    {
+      "id": "PG043-internal-126",
+      "volume": "PG043",
+      "number": 126,
+      "affected_items_in_scoped_results": 22,
+      "item_id": "region-entry:4ae877b5c2c25f7e3fde14a3e80a603ad561ca60af9d4484343db1569bd2c778",
+      "index_source": "teste/PG043/text/762f8313-f6ce-495c-ab2e-9e784a568711-475.txt",
+      "owner_raw": "ἀνεπάλλετο ταρσῷ",
+      "owner_span": [
+        1876,
+        1892
+      ],
+      "reference_raw": "126",
+      "reference_span": [
+        1893,
+        1896
+      ],
+      "index_sha256": "5d04f0438d654b9fe88171d5a87dde4999c802f7d2bc65cb2c7df9f8386441dc",
+      "bounds": {
+        "lower": {
+          "number": 125,
+          "physical": [
+            434
+          ]
+        },
+        "upper": {
+          "number": 127,
+          "physical": [
+            435
+          ]
+        }
+      },
+      "candidate_physical": 435,
+      "destination": {
+        "source": "teste/PG043/text/a0aa3a6d-935a-4642-a137-a7b3c4c0c5db-435.txt",
+        "sha256": "1ebba931ce1ff68f2734c7004a6f3c000504324d1c9ddd39a35a143355634f64",
+        "span": [
+          3043,
+          3259
+        ],
+        "quote": "καλος ὅττι σαωτὴρ\n    Ἵκετο, καὶ καλέει σε. 29 Καὶ ὠκυτέρη πέλε μύθου\n    Κείνη ὅπως ἤκουσε· θοῷ δ᾿ ἀνεπάλλετο ταρσῷ,\n    Πένθει λυομένη καὶ χάρματι· φοιταλέη δὲ\n    Χριστὸν ἐς ἀγχικέλευθον ἀελλοπόδην εἶχε πορείην.\n "
+      },
+      "classification": "numbering_unresolved_lexical_candidate",
+      "observation": "Index475 visually reads126; current index OCR agrees. Exact indexed phrase is present435, after visible127 marker. No126 marker found in reviewed434/435 images. Preserve435 as lexical candidate; do not assert OCR omitted126 or silently change126 to127.",
+      "reviewed_images": [
+        {
+          "path": "teste/PG043/images/PG043-434.png",
+          "sha256": "ceee2c14c2910559b8f446dc047435da0fd29ed34ab07568b8609b0084c6465f"
+        },
+        {
+          "path": "teste/PG043/images/PG043-435.png",
+          "sha256": "cb9b1c01ffdb8457683ea27372474c3c229d41e7627519ac552fa62ce963e071"
+        },
+        {
+          "path": "teste/PG043/images/PG043-475.png",
+          "sha256": "becf818481d6b693b4651006a58bf48c2e903024c5de0c588c4d1e43ecb3414c"
+        }
+      ],
+      "reviewer": "assistant_visual_review",
+      "human_reviewed": false,
+      "canonical_write_allowed": false,
+      "certified": false
+    },
+    {
+      "id": "PG043-internal-174",
+      "volume": "PG043",
+      "number": 174,
+      "affected_items_in_scoped_results": 21,
+      "item_id": "region-entry:02aa2918ee7678c3847c82fe8cd4b79ddf2d0059fc697b88f3482bac6dc2bf50",
+      "index_source": "teste/PG043/text/762f8313-f6ce-495c-ab2e-9e784a568711-476.txt",
+      "owner_raw": "βαρύφροτος γυνή",
+      "owner_span": [
+        1389,
+        1404
+      ],
+      "reference_raw": "174",
+      "reference_span": [
+        1405,
+        1408
+      ],
+      "index_sha256": "d79dad4906fef062f6c16336b35ebfcb4db51f90a50bbbc460fca8a71dd9347f",
+      "bounds": {
+        "lower": {
+          "number": 173,
+          "physical": [
+            453
+          ]
+        },
+        "upper": {
+          "number": 178,
+          "physical": [
+            455
+          ]
+        }
+      },
+      "candidate_physical": 454,
+      "destination": {
+        "source": "teste/PG043/text/a0aa3a6d-935a-4642-a137-a7b3c4c0c5db-454.txt",
+        "sha256": "a300f852c14bff59a339aa74b5cb0f61111b9ad72b1236c66e9f8edba2496aa1",
+        "span": [
+          454,
+          669
+        ],
+        "quote": "ὐχ ὁσίοισι χαρήσεται· ἀλλὰ καὶ αὖθις\n    Πένθιμος ὑμετέρης μετανείσσεται οἷστρος ἀνίης·\n    21 Ὅττι γυνὴ βαρύφορτος ἄχος περὶ θυμὸν ἑλίσσει,\n    Ὀξυτέροις βελέεσσιν ἱμασσομένη τοκετοῖο·\n    Ὥρην γὰρ τρομέει βαρυώδιν"
+      },
+      "classification": "index_ocr_transposition_and_destination_marker_omission",
+      "observation": "Index476 prints βαρύφορτος γυνή174; index OCR/catalog has βαρύφροτος γυνή. Destination454 prints174 and γυνὴ βαρύφορτος. Fuzzy token comparison must allow both spelling error and reversed word order.",
+      "reviewed_images": [
+        {
+          "path": "teste/PG043/images/PG043-454.png",
+          "sha256": "2dd6cca03a3a49e729e5a1bdee4f9883a903b031657523f0d1882d225e8b294c"
+        },
+        {
+          "path": "teste/PG043/images/PG043-476.png",
+          "sha256": "ab9a72709fefbf12d876fddfca2ff31951bdae5dde9c3def12d32a4199c67ae6"
+        }
+      ],
+      "reviewer": "assistant_visual_review",
+      "human_reviewed": false,
+      "canonical_write_allowed": false,
+      "certified": false
+    },
+    {
+      "id": "PG043-internal-176",
+      "volume": "PG043",
+      "number": 176,
+      "affected_items_in_scoped_results": 16,
+      "item_id": "region-entry:815969a6f0b0c738794b67c2e1cf6f277ec6f81a7d0f8bd67a8895dd1be7b87f",
+      "index_source": "teste/PG043/text/762f8313-f6ce-495c-ab2e-9e784a568711-475.txt",
+      "owner_raw": "ἀπόσσυτος ἄλλος ἀπ' ἄλλου",
+      "owner_span": [
+        4292,
+        4317
+      ],
+      "reference_raw": "176",
+      "reference_span": [
+        4318,
+        4321
+      ],
+      "index_sha256": "5d04f0438d654b9fe88171d5a87dde4999c802f7d2bc65cb2c7df9f8386441dc",
+      "bounds": {
+        "lower": {
+          "number": 173,
+          "physical": [
+            453
+          ]
+        },
+        "upper": {
+          "number": 178,
+          "physical": [
+            455
+          ]
+        }
+      },
+      "candidate_physical": 455,
+      "destination": {
+        "source": "teste/PG043/text/a0aa3a6d-935a-4642-a137-a7b3c4c0c5db-455.txt",
+        "sha256": "c2aba4c9933cb7ad51acb3da54171fa87b5af9b0cd27ae241435598da65ea15b",
+        "span": [
+          1680,
+          1889
+        ],
+        "quote": "ς ἐμῷ πειθεῦτε μύθῳ;\n    32 Ἐγγὺθι δὲ χρόνος οὗτος ὅτε σκίδνασθε φεύγοντες\n    Εἰς ν οἶκον ἕκαστος, ἀπόσσυτος ἄλλος ἀπ' ἄλλου,\n    Μοῦνον ἐμὲ προλιπόντες· ἐγὼ δ' ὅτε λαὸς ἱκάνει\n    Δήϊος, οὐ μόνος εἰμί, καὶ ε"
+      },
+      "classification": "destination_marker_omitted_with_continuation",
+      "observation": "Facsimile454 has bold176 low in Greek column; indexed phrase continues into455. The physical marker file alone cannot contain every indexed phrase.",
+      "reviewed_images": [
+        {
+          "path": "teste/PG043/images/PG043-454.png",
+          "sha256": "2dd6cca03a3a49e729e5a1bdee4f9883a903b031657523f0d1882d225e8b294c"
+        }
+      ],
+      "reviewer": "assistant_visual_review",
+      "human_reviewed": false,
+      "canonical_write_allowed": false,
+      "certified": false
+    },
+    {
+      "id": "PL167-internal-181",
+      "volume": "PL167",
+      "number": 181,
+      "affected_items_in_scoped_results": 12,
+      "item_id": "region-entry:7e2d2642d95cd85a73c24b45a82390aa5d560e89ef9af81ac8c12bea9d1c7c6f",
+      "index_source": "teste/PL167/text/3d84081a-518b-4edf-b6bd-8a46ccd580ae-926.txt",
+      "owner_raw": "Digitus Dei, est Spiritus, et, quære",
+      "owner_span": [
+        3034,
+        3070
+      ],
+      "reference_raw": "181",
+      "reference_span": [
+        3072,
+        3075
+      ],
+      "index_sha256": "bdbe937528356816282931f7f34fca45be0f789b8eda64d2d7187b6ac446c7c4",
+      "bounds": {
+        "lower": {
+          "number": 180,
+          "physical": [
+            302
+          ]
+        },
+        "upper": {
+          "number": 182,
+          "physical": [
+            304
+          ]
+        }
+      },
+      "candidate_physical": 304,
+      "destination": {
+        "source": "teste/PL167/text/eef5733f-1579-4d57-8b1a-f56c1a022f23-304.txt",
+        "sha256": "e9253effe94e0d1cd25c2ecfdfcd22ebacda3682a1405d0d839608180b048f6b",
+        "span": [
+          3474,
+          3693
+        ],
+        "quote": ".\n    \n    Quid quod ciniphes sint in omni terra Ægypti, quæ malefici facere non valentes dixerunt: Digitus Dei est hic.\n    \n    Dixit Dominus ad Moysen: Loquere Aaron, extende virgiam tuam, et percute pulverem terræ, "
+      },
+      "classification": "destination_marker_omitted_with_continuation",
+      "observation": "Facsimile303 prints bold181 in right column, omitted in current OCR. Digitus Dei passage continues304; lemma is an editorial summary and is not a verbatim full-sentence quotation.",
+      "reviewed_images": [
+        {
+          "path": "teste/PL167/images/PL167-303.png",
+          "sha256": "5be602e297ce8aa7bd4a7c40b6f2d47fc8b12f48e2564a34a513434ead744226"
+        }
+      ],
+      "reviewer": "assistant_visual_review",
+      "human_reviewed": false,
+      "canonical_write_allowed": false,
+      "certified": false
+    },
+    {
+      "id": "PL167-internal-190",
+      "volume": "PL167",
+      "number": 190,
+      "affected_items_in_scoped_results": 12,
+      "item_id": "region-entry:0f09a0bcd193176a203b56aa0b7cb96c8ea98774e0d42aa2343df5a5c133fe12",
+      "index_source": "teste/PL167/text/3d84081a-518b-4edf-b6bd-8a46ccd580ae-923.txt",
+      "owner_raw": "Calceamenta in pedibus habere, est mortuorum exem-\n    pla respicere",
+      "owner_span": [
+        5244,
+        5312
+      ],
+      "reference_raw": "190",
+      "reference_span": [
+        5314,
+        5317
+      ],
+      "index_sha256": "4c514df6fecd8326d26609e5b3e1c6e210c4b001821f1fbfcb57cdd2c240f252",
+      "bounds": {
+        "lower": {
+          "number": 189,
+          "physical": [
+            312
+          ]
+        },
+        "upper": {
+          "number": 191,
+          "physical": [
+            315
+          ]
+        }
+      },
+      "candidate_physical": 314,
+      "destination": {
+        "source": "teste/PL167/text/eef5733f-1579-4d57-8b1a-f56c1a022f23-314.txt",
+        "sha256": "0eb99df1898fc2581d98eb4b49df3dd5b1361174c53e1e3acf39c88f18aebf25",
+        "span": [
+          4559,
+          4788
+        ],
+        "quote": "ternam patriam præcesserunt? Quorum\n    dum exempla conspicimus, nostri operis pedes mu-\n    nimus. Calceamenta in pedibus habere, est mortuo-\n    rum vitam respicere, et nostra vestigia a peccati\n    vulnere custodire. « Tenente"
+      },
+      "classification": "destination_marker_omitted_with_continuation",
+      "observation": "Index923 visibly cites190. Facsimile313 prints190 near bottom right; OCR omits it. Index phrase points to discussion314. Index says mortuorum exempla respicere, body mortuorum vitam respicere: real paraphrase rather than necessarily OCR error.",
+      "reviewed_images": [
+        {
+          "path": "teste/PL167/images/PL167-313.png",
+          "sha256": "29624a6a227c2f80d67638c8e41203024c9214729f82cedf87d04def54c79919"
+        },
+        {
+          "path": "teste/PL167/images/PL167-314.png",
+          "sha256": "b5c4bcc36a2294d7111378f887be7bd4154bed7f9c390e05f730bd3f73534e08"
+        },
+        {
+          "path": "teste/PL167/images/PL167-923.png",
+          "sha256": "a2871cbb4d11bed2161f916f93b4897ceaa32106373024959f7c157ef344fa15"
+        }
+      ],
+      "reviewer": "assistant_visual_review",
+      "human_reviewed": false,
+      "canonical_write_allowed": false,
+      "certified": false
+    },
+    {
+      "id": "PG043-index-list-consumed-as-owner",
+      "item_id": "region-entry:03a7331274f9679c9a20bec388a7c89683b4bb86375161e24cbcfac868307cd2",
+      "volume": "PG043",
+      "index": {
+        "source": "teste/PG043/text/762f8313-f6ce-495c-ab2e-9e784a568711-475.txt",
+        "sha256": "5d04f0438d654b9fe88171d5a87dde4999c802f7d2bc65cb2c7df9f8386441dc",
+        "span": [
+          5067,
+          5290
+        ],
+        "quote": "θοστρώτῳ 198.\n    ἀρτιθαλὴς κοῦρος 106.\n    ἀρτιτόκου διὰ κόλπου 108.\n    ἀρτιτύπου ὀπωπῆς 102.\n    ἀρτιφαὴς ἀνήρ 104, 174.\n    ἀρτιφανὴς ὀμίχλῃ 62.\n    ἀρτιφύτοις πετάλοις 162.\n    ἀρτιχόρευτον ἑορτὴν 76.\n    ἀρτιχύτων ὑδά"
+      },
+      "owner_raw": "ἀρτιφαὴς ἀνήρ 104",
+      "reference_raw": "174",
+      "classification": "parser_reference_list_truncated",
+      "observation": "Facsimile475 and OCR agree on the numeric list104,174. Catalog assigns104 to owner and retains only174 as reference. Detect numeric suffix in owner adjacent to comma and numeric reference; reparse whole source line as one list, preserving original IDs and spans in proposal. Do not globally strip digits from labels.",
+      "reviewed_images": [
+        "teste/PG043/images/PG043-475.png"
+      ],
+      "human_reviewed": false,
+      "certified": false,
+      "canonical_write_allowed": false
+    }
+  ]
+}

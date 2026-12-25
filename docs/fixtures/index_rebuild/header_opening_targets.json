@@ -1,0 +1,119 @@
+{
+  "profiles": [
+    {
+      "id": "pg151-opening-targets-v1",
+      "volume": "PG151",
+      "mode": "greek_body",
+      "body_pages": [
+        9,
+        266
+      ],
+      "index_pages": [
+        687,
+        690
+      ],
+      "reference_namespaces": [
+        "internal_text_number"
+      ],
+      "maximum_number": 234,
+      "anchors": [
+        {
+          "number": 1,
+          "physical": 9,
+          "source": "teste/PG151/text/1a886d6a-a89c-4895-8cac-6b068a04be7e-009.txt",
+          "quote": "\n    1 Ἀδελφοὶ μὲν ἡμες πάντες, ς ἑνὸς δεσπότου καὶ ποιητοῦ, ὃν καὶ Πατέρα κατὰ τοῦτο κεκτήμεθα κοινόν· ἀλ",
+          "review": "assistant_facsimile"
+        },
+        {
+          "number": 120,
+          "physical": 141,
+          "source": "teste/PG151/text/865e4f97-5f2d-48e0-b518-f334427d22e2-141.txt",
+          "quote": "αι,\n    ἀναλόγως τῇ πρὸς τὸν Θεὸν καὶ τὰ θεῖα λόγια μελέτῃ·\n    Θέρμη 120 γάρ τις ἐγγίνεται τῇ καρδίᾳ διὰ τῆς\n    μελέτης ταύτης, ὡς μύδας τοὺς πονηροὺς ἀποσβύ-\n    σασα λογ",
+          "review": "assistant_facsimile"
+        },
+        {
+          "number": 234,
+          "physical": 266,
+          "source": "teste/PG151/text/9ae41e82-775a-4830-8d55-387ce90354ad-266.txt",
+          "quote": "ς ἀσφαλεῖς, οἱ δὲ μὴ\n    μόνον οὐ μετενόησαν οὐδὲ προσέσχον, ἀλλὰ καὶ 234\n    ὕβριν ἀνταπέδωκαν, καὶ φόνοις ἐμείξαντο τοὺς εὐαγγελιστάς, καὶ τὴν πόλιν αὐτῶν ἐμπρήσονται. Τίς",
+          "review": "assistant_facsimile"
+        }
+      ],
+      "notice": {
+        "source": "teste/PG151/text/68ac5c7d-63d1-4c33-b041-a86e3994a693-687.txt",
+        "quote": "Hujusce voluminis col. 9 ; sed require ad numeros crassiores textui insertos."
+      },
+      "sequence": {
+        "min_anchors": 7,
+        "max_number_gap": 8,
+        "max_file_gap": 12
+      },
+      "max_marker_files": 4,
+      "max_window_pages": 9,
+      "gap_recovery": true
+    },
+    {
+      "id": "po009-opening-targets-v1",
+      "volume": "PO009",
+      "mode": "fascicle_header",
+      "body_pages": [
+        499,
+        677
+      ],
+      "index_pages": [
+        678,
+        685
+      ],
+      "reference_namespaces": [
+        "page",
+        "page_line"
+      ],
+      "maximum_number": 179,
+      "anchors": [
+        {
+          "number": 9,
+          "physical": 507,
+          "source": "teste/PO009/text/e408d0d8-83d6-4af6-8456-70f12bcffb93-507.txt",
+          "quote": "\n    [9] INTRODUCTION. 497\n  ",
+          "review": "ocr_header"
+        },
+        {
+          "number": 34,
+          "physical": 532,
+          "source": "teste/PO009/text/66d1c848-2a5b-48d3-b372-91d652c795f5-532.txt",
+          "quote": "\n    522 BARḤADBEŠABBA ʿARBAIA. — HISTOIRE. [34\n  ",
+          "review": "assistant_facsimile"
+        },
+        {
+          "number": 179,
+          "physical": 677,
+          "source": "teste/PO009/text/0e03511b-9b6c-4829-bbf9-93e57563b56b-677.txt",
+          "quote": "\n    [179] CONTROVERSE AVEC LES MACÉDONIENS. 667\n  ",
+          "review": "ocr_header"
+        }
+      ],
+      "notice": {
+        "source": "teste/PO009/text/e408d0d8-83d6-4af6-8456-70f12bcffb93-499.txt",
+        "quote": "L'HISTOIRE DE BARḤADBESABBA 'ARBAÏA"
+      },
+      "sequence": {
+        "min_anchors": 7,
+        "max_number_gap": 8,
+        "max_file_gap": 12
+      },
+      "max_marker_files": 4,
+      "max_window_pages": 9,
+      "gap_recovery": true,
+      "notation": "page_subscript",
+      "notation_by_index_pages": [
+        {
+          "pages": [
+            678,
+            679
+          ],
+          "notation": "page_list"
+        }
+      ]
+    }
+  ]
+}

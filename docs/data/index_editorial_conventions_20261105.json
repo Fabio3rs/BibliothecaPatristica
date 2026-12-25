@@ -1,0 +1,153 @@
+{
+  "version": "editorial-evidence-v1",
+  "offset_unit": "unicode_codepoint",
+  "span_convention": "half_open",
+  "records": [
+    {
+      "id": "PL003-tertullian-notation",
+      "evidence_type": "explicit_editorial_declaration",
+      "volume": "PL003",
+      "physical_page": 807,
+      "ocr_path": "teste/PL003/text/18af8a0f-5a90-4c9e-b2bd-8cf36fc44e37-807.txt",
+      "ocr_sha256": "d9077106851d2dba8066485abff9ad2fb5df65a0ccdce705e4afc50b7dd1126c",
+      "quote_raw": "Prior nota arithmetica, charactere Romano descripta, indicat tomum; posterior, charactere Arabico, columnam; littera, columnæ partem quæ eidem litteræ subjacet.",
+      "char_start": 4288,
+      "char_end": 4448,
+      "image_path": "teste/PL003/images/PL003-807.png",
+      "image_sha256": "1c3b9391075e56cfc2000f62ae81003b04b20173eac285df0cdf3322c206ff17",
+      "visual_check": {
+        "date": "2026-11-05",
+        "method": "direct_facsimile_inspection",
+        "scope": "cited_note_or_title_only"
+      },
+      "interpretation": {
+        "roman": "tome",
+        "arabic": "column",
+        "letter": "part_of_column"
+      },
+      "applicability": {
+        "section_title": "INDEX GENERALIS. IN OPERA TERTULLIANI.",
+        "opening_physical_page": 807,
+        "end_status": "not_established_by_this_record",
+        "volume_wide": false
+      },
+      "automatic_destination_mapping": false
+    },
+    {
+      "id": "PG104-photius-latin-numbers",
+      "evidence_type": "explicit_editorial_declaration",
+      "volume": "PG104",
+      "physical_page": 777,
+      "ocr_path": "teste/PG104/text/e9eabad1-5b62-4dd4-a0de-cdb99e55fd81-777.txt",
+      "ocr_sha256": "371db5744c180a5ea4e0cf4ba53e0b875ba4e8b32e821b9bd7616995cc44a41f",
+      "quote_raw": "Revocatur lector ad numeros grandiores textui Latino intermistos.",
+      "char_start": 437,
+      "char_end": 502,
+      "image_path": "teste/PG104/images/PG104-777.png",
+      "image_sha256": "232ed5632e164ac9b52f30df6d083c181cea089827f05f93c87bf9c07896250c",
+      "visual_check": {
+        "date": "2026-11-05",
+        "method": "direct_facsimile_inspection",
+        "scope": "cited_note_or_title_only"
+      },
+      "interpretation": {
+        "numeric_locator": "larger_numbers_interspersed_in_latin_text",
+        "a_b_meaning": "not_defined_by_this_note",
+        "physical_file_number": "not_implied",
+        "migne_column_number": "not_established"
+      },
+      "applicability": {
+        "section_title": "INDEX RERUM ET VERBORUM MEMORABILIUM QUÆ IN PHOTII BIBLIOTHECA REPERIUNTUR.",
+        "opening_physical_page": 777,
+        "end_status": "not_established_by_this_record",
+        "volume_wide": false
+      },
+      "automatic_destination_mapping": false
+    },
+    {
+      "id": "PL088-ferrandus-crisconius-title",
+      "evidence_type": "explicit_section_title",
+      "volume": "PL088",
+      "physical_page": 664,
+      "ocr_path": "teste/PL088/text/4821b51c-304e-447a-a7b4-2c196d2e17ac-664.txt",
+      "ocr_sha256": "ea6763843fac2874c1e217ad9b46b5b6ab36aeb6ee52de432664069f30ba870e",
+      "quote_raw": "INDEX RERUM\n    QUÆ CONTINENTUR\n    IN FERRANDI BREVIATIONE CANONUM, ET CRISCONII BREVIARIO CANONICO.",
+      "char_start": 96,
+      "char_end": 197,
+      "image_path": "teste/PL088/images/PL088-664.png",
+      "image_sha256": "ef6822aae0dd8ac45ed425f619b511a8ee90bfe29df91650b94590b11e4ea947",
+      "visual_check": {
+        "date": "2026-11-05",
+        "method": "direct_facsimile_inspection",
+        "scope": "cited_note_or_title_only"
+      },
+      "interpretation": {
+        "indexed_works": [
+          "Ferrandi Breviatio canonum",
+          "Crisconii Breviarium canonicum"
+        ],
+        "label_mapping_basis": "title_and_visual_column_headings",
+        "numeric_unit": "not_defined_by_title_alone"
+      },
+      "applicability": {
+        "section_title": "INDEX RERUM",
+        "opening_physical_page": 664,
+        "end_physical_page": 673,
+        "end_before_evidence_id": "PL088-index-alter-title",
+        "volume_wide": false
+      },
+      "automatic_destination_mapping": false,
+      "visual_only_observation": {
+        "text_reading": "FERR. CRISC.",
+        "location": "top of left numeric columns, above A entries; F. C. over right columns",
+        "ocr_span": null,
+        "status": "observed_in_facsimile_missing_from_current_OCR",
+        "meaning": "F./C. correspond to Ferrandus/Crisconius in this table",
+        "basis": "expanded_abbreviations_and_title",
+        "image_bbox": null,
+        "source_repair_applied": false
+      }
+    },
+    {
+      "id": "PL088-index-alter-title",
+      "evidence_type": "explicit_section_title",
+      "volume": "PL088",
+      "physical_page": 673,
+      "ocr_path": "teste/PL088/text/4821b51c-304e-447a-a7b4-2c196d2e17ac-673.txt",
+      "ocr_sha256": "3cd7cfe9bca27cde63615864f03c0bdf61e8b5bc05b5bb844cc79829986a4d79",
+      "quote_raw": "INDEX ALTER\n    Quo canonum conciliorum, atque Ferrandi et Cresconii capitulorum consonantia\n    demonstratur.",
+      "char_start": 6509,
+      "char_end": 6619,
+      "image_path": "teste/PL088/images/PL088-673.png",
+      "image_sha256": "9e2f367d4e938e12706e5268ce761b814e8d97d964f143ec8d200c0ed780b8d2",
+      "visual_check": {
+        "date": "2026-11-05",
+        "method": "direct_facsimile_inspection",
+        "scope": "cited_note_or_title_only"
+      },
+      "interpretation": {
+        "section_kind": "council_canons_and_ferrandus_cresconius_chapters_concordance",
+        "column_labels": [
+          "Cap.",
+          "F.",
+          "C."
+        ],
+        "distinct_from_preceding_two_cell_rows": true
+      },
+      "applicability": {
+        "section_title": "INDEX ALTER",
+        "opening_physical_page": 673,
+        "opening_within_page": true,
+        "running_header_is_not_boundary": true,
+        "end_status": "not_established_by_this_record",
+        "volume_wide": false
+      },
+      "automatic_destination_mapping": false
+    }
+  ],
+  "limitations": [
+    "Evidence registry, not an automatically propagated edition map.",
+    "No universal expansion of ibid., v. or Cf. established by these notes.",
+    "No OCR or production database changes."
+  ]
+}

@@ -2,11 +2,11 @@
 
 Estes arquivos são exemplos reais de validação manual para o helper:
 
-- [pg003_manual_validation.json](/homessddata/Projects/pdfocr/docs/examples/index_target_locator/pg003_manual_validation.json:1)
-- [pg036_manual_validation.json](/homessddata/Projects/pdfocr/docs/examples/index_target_locator/pg036_manual_validation.json:1)
-- [pl143_manual_validation.json](/homessddata/Projects/pdfocr/docs/examples/index_target_locator/pl143_manual_validation.json:1)
-- [pl198_manual_validation.json](/homessddata/Projects/pdfocr/docs/examples/index_target_locator/pl198_manual_validation.json:1)
-- [po025_manual_validation.json](/homessddata/Projects/pdfocr/docs/examples/index_target_locator/po025_manual_validation.json:1)
+- [pg003_manual_validation.json](pg003_manual_validation.json)
+- [pg036_manual_validation.json](pg036_manual_validation.json)
+- [pl143_manual_validation.json](pl143_manual_validation.json)
+- [pl198_manual_validation.json](pl198_manual_validation.json)
+- [po025_manual_validation.json](po025_manual_validation.json)
 
 Eles ficam separados de `data/` e do pipeline real de importação.
 

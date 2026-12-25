@@ -69,7 +69,7 @@ export std::string write_page_xml(const ColumnLayout &layout) {
             scale(box.left + box.width, layout.width, true),
             scale(box.top + box.height, layout.height, true));
         require(xmlNewProp(node, xml_chars("tipo"), xml_chars("outro")) != nullptr);
-        require(xmlNewProp(node, xml_chars("script"), xml_chars("desconhecido")) != nullptr);
+        require(xmlNewProp(node, xml_chars("script"), xml_chars(block.script.c_str())) != nullptr);
         require(xmlNewProp(node, xml_chars("bbox"), xml_chars(bbox.c_str())) != nullptr);
     }
     if (!has_text) {

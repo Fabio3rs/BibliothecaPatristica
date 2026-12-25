@@ -38,9 +38,9 @@ def main():
              f"The read-only SQLite snapshot contains {profile['eligible_generations']:,} eligible generations in the explicitly selected scope. "
              f"There are **{profile['promoted_eligible']} eligible promoted generations**. No legacy summary or keywords_v1 was used as benchmark text.", "",
              "Inspected implementations: `resumo_v2.py`, the v2 path in `resumo_serial.py`, "
-             "`docs/pipeline_resumos_v2.md`, `tools/report_resumos_v2.py`, `tools/corpus_utils.py`, "
+             "`docs/resumos/pipeline_resumos_v2.md`, `tools/report_resumos_v2.py`, `tools/corpus_utils.py`, "
              "`tools/ocr_xml_utils.py`, scripture normalization/extraction utilities, and "
-             "`docs/pipeline_citacoes_biblicas_deterministicas.md`. Reused the repository’s "
+             "`docs/indices/escrituras/pipeline_citacoes_biblicas_deterministicas.md`. Reused the repository’s "
              "filename page-number resolution, XML parser, text normalization, v2 output-hash function, "
              "and read-only `ScanTask`/`scan_file_task` scripture detector. No production pipeline was altered.", "",
              f"Actual database: `{profile['database']}` ({profile['database_size_bytes']:,} bytes). "

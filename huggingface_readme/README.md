@@ -256,5 +256,5 @@ If you use this dataset in your research, please cite:
 
 ## Related Work
 
-- [BibliothecaPatristica site](https://github.com/Fabio3rs/BibliothecaPatristica) — searchable interface over the corpus using PageFind
+- [BibliothecaPatristica site](https://github.com/Fabio3rs/BibliothecaPatristica) — searchable interface over the corpus using PatrologiaIndexer
 - [latin-codec](https://github.com/Fabio3rs/latin-codec) — empirical research on Latin as a compression/specification format for LLM contexts

@@ -292,7 +292,7 @@ def report(db_path):
               '', 'Proveniência: `item_origins`, `candidate_origins`, `localization_results` e `metadata` no banco. '
               'Evidências completas dos candidatos são comprimidas sem perda em `candidate_storage`; '
               'a view `candidates` é decodificada por `tools.indexing.entry_parser_bulk.readonly`.',
-              '', 'Reprodução e comandos: `docs/index_search_consolidation.md`. Nenhuma inferência ou modificação canônica nesta campanha.']
+              '', 'Reprodução e comandos: `docs/indices/catalogo/index_search_consolidation.md`. Nenhuma inferência ou modificação canônica nesta campanha.']
     db_path.with_name('report.md').write_text('\n'.join(lines)+'\n')
     print(encoded(summary))
 

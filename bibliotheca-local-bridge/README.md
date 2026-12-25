@@ -191,3 +191,24 @@ conexões em Configurações do ChatGPT.
 - [Termos do SIWC](https://openai.com/policies/sign-in-with-chatgpt-terms/)
 
 - [MDN: CORS e Authorization](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Headers)
+
+## Prazos de inferência
+
+Os comandos `serve` e `ask` usam os seguintes valores por requisição.
+
+| Variável de ambiente | Padrão | Efeito |
+| --- | --- | --- |
+| `BIBLIOTHECA_CONNECT_SECONDS` | 30 | Tempo até receber os cabeçalhos da resposta |
+| `BIBLIOTHECA_IDLE_SECONDS` | 120 | Espera pelo primeiro trecho e entre trechos do corpo da resposta |
+| `BIBLIOTHECA_TOTAL_SECONDS` | 900 | Prazo da inferência, incluindo a conexão |
+| `BIBLIOTHECA_RENEW_ON_DATA` | `false` | Com `true`, cada trecho recebido reinicia também o prazo de inferência |
+
+Os tempos aceitam de 1 a 86400 segundos inteiros. Com renovação, uma transmissão ativa pode continuar sem limite absoluto de duração. O prazo de inatividade continua em vigor. Para iniciar com renovação e tolerar até cinco minutos de silêncio, execute
+
+```sh
+BIBLIOTHECA_IDLE_SECONDS=300 BIBLIOTHECA_RENEW_ON_DATA=true node src/cli.mjs serve
+```
+
+No AgentChat, **Configurar → Opções avançadas → Tempos da Bridge local** permite substituir os padrões por requisição em `http://127.0.0.1:1456/v1`. Os campos vazios e a opção automática respeitam o ambiente do processo. O objeto opcional `bibliotheca_timeouts` aceita `connect`, `idle`, `total` e `renew` em Chat Completions e fica na Bridge. O teste de conexão tem seu próprio prazo curto.
+
+Reinicie a Bridge após atualizar o código ou alterar o ambiente e cole o novo token de pareamento. Antes dos cabeçalhos, um prazo expirado gera HTTP 504. Em uma transmissão já iniciada, a Bridge envia um erro SSE com código `timeout_connect`, `timeout_idle` ou `timeout_total` e encerra sem sinalizar sucesso. O chat preserva o texto parcial na tela. Tentar novamente solicita outra resposta com o histórico de ferramentas já concluídas.

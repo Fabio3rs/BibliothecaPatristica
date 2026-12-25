@@ -1,0 +1,63 @@
+{
+  "files": [
+    {
+      "original": "data/index_entry_parser/pg046_clause_recovery_002/selection.json",
+      "preserved": "docs/fixtures/index_rebuild/overrides/pg046_pl217_selected_pages.json",
+      "sha256": "af6425c48f79143e3ddeb98a34a90937e47f5feb84321af4364d5dea82d803e7",
+      "bytes": 7744,
+      "copy_kind": "verbatim"
+    },
+    {
+      "original": "data/index_entry_parser/profiles/structured_pg046_pl217_23.json",
+      "preserved": "docs/fixtures/index_rebuild/overrides/pg046_pl217_recovery_input.json",
+      "sha256": "855ad59429cd9b1a6b1816c516ae56defdd96bbb3179c9ce872273d43c73a4dd",
+      "bytes": 8780,
+      "copy_kind": "verbatim"
+    },
+    {
+      "original": "data/index_entry_parser/pg046_635_segmented_002/visual_fragment_links.json",
+      "preserved": "docs/fixtures/index_rebuild/overrides/pg046_visual_fragment_links.json",
+      "sha256": "db34cf0a36ff837ab833356f5194fe38bc6539cd5f7557954ab1573dc3172c6e",
+      "bytes": 3322,
+      "copy_kind": "verbatim"
+    },
+    {
+      "original": "data/index_entry_parser/pg046_clause_recovery_002/numeric_repair_proposals.json",
+      "preserved": "docs/fixtures/index_rebuild/overrides/pg046_numeric_proposals_not_applied.json",
+      "sha256": "adde232eb093e6632df2a2650320083829ff4c3dfeceba5e830d4c89ad717368",
+      "bytes": 2895,
+      "copy_kind": "verbatim"
+    },
+    {
+      "original": "data/index_entry_parser/source_repair_visual_001/proposals.json",
+      "preserved": "docs/fixtures/index_rebuild/overrides/source_repair_visual_review.json",
+      "sha256": "576f8a2c449d40d26952613d15604bac4821983d54c82d23ee133b3529df6bc8",
+      "bytes": 22519,
+      "copy_kind": "verbatim"
+    },
+    {
+      "original": "data/index_entry_parser/global_targets_20261106_004/config.json",
+      "preserved": "docs/fixtures/index_rebuild/overrides/pg110_survey_override.json",
+      "sha256": "0c2348facde44a09ef9b241ef0b94834313ca1cc18c2f87a0684309c7bedab74",
+      "bytes": 3675,
+      "copy_kind": "configuration_projection",
+      "original_sha256": "dea3d52a570002e6e98f05d0ac85d737481db0958d6bc67c99e461585006ce47"
+    },
+    {
+      "original": "data/index_catalog/global_lexical_versions_004/config.json",
+      "preserved": "docs/fixtures/index_rebuild/overrides/pg110_lexical_override.json",
+      "sha256": "eb28874d7368e138c7158c106eede5922b61a0fc6e02db7a42b67889fa0cde2f",
+      "bytes": 1255,
+      "copy_kind": "configuration_projection",
+      "original_sha256": "c1509e1c245b97926e8c63711e12e89e19c90b44ea2a1be3c627fce3fc67d882"
+    },
+    {
+      "original": "data/index_catalog/unrepresented_regions_20261106_002/summary.json",
+      "preserved": "docs/fixtures/index_rebuild/overrides/regional_volume_selection.json",
+      "sha256": "edca15963d5c052b0fa459b5f90222bde3df1bfff9eeeac43240ad115e27b80e",
+      "bytes": 1771,
+      "copy_kind": "selection_projection",
+      "original_sha256": "7561f50657bc8d6d16fd2847f4a711f4df65cbdd5aa544c8211804ffbb9089e2"
+    }
+  ]
+}

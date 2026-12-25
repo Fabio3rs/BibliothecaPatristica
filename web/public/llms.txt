@@ -15,7 +15,7 @@ The underlying historical works and editions are public-domain material. Project
 ## Essential Documentation
 
 - [Project overview](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/README.en.md): English overview of the collections, history, site, pipeline, limitations, and current status.
-- [OCR corpus and structured text format](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/docs/CORPUS_OCR_FORMAT.md): Canonical guide to storage, custom XML, reading order, viewer representations, cleaning, provenance, and reuse.
+- [OCR corpus and structured text format](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/docs/ocr/CORPUS_OCR_FORMAT.md): Canonical guide to storage, custom XML, reading order, viewer representations, cleaning, provenance, and reuse.
 - [Technical pipeline](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/docs/PIPELINE.md): End-to-end OCR, enrichment, indexing, and static-publication architecture; primarily in Portuguese with an English abstract.
 - [Migne-specific Tesseract model](https://github.com/Fabio3rs/migne-tesseract): Custom OCR model used alongside multilingual Tesseract and VLM/LLM stages for Migne's printed material.
 - [Licensing notice](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/LICENSE-NOTICE.md): Concise distinction among code, generated data, source images, and third-party components.
@@ -41,4 +41,4 @@ The underlying historical works and editions are public-domain material. Project
 - [Contribution guide](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/CONTRIBUTING.md): Repository scope, setup, data constraints, testing, and contribution expectations.
 - [OCR producer and prompts](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/main2.py): Multimodal OCR orchestration, transcription contract, verification, and rerun logic.
 - [Web viewer implementation](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/web/src/components/pages/ViewerPage.astro): Client-side structured reading, raw XML, and visual-layout renderers.
-- [Semantic unification paper](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/docs/LLM_unification_paper_en.md): Project method for reconciling heterogeneous LLM outputs into stable schemas.
+- [Semantic unification paper](https://raw.githubusercontent.com/Fabio3rs/BibliothecaPatristica/refs/heads/codex/docs/artigos/LLM_unification_paper_en.md): Project method for reconciling heterogeneous LLM outputs into stable schemas.

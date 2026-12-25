@@ -39,7 +39,7 @@ Sources: [Bibliothèque Interuniversitaire de la Sorbonne — PL](https://www.bi
 - `main2.py` — page-by-page multimodal OCR using multilingual Tesseract, the custom [`migne-tesseract`](https://github.com/Fabio3rs/migne-tesseract) model, VLM/LLM stages, OpenCV, and OMP-limited parallelism.
 - `resumo_serial.py` — generates per-page summaries/keywords from `.txt` (default Ollama; OpenAI optional).
 - `download/` — see `download/README.md` for fetching PDFs (`download.py`) and checking missing ones (`checkfaltantes.py`).
-- `web/` — Astro static website with Pagefind search and multilingual navigation.
+- `web/` — Astro static website with PatrologiaIndexer (WASM) search and multilingual navigation.
 - `requirements.txt` — minimal deps: numpy, opencv-python, Pillow, pytesseract, pdf2image.
 
 ## Quick start
@@ -80,9 +80,9 @@ assessments to reprocessing. See the diagram, commands, and exceptions in the
 
 ## Related documentation
 - Two-pass VLM with three-way OCR reconciliation: `docs/PIPELINE.md#three-way-ocr-english`
-- OCR corpus and structured text format: `docs/CORPUS_OCR_FORMAT.md`
-- Semantic unification paper (English): `docs/LLM_unification_paper_en.md`
-- Versão em Português / Portuguese version: `docs/LLM_unification_paper.md`
+- OCR corpus and structured text format: `docs/ocr/CORPUS_OCR_FORMAT.md`
+- Semantic unification paper (English): `docs/artigos/LLM_unification_paper_en.md`
+- Versão em Português / Portuguese version: `docs/artigos/LLM_unification_paper.md`
 
 ## Prereqs
 - Python 3.10+, Tesseract (lat/grc), Poppler (`pdftocairo`).
@@ -104,7 +104,7 @@ assessments to reprocessing. See the diagram, commands, and exceptions in the
 
 ## Status / Roadmap
 - OCR stable; summaries/keywords running.
-- Astro + Pagefind website published on GitHub Pages.
+- Astro + PatrologiaIndexer website published on GitHub Pages.
 - Ongoing: OCR cleaning/normalization and gap fixes.
 - Broader editorial and alphabetical indexes and search refinements are ongoing.
 

@@ -6,7 +6,7 @@ combinação engine+modelo+prompt catalogada em ``ocr_engine_versions``.
 Prompts e textos são armazenados inline; diffs são calculados dinamicamente.
 SHA256 é usado em toda comparação de igualdade (texto, imagem, prompts).
 
-Veja ``docs/VERSIONING_PLAN.md`` para o plano completo de design.
+Veja ``docs/ocr/VERSIONING_PLAN.md`` para o plano completo de design.
 """
 
 from __future__ import annotations

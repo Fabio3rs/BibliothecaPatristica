@@ -147,7 +147,7 @@ def run(args):
         raise ValueError("Require top-k > 0, 0 <= editorial-slots <= top-k, numeric-radius >= 0")
     if set(args.header_section) & KNOWN_INTERNAL_NUMBERING:
         raise ValueError("Section cites internal bold numbers, not header columns; "
-                         "see docs/pg069_rachel_editorial_audit.md")
+                         "see docs/historico/2026/pg/pg069_rachel_editorial_audit.md")
     args.out.mkdir(parents=True, exist_ok=False)
     results_path = args.run / "results.json"
     sample_path = args.run / "sample.json"

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "pl167-internal-body-v1",
+      "volume": "PL167",
+      "section_ids": [
+        "34fdf480b7cfcd11ac3f4c0c"
+      ],
+      "index_pages": [
+        921,
+        940
+      ],
+      "body_pages": [
+        104,
+        920
+      ],
+      "maximum_number": 740,
+      "notice": {
+        "source": "teste/PL167/text/3d84081a-518b-4edf-b6bd-8a46ccd580ae-921.txt",
+        "quote": "Revocatur lector ad numeros crassiores textui insertos."
+      },
+      "anchors": [
+        {
+          "number": 308,
+          "physical": 450,
+          "source": "teste/PL167/text/509cdb8d-7cf3-476d-86a8-8fd5856db36e-450.txt",
+          "quote": "\n    308 CAPUT IX.\n    De obitu Aaron, quod mystice sacerdotium Judæorum\n",
+          "source_sha256": "695dedfa231207e09cc8f805a71f148c6f20b70f2254a4a0091ec3e468c6cb44",
+          "image": "teste/PL167/images/PL167-450.png",
+          "image_sha256": "53b7c86dc29df052c0bfe43901f8fd1dad987057fb15ab275e99fc874acf463b",
+          "reviewer": "assistant_visual",
+          "human_reviewed": false
+        }
+      ],
+      "sequence": {
+        "min_anchors": 7,
+        "max_number_gap": 2,
+        "max_file_gap": 3
+      },
+      "max_marker_files": 4,
+      "max_window_pages": 4,
+      "previous_page_context": 0
+    },
+    {
+      "id": "pg043-internal-body-v1",
+      "volume": "PG043",
+      "section_ids": [
+        "992264903237dd3a2011fccf"
+      ],
+      "index_pages": [
+        474,
+        484
+      ],
+      "body_pages": [
+        388,
+        473
+      ],
+      "maximum_number": 226,
+      "notice": {
+        "source": "teste/PG043/text/762f8313-f6ce-495c-ab2e-9e784a568711-474.txt",
+        "quote": "Revocatur Lector ad numeros grandiores textui insertos."
+      },
+      "anchors": [
+        {
+          "number": 14,
+          "physical": 393,
+          "source": "teste/PG043/text/c89c8086-798c-4d67-bd84-532c746555aa-393.txt",
+          "quote": "u Vidi alticomis commo-\n    rantem 14 sub ramis, Oculis et mente non præ-\n    sentem videns. 50 Nathan",
+          "source_sha256": "3a22c3ca0754f2a9ccf6eace79b7c0b351ed33730848e973ee60cbd78077e97d",
+          "image": "teste/PG043/images/PG043-393.png",
+          "image_sha256": "b4aa114699e12d7a359d98686771ae11bc34abdd7302c7c85212fee930b7b9ee",
+          "reviewer": "assistant_visual",
+          "human_reviewed": false
+        },
+        {
+          "number": 64,
+          "physical": 412,
+          "source": "teste/PG043/text/a0aa3a6d-935a-4642-a137-a7b3c4c0c5db-412.txt",
+          "quote": "οντοπόροιο μιῆς ἐπὶ νηὸς Ἰησος\n    64 Ἀγχιάλοισι ἑτάροισι συνέπλεεν, ἀλλ' ὅτι μοῦνοι\n    Γαῖαν ἐς ἀντι",
+          "source_sha256": "6cb3fd4b0420d4fcabb812485a6db362546b4872fb30bd88e0ea8c80b1381d01",
+          "image": "teste/PG043/images/PG043-412.png",
+          "image_sha256": "b59dbcaa04fa69a3b6b6774f6e1ceafa39674e8d2dd6fe59478d772ac172843e",
+          "reviewer": "assistant_visual",
+          "human_reviewed": false
+        },
+        {
+          "number": 114,
+          "physical": 430,
+          "source": "teste/PG043/text/a0aa3a6d-935a-4642-a137-a7b3c4c0c5db-430.txt",
+          "quote": ", τὴν οὐ χρόνος οἶδεν ὀλέσσαι.\n    114 11 Ἠδὲ περισσὸν ἔχοιεν ὑπέρτερον. Εἰμ δὲ ποιμὴν\n    Καλὸς ἐγώ · ",
+          "source_sha256": "0f9b5bd67c9ea873c2bee87ac263559a0c9a9d2ac9ef268c5a45826b20765aae",
+          "image": "teste/PG043/images/PG043-430.png",
+          "image_sha256": "397ff1bc2ccbd2a67ab836cb7463e1633ab4cebb97e252a4583cb2441fc3827d",
+          "reviewer": "assistant_visual",
+          "human_reviewed": false
+        }
+      ],
+      "sequence": {
+        "min_anchors": 7,
+        "max_number_gap": 2,
+        "max_file_gap": 3
+      },
+      "max_marker_files": 4,
+      "max_window_pages": 4,
+      "previous_page_context": 1
+    }
+  ]
+}

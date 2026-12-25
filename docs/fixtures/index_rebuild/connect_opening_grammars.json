@@ -1,0 +1,20 @@
+{
+  "version": "opening-target-connection-v1",
+  "extraction_plan": "docs/fixtures/index_rebuild/index_openings_pg104_pl217.json",
+  "bibliotheca_profile": "docs/examples/literal_target_links/pg104_photius_ab.json",
+  "epistle_volumes": ["PL214", "PL215", "PL216", "PL217"],
+  "syntagma": {
+    "volume": "PG104", "first": 240, "last": 527, "maximum": 479,
+    "start_quote": "SYNTAGMA",
+    "end_quote": "NOMOCANON",
+    "reviewed_markers": [
+      {"physical": 240, "number": 1, "quote": "1 CAPUT PRIMUM. — De theologia et fide orthodoxa."},
+      {"physical": 240, "number": 2, "quote": "2 sive Eudoxianorum"},
+      {"physical": 526, "number": 478, "quote": "478 quatuor substratus"},
+      {"physical": 526, "number": 479, "quote": "479 4. Qui autem in non voluntario nocturno fluxu"}
+    ],
+    "sequence": {"min_anchors": 7, "max_number_gap": 2, "max_file_gap": 3},
+    "visual_evidence": ["teste/PG104/images/PG104-240.png", "teste/PG104/images/PG104-526.png"],
+    "review_scope": "Internal bold numbers 1/2 and 478/479 inspected on facsimiles on 2026-11-07. Intermediate sequence matches are candidates, not certified readings. The Nomocanon begins within physical 527."
+  }
+}

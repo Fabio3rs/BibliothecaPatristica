@@ -1,0 +1,800 @@
+{
+  "version": "po015-lexical-visual-v1",
+  "reviewer": "assistant",
+  "human_reviewed": false,
+  "sample_manifest": {
+    "path": "/homessddata/Projects/pdfocr/data/index_catalog/po015_lexical_002/review_sample.json",
+    "sha256": "7794d6be08f9cc31d65c3233e1db68cbda5d3c9e7be8dc6f3681dcbe435c3d9a"
+  },
+  "evidence": {
+    "path": "/homessddata/Projects/pdfocr/data/index_catalog/po015_lexical_002/evidence.json",
+    "sha256": "054e0d45b18783f669d03689b10c756dee0b8ba4d344af7ced23894efa1e93cc"
+  },
+  "selection": "Seed 20261106, two per lexical method, excludes seven previously checked pairs. Stratified diagnostic sample, not blinded or a precision estimate.",
+  "algorithm_changed_after_visual_review": false,
+  "counts": {
+    "reviewed_pairs": 8,
+    "supported_lexical_positives": 6,
+    "lexical_false_negatives": 2,
+    "target_images": 6,
+    "index_images": 2
+  },
+  "reviews": [
+    {
+      "ref_id": "17be75d326e802eaffbb:r9",
+      "name_raw": "Μωϋσς",
+      "method": "exact",
+      "ref_raw": "63, 3, 5",
+      "target_files": [
+        {
+          "physical": 241,
+          "file": "/homessddata/Projects/pdfocr/teste/PO015/text/2de56204-e453-4db1-9868-8ce30500cccb-241.txt",
+          "sha256": "f3b1c9e5f9cd3fe309711359214e6f34d32a4b97a8c00671f46eb2c0ff0dd30c",
+          "header": "[63] LA RÉDEMPTION. 233",
+          "numbers": [
+            63
+          ],
+          "sequence_support": {
+            "chain_length": 86,
+            "witness": [
+              [
+                56,
+                234
+              ],
+              [
+                57,
+                235
+              ],
+              [
+                58,
+                236
+              ],
+              [
+                59,
+                237
+              ],
+              [
+                60,
+                238
+              ],
+              [
+                61,
+                239
+              ],
+              [
+                62,
+                240
+              ],
+              [
+                63,
+                241
+              ],
+              [
+                64,
+                242
+              ],
+              [
+                66,
+                244
+              ],
+              [
+                67,
+                245
+              ],
+              [
+                68,
+                246
+              ],
+              [
+                70,
+                248
+              ],
+              [
+                72,
+                250
+              ],
+              [
+                73,
+                251
+              ]
+            ]
+          }
+        }
+      ],
+      "index_source": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+      "review_status": "assistant_visual_review",
+      "selection": "seeded_by_match_method_excluding_previous_visual_pairs",
+      "human_reviewed": false,
+      "outcome": "positive_supported_with_ocr_warning",
+      "observation": "Moisés visível nas linhas 3 e 5 da página 63. O impresso preserva o nome completo; OCR do índice e uma ocorrência no destino repetem Μωϋσς. Igualdade OCR não certifica grafia.",
+      "index_image": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-298.png",
+        "sha256": "c61e696567811450d0632f6475556394a6f6c31e435b9857750a0d24185f13d2"
+      },
+      "target_images": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-241.png",
+          "sha256": "d929b09a7f193afd312f6b978e7d5fccb8bc3f28819d822f24821dff6f944388"
+        }
+      ],
+      "index_ocr": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+        "sha256": "3644ce2fe4460e0c0c4cc05efb6b041afd430d9de41672c43628d42a19d087b9"
+      },
+      "target_ocr": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/text/2de56204-e453-4db1-9868-8ce30500cccb-241.txt",
+          "sha256": "f3b1c9e5f9cd3fe309711359214e6f34d32a4b97a8c00671f46eb2c0ff0dd30c"
+        }
+      ]
+    },
+    {
+      "ref_id": "236c9836590819fe6f26:r6",
+      "name_raw": "Ἕλληνες",
+      "method": "exact",
+      "ref_raw": "88, 13",
+      "target_files": [
+        {
+          "physical": 266,
+          "file": "/homessddata/Projects/pdfocr/teste/PO015/text/2de56204-e453-4db1-9868-8ce30500cccb-266.txt",
+          "sha256": "e8f9921862e731c13298c7b2a6e72978003a71471ec2f5f2326c3c8aab50193f",
+          "header": "258 LES TROPHÉES DE DAMAS. [88]",
+          "numbers": [
+            88
+          ],
+          "sequence_support": {
+            "chain_length": 86,
+            "witness": [
+              [
+                80,
+                258
+              ],
+              [
+                82,
+                260
+              ],
+              [
+                83,
+                261
+              ],
+              [
+                84,
+                262
+              ],
+              [
+                85,
+                263
+              ],
+              [
+                86,
+                264
+              ],
+              [
+                87,
+                265
+              ],
+              [
+                88,
+                266
+              ],
+              [
+                89,
+                267
+              ],
+              [
+                90,
+                268
+              ],
+              [
+                91,
+                269
+              ],
+              [
+                92,
+                270
+              ],
+              [
+                93,
+                271
+              ],
+              [
+                94,
+                272
+              ],
+              [
+                96,
+                274
+              ]
+            ]
+          }
+        }
+      ],
+      "index_source": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-297.txt",
+      "review_status": "assistant_visual_review",
+      "selection": "seeded_by_match_method_excluding_previous_visual_pairs",
+      "human_reviewed": false,
+      "outcome": "positive_supported",
+      "observation": "Ἕλληνες visível na linha grega 13 da página editorial 88. Índice em 297 inclui 88,13.",
+      "index_image": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-297.png",
+        "sha256": "d550b80855bbfc5d3e56b266af8ae6753d4e8c6f3e93c77db31fc4d5d180d1e4"
+      },
+      "target_images": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-266.png",
+          "sha256": "c2be3aefb73c690fcb71ce590d60586069d047c34490ffdffe46d3b31662d5ab"
+        }
+      ],
+      "index_ocr": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-297.txt",
+        "sha256": "3d054e602f6f2a5acf76f18690cdc87221f7968dd9fc1aabbd5b9c714fb5be6a"
+      },
+      "target_ocr": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/text/2de56204-e453-4db1-9868-8ce30500cccb-266.txt",
+          "sha256": "e8f9921862e731c13298c7b2a6e72978003a71471ec2f5f2326c3c8aab50193f"
+        }
+      ]
+    },
+    {
+      "ref_id": "43a3a75e78c78b8ce6f3:r1",
+      "name_raw": "Ὀκταύιος",
+      "method": "normalized",
+      "ref_raw": "98, 14.",
+      "target_files": [
+        {
+          "physical": 276,
+          "file": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-276.txt",
+          "sha256": "970c2e634ed901baa4a73a7f517c5e971c1b25bde79f3528a6784e8b1da66f0c",
+          "header": "268 LES TROPHÉES DE DAMAS. [98]",
+          "numbers": [
+            98
+          ],
+          "sequence_support": {
+            "chain_length": 86,
+            "witness": [
+              [
+                90,
+                268
+              ],
+              [
+                91,
+                269
+              ],
+              [
+                92,
+                270
+              ],
+              [
+                93,
+                271
+              ],
+              [
+                94,
+                272
+              ],
+              [
+                96,
+                274
+              ],
+              [
+                97,
+                275
+              ],
+              [
+                98,
+                276
+              ],
+              [
+                99,
+                277
+              ],
+              [
+                100,
+                278
+              ]
+            ]
+          }
+        }
+      ],
+      "index_source": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+      "review_status": "assistant_visual_review",
+      "selection": "seeded_by_match_method_excluding_previous_visual_pairs",
+      "human_reviewed": false,
+      "outcome": "positive_supported",
+      "observation": "Octávio visível na linha 14 da página 98, junto de César/Augusto. Índice remete a 98,14; normalização elimina divergência de acento no OCR.",
+      "index_image": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-298.png",
+        "sha256": "c61e696567811450d0632f6475556394a6f6c31e435b9857750a0d24185f13d2"
+      },
+      "target_images": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-276.png",
+          "sha256": "1ecc7c4cba301147529d962710fe285c0b7296ada77b47706f1c8c42d8f6717a"
+        }
+      ],
+      "index_ocr": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+        "sha256": "3644ce2fe4460e0c0c4cc05efb6b041afd430d9de41672c43628d42a19d087b9"
+      },
+      "target_ocr": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-276.txt",
+          "sha256": "970c2e634ed901baa4a73a7f517c5e971c1b25bde79f3528a6784e8b1da66f0c"
+        }
+      ]
+    },
+    {
+      "ref_id": "805ef504772b74c27c4c:r5",
+      "name_raw": "Ἰσραὴλ",
+      "method": "normalized",
+      "ref_raw": "58, 4",
+      "target_files": [
+        {
+          "physical": 236,
+          "file": "/homessddata/Projects/pdfocr/teste/PO015/text/2de56204-e453-4db1-9868-8ce30500cccb-236.txt",
+          "sha256": "321bb3895c1bca4a247d21718598fbbead60c2ac7efa58e5340338882648480e",
+          "header": "228 LES TROPHÉES DE DAMAS. [58]",
+          "numbers": [
+            58
+          ],
+          "sequence_support": {
+            "chain_length": 86,
+            "witness": [
+              [
+                51,
+                229
+              ],
+              [
+                52,
+                230
+              ],
+              [
+                53,
+                231
+              ],
+              [
+                54,
+                232
+              ],
+              [
+                55,
+                233
+              ],
+              [
+                56,
+                234
+              ],
+              [
+                57,
+                235
+              ],
+              [
+                58,
+                236
+              ],
+              [
+                59,
+                237
+              ],
+              [
+                60,
+                238
+              ],
+              [
+                61,
+                239
+              ],
+              [
+                62,
+                240
+              ],
+              [
+                63,
+                241
+              ],
+              [
+                64,
+                242
+              ],
+              [
+                66,
+                244
+              ]
+            ]
+          }
+        }
+      ],
+      "index_source": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+      "review_status": "assistant_visual_review",
+      "selection": "seeded_by_match_method_excluding_previous_visual_pairs",
+      "human_reviewed": false,
+      "outcome": "positive_supported",
+      "observation": "Ἰσραήλ visível na linha 4 da página 58; referência impressa 58,4 sob Ἰσραήλ no índice.",
+      "index_image": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-298.png",
+        "sha256": "c61e696567811450d0632f6475556394a6f6c31e435b9857750a0d24185f13d2"
+      },
+      "target_images": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-236.png",
+          "sha256": "48fb09bcf6d92646b508f826387d4ea1eb23ddc30b06a6065df37ae5b59a4f35"
+        }
+      ],
+      "index_ocr": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+        "sha256": "3644ce2fe4460e0c0c4cc05efb6b041afd430d9de41672c43628d42a19d087b9"
+      },
+      "target_ocr": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/text/2de56204-e453-4db1-9868-8ce30500cccb-236.txt",
+          "sha256": "321bb3895c1bca4a247d21718598fbbead60c2ac7efa58e5340338882648480e"
+        }
+      ]
+    },
+    {
+      "ref_id": "030830f92c80450b2fab:r1",
+      "name_raw": "Λαγοῦς",
+      "method": "fuzzy",
+      "ref_raw": "98, 7 cf. Πτολεμαῖος 1°).",
+      "target_files": [
+        {
+          "physical": 276,
+          "file": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-276.txt",
+          "sha256": "970c2e634ed901baa4a73a7f517c5e971c1b25bde79f3528a6784e8b1da66f0c",
+          "header": "268 LES TROPHÉES DE DAMAS. [98]",
+          "numbers": [
+            98
+          ],
+          "sequence_support": {
+            "chain_length": 86,
+            "witness": [
+              [
+                90,
+                268
+              ],
+              [
+                91,
+                269
+              ],
+              [
+                92,
+                270
+              ],
+              [
+                93,
+                271
+              ],
+              [
+                94,
+                272
+              ],
+              [
+                96,
+                274
+              ],
+              [
+                97,
+                275
+              ],
+              [
+                98,
+                276
+              ],
+              [
+                99,
+                277
+              ],
+              [
+                100,
+                278
+              ]
+            ]
+          }
+        }
+      ],
+      "index_source": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+      "review_status": "assistant_visual_review",
+      "selection": "seeded_by_match_method_excluding_previous_visual_pairs",
+      "human_reviewed": false,
+      "outcome": "positive_supported",
+      "observation": "Λαγοῦς visível na linha 7 da página 98, dentro de Πτολεμαῖος ὁ Λαγοῦς. OCR perde sigma final. Índice Λαγοῦς 98,7 remete também ao Ptolomeu 1.",
+      "index_image": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-298.png",
+        "sha256": "c61e696567811450d0632f6475556394a6f6c31e435b9857750a0d24185f13d2"
+      },
+      "target_images": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-276.png",
+          "sha256": "1ecc7c4cba301147529d962710fe285c0b7296ada77b47706f1c8c42d8f6717a"
+        }
+      ],
+      "index_ocr": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+        "sha256": "3644ce2fe4460e0c0c4cc05efb6b041afd430d9de41672c43628d42a19d087b9"
+      },
+      "target_ocr": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-276.txt",
+          "sha256": "970c2e634ed901baa4a73a7f517c5e971c1b25bde79f3528a6784e8b1da66f0c"
+        }
+      ]
+    },
+    {
+      "ref_id": "81f6730c547e3a7ebb02:r1",
+      "name_raw": "Πτολεμαῖος ὁ Λαγοῦς (1)",
+      "method": "fuzzy",
+      "ref_raw": "98, 7.",
+      "target_files": [
+        {
+          "physical": 276,
+          "file": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-276.txt",
+          "sha256": "970c2e634ed901baa4a73a7f517c5e971c1b25bde79f3528a6784e8b1da66f0c",
+          "header": "268 LES TROPHÉES DE DAMAS. [98]",
+          "numbers": [
+            98
+          ],
+          "sequence_support": {
+            "chain_length": 86,
+            "witness": [
+              [
+                90,
+                268
+              ],
+              [
+                91,
+                269
+              ],
+              [
+                92,
+                270
+              ],
+              [
+                93,
+                271
+              ],
+              [
+                94,
+                272
+              ],
+              [
+                96,
+                274
+              ],
+              [
+                97,
+                275
+              ],
+              [
+                98,
+                276
+              ],
+              [
+                99,
+                277
+              ],
+              [
+                100,
+                278
+              ]
+            ]
+          }
+        }
+      ],
+      "index_source": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+      "review_status": "assistant_visual_review",
+      "selection": "seeded_by_match_method_excluding_previous_visual_pairs",
+      "human_reviewed": false,
+      "outcome": "positive_supported",
+      "observation": "Πτολεμαῖος ὁ Λαγοῦς visível na linha 7 da página 98, distinguindo-o dos demais Ptolomeus. OCR Πτολεμαος ὁ Λαγοῦ gera correspondência fuzzy.",
+      "index_image": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-298.png",
+        "sha256": "c61e696567811450d0632f6475556394a6f6c31e435b9857750a0d24185f13d2"
+      },
+      "target_images": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-276.png",
+          "sha256": "1ecc7c4cba301147529d962710fe285c0b7296ada77b47706f1c8c42d8f6717a"
+        }
+      ],
+      "index_ocr": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+        "sha256": "3644ce2fe4460e0c0c4cc05efb6b041afd430d9de41672c43628d42a19d087b9"
+      },
+      "target_ocr": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-276.txt",
+          "sha256": "970c2e634ed901baa4a73a7f517c5e971c1b25bde79f3528a6784e8b1da66f0c"
+        }
+      ]
+    },
+    {
+      "ref_id": "6e40a9e96b72ec1f105c:r1",
+      "name_raw": "Ἰώβ",
+      "method": "absent",
+      "ref_raw": "26, 8",
+      "target_files": [
+        {
+          "physical": 204,
+          "file": "/homessddata/Projects/pdfocr/teste/PO015/text/40c27a36-74e5-45dc-8dbf-7a29d4c69e51-204.txt",
+          "sha256": "3848c8b3d5b69bf48c3a6d530bf5690ebad86c59264eb0449be46043dfcb1e03",
+          "header": "196 LES TROPHÉES DE DAMAS. [26]",
+          "numbers": [
+            26
+          ],
+          "sequence_support": {
+            "chain_length": 86,
+            "witness": [
+              [
+                16,
+                194
+              ],
+              [
+                17,
+                195
+              ],
+              [
+                18,
+                196
+              ],
+              [
+                20,
+                198
+              ],
+              [
+                22,
+                200
+              ],
+              [
+                24,
+                202
+              ],
+              [
+                25,
+                203
+              ],
+              [
+                26,
+                204
+              ],
+              [
+                27,
+                205
+              ],
+              [
+                28,
+                206
+              ],
+              [
+                29,
+                207
+              ],
+              [
+                30,
+                208
+              ],
+              [
+                31,
+                209
+              ],
+              [
+                32,
+                210
+              ],
+              [
+                33,
+                211
+              ]
+            ]
+          }
+        }
+      ],
+      "index_source": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+      "review_status": "assistant_visual_review",
+      "selection": "seeded_by_match_method_excluding_previous_visual_pairs",
+      "human_reviewed": false,
+      "outcome": "lexical_false_negative_ocr",
+      "observation": "Ἰώβ visível na linha 8 da página 26, também Job na tradução. O OCR grego contém apenas ὼβ; fuzzy de nomes curtos fica desativado.",
+      "index_image": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-298.png",
+        "sha256": "c61e696567811450d0632f6475556394a6f6c31e435b9857750a0d24185f13d2"
+      },
+      "target_images": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-204.png",
+          "sha256": "e3dbd6de4300334a7b8d3ca9ff5796383b411c4562f1015cdd354f3845379208"
+        }
+      ],
+      "index_ocr": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-298.txt",
+        "sha256": "3644ce2fe4460e0c0c4cc05efb6b041afd430d9de41672c43628d42a19d087b9"
+      },
+      "target_ocr": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/text/40c27a36-74e5-45dc-8dbf-7a29d4c69e51-204.txt",
+          "sha256": "3848c8b3d5b69bf48c3a6d530bf5690ebad86c59264eb0449be46043dfcb1e03"
+        }
+      ]
+    },
+    {
+      "ref_id": "236c9836590819fe6f26:r8",
+      "name_raw": "Ἕλληνες",
+      "method": "absent",
+      "ref_raw": "100, 5",
+      "target_files": [
+        {
+          "physical": 278,
+          "file": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-278.txt",
+          "sha256": "722c6f7c985f00262a46dc8ebf39e00020974d9065642738a333c5e8c782f18a",
+          "header": "270 LES TROPHÉES DE DAMAS. [100]",
+          "numbers": [
+            100
+          ],
+          "sequence_support": {
+            "chain_length": 86,
+            "witness": [
+              [
+                92,
+                270
+              ],
+              [
+                93,
+                271
+              ],
+              [
+                94,
+                272
+              ],
+              [
+                96,
+                274
+              ],
+              [
+                97,
+                275
+              ],
+              [
+                98,
+                276
+              ],
+              [
+                99,
+                277
+              ],
+              [
+                100,
+                278
+              ]
+            ]
+          }
+        }
+      ],
+      "index_source": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-297.txt",
+      "review_status": "assistant_visual_review",
+      "selection": "seeded_by_match_method_excluding_previous_visual_pairs",
+      "human_reviewed": false,
+      "outcome": "lexical_false_negative_morphology",
+      "observation": "Índice Ἕλληνες 100,5; destino imprime Ἕλλην no início da linha 5. O OCR também contém Ἕλλην. Singular/plural ultrapassa o limiar fuzzy conservador.",
+      "index_image": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-297.png",
+        "sha256": "d550b80855bbfc5d3e56b266af8ae6753d4e8c6f3e93c77db31fc4d5d180d1e4"
+      },
+      "target_images": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/images/PO015-278.png",
+          "sha256": "851439910124858c4fcc49b074594a3838d01e4626681f7c6a56d99dd7bc08b1"
+        }
+      ],
+      "index_ocr": {
+        "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-297.txt",
+        "sha256": "3d054e602f6f2a5acf76f18690cdc87221f7968dd9fc1aabbd5b9c714fb5be6a"
+      },
+      "target_ocr": [
+        {
+          "path": "/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-278.txt",
+          "sha256": "722c6f7c985f00262a46dc8ebf39e00020974d9065642738a333c5e8c782f18a"
+        }
+      ]
+    }
+  ]
+}

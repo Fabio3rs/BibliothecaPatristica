@@ -1,23 +1,30 @@
 # Pipeline Técnico — Patrística Digital
 
-*English abstract*: End-to-end pipeline that ingests PDFs, renders pages, runs OCR (Tesseract or LLM-based with deterministic gating), writes per-page summaries/keywords in PT-BR only, generates embeddings/clusters, and builds a custom Pagefind index (sharded) because the raw corpus exceeds GitHub Pages limits. Prompts and outputs are PT-BR only; English text here is reference. Manual review is limited due to volume, so treat all AI outputs as draft and validate against sources.
+*English abstract*: End-to-end pipeline that ingests PDFs, renders pages, runs OCR (Tesseract or LLM-based with deterministic gating), writes per-page summaries/keywords in PT-BR only, generates embeddings/clusters, and builds sharded PatrologiaIndexer indexes that the static site queries in the browser through WASM. Prompts and outputs are PT-BR only; English text here is reference. Manual review is limited due to volume, so treat all AI outputs as draft and validate against sources.
 
 ## Visão geral
 - **Objetivo**: manter um fluxo reprodutível de ingestão → OCR → validação → resumos/keywords → embeddings/clustering → busca web estática.
 - **Público**: operadores técnicos do projeto e colaboradores que rodem jobs localmente ou em CI.
 - **Escopo**: scripts CLI (Python/Node/Bash) e artefatos em disco. Fora de escopo: detalhes de UI Astro além do build.
 
+### OCR regional com Tesseract
+
+Para conferir a leitura de uma página multilíngue, use o [guia de OCR em C++](../tools/ocr/README.md).
+O comando `./tools/ocr/cli/ocr-page.cpp teste/PO023/images/PO023-771.png` usa a classificação de idiomas e o layout da página para selecionar os modelos. Por padrão, executa o reconhecimento e imprime XML sem gravar no banco. Use `--format json` para obter também as caixas e os dados de reconhecimento.
+
+O fluxo regional usa `pdfocr-idiomas.sqlite3`. O [versionamento de páginas](ocr/VERSIONAMENTO_OCR.md) em `ocr_versions.db` preserva as leituras de página inteira e seus blocos editoriais.
+
 ## Pré-requisitos rápidos
-- Python 3.10+, Node 18+ (ESM/top-level await), Tesseract com traineddata lat/grc, Poppler (`pdftocairo`).
-- `pip install -r requirements.txt`; para front-end: `cd web && npm install` (+ `npm install --save-dev pagefind`).
+- Python 3.10+, Node 22 (versão usada no deploy), Tesseract com traineddata lat/grc, Poppler (`pdftocairo`).
+- `pip install -r requirements.txt`; para front-end: `cd web && npm install`.
 - Variáveis de ambiente: `OPENAI_API_KEY`, endpoints opcionais (`OPENAI_BASE_URL`, `OLLAMA_URL`).
-- Hardware sugerido: OCR/LLM CPU multi-core; UMAP/HDBSCAN e Pagefind completo pedem >16–32 GB RAM; paralelismo alto em keywords causa tráfego/custo em provedores externos.
+- Hardware sugerido: OCR/LLM CPU multi-core; UMAP/HDBSCAN pedem >16–32 GB RAM; paralelismo alto em keywords causa tráfego/custo em provedores externos.
 
 ## Arquitetura de dados (diretórios/artefatos)
 - Corpus OCR: `teste/P*/text/*` (~289.852 páginas, ~1B tokens). PDFs/imagens não são versionados.
 - Intermediários: `ocr_out/`, `pages/` (imagens, XML, blocos), `data/tesseract.db` (cache OCR), `data/ocr_eval.db` (logs LLM judge).
 - Resumos/keywords: `data/patristica_resumos.db`, `data/patristica_keywords.db`.
-- Web build: `web/dist/` (Astro), `web/public/` shards (volumes/page_blocks/keywords), índice Pagefind custom em `web/public/pagefind/`.
+- Web build: `web/dist/` (Astro), `web/public/` shards (volumes/page_blocks/keywords), índices do PatrologiaIndexer em `web/public/indexador/`.
 - Logs: `logs/keywords_parallel`, `logs/keywords_parallel/*.log`, e saídas de avaliação em `data/ocr_eval.db`.
 
 ## Ingestão e OCR (`main2.py`)
@@ -426,10 +433,10 @@ sinalizações para ranking/apresentação; modificações permanentes mantêm s
 `scripts/index_candidate_search.py` exporta os experimentos existentes para SQLite
 FTS5, preserva alternativas e avalia Recall@K, Precision@K, MRR e cobertura com
 amostras revisadas. Política, pesos e comandos em
-[`index_candidate_search_policy.md`](index_candidate_search_policy.md).
+[`index_candidate_search_policy.md`](indices/catalogo/index_candidate_search_policy.md).
 Gramáticas de tomo/página, página/linha e PO, recuperação de candidatos com
 incerteza e comparação por ocorrência estão em
-[`index_candidate_recovery_20261106.md`](index_candidate_recovery_20261106.md).
+[`index_candidate_recovery_20261106.md`](historico/2026/recuperacao/index_candidate_recovery_20261106.md).
 
 ## Embeddings e clustering (`hdbscan_embedding.py`)
 - Entrada: tabela `keyword_embedding` (BLOB float32) em `data/patristica_keywords.db` (pode filtrar por `--model`).
@@ -445,7 +452,7 @@ incerteza e comparação por ocorrência estão em
 - Varreduras interrompidas podem continuar com `--resume`; transações interrompidas são recuperadas com `--recover-only`. `--workers` é um orçamento híbrido: volumes pesados usam pool interno e volumes pequenos usam um pool persistente entre volumes.
 - Scan e matching usam processos; a agregação retorna à ordem estável e a escrita final permanece determinística sob lock.
 - Apply/importador usam lock cooperativo, journal recuperável, `fsync` e promoção atômica do SQLite; resultados negativos permanecem no relatório sidecar.
-- O contrato, formatos cobertos, estados de evidência e limites estão em `docs/pipeline_reparo_alvos_estruturais.md`.
+- O contrato, formatos cobertos, estados de evidência e limites estão em `docs/indices/extracao/pipeline_reparo_alvos_estruturais.md`.
 - Rode esse reparo depois da extração/validação do payload e antes de materializar os shards que leem `patristic_indices.db`.
 
 ## Geração dos shards do site
@@ -454,23 +461,27 @@ incerteza e comparação por ocorrência estão em
    - Cada bloco `meta/<volume>-pages-*.json.gz` grava uma única `raw_base_url`. Por página, `raw.file` contém somente o nome do `.txt`; `raw.url` fica reservado a overrides incomuns.
    - O tamanho 50 coincide com a granularidade usada pela busca e evita baixar metadados de páginas que não serão mostradas.
 3) Export dos índices do banco: `python tools/export_indices_from_db.py --db data/patristic_indices.db --out web/public/indices`.
-4) Build Astro + índice Pagefind custom (seção abaixo). O `npm run build` em `web/` chama `npm run build:indices` antes do build principal para garantir que `/indices` receba os JSONs atualizados.
+4) Índices de busca (seção abaixo) e, por último, `npm run build` em `web/`. Esse comando sincroniza os rótulos e as referências bíblicas e roda o Astro; ele não executa o export do passo 3 nem gera os índices de busca.
 
-## Busca web (Pagefind custom por shards)
-- Por que custom: o índice completo excede limites do GitHub Pages; o Pagefind padrão em `dist/` não é usado diretamente.
-- Script: `node tools/build_pagefind_from_shards.mjs --public web/public --out web/public/pagefind --base /BibliothecaPatristica --min-count 1 --concurrency 4`.
-  - Inputs: `web/public/volumes.json`, shards em `web/public/page_blocks/*`, dicionário `web/public/dict/keywords.json` (keyword_id→label/count/grupo).
-  - Para cada volume: lê blocos, monta `content` com `summary_page` + labels de keywords filtradas por `min-count`, addCustomRecord com URL `viewer?doc=<vid>&page=<p>` (filtros collection/volume, language `pt`).
-  - Output: limpa `outDir`, grava índice em `web/public/pagefind/` via Pagefind API (`createIndex`, `writeFiles`), fecha com `close()`.
-- Build completo: `cd web && npm run build && node ../tools/build_pagefind_from_shards.mjs --public dist --out dist/pagefind --base /BibliothecaPatristica` (ajuste `--base` se trocar path de publicação), publicar `dist/` + `pagefind/` juntos.
+## Busca web (PatrologiaIndexer)
+O site usa o [PatrologiaIndexer](https://github.com/Fabio3rs/PatrologiaIndexer): um binário nativo gera os índices e um runtime WASM os consulta no navegador. O [workflow de publicação](../.github/workflows/pages.yml) baixa a release fixada, confere os hashes e gera os índices a cada deploy.
+
+- **Páginas do corpus** — `npm run build:search-indexador` executa `tools/build_search_indexador_from_shards.mjs`. Lê `web/public/volumes.json` e os shards e grava em `web/public/indexador/search`. Cada registro reúne resumos, autor, obra e keywords, e aponta para `/viewer/?doc=<vid>&page=<p>`. Em seguida, gera os escopos bíblicos com `build:scripture-docids`.
+- **Índices editoriais** — `npm run build:indices-indexador` executa `tools/build_indices_indexador_from_json.mjs`. Lê `web/public/indices/manifest.json` e grava em `web/public/indexador/indices`.
+- **Binário e runtime** — os scripts usam `INDEXADOR_BINARY` ou `--binary`; sem eles, procuram a build local em `.work/PatrologiaIndexer`. `npm run build:indexador-runtime:local` copia o runtime WASM dessa build.
+- **Teste rápido** — os comandos com sufixo `:dev` processam somente PG001, PL001 e PO002.
+
+Gere os índices antes de `npm run build`, porque o Astro copia `web/public/` para `web/dist/`. No deploy, cada índice fica em um subdiretório com o SHA do commit.
+
+`tools/build_pagefind_from_shards.mjs` é o gerador da busca anterior em Pagefind e não participa da publicação.
 
 ## Operação e monitoração (happy path)
 1) OCR: `python main2.py input.pdf --out ocr_out --lang lat --algorithm ollama` (ou `--algorithm openai`; acrescente `--verify-judge-llm` para gating).
 2) Resumos: rodar pipeline de resumos (ex.: `python resumo_serial.py --volume-dir teste/PL001 --provider openai --model gpt-5-mini`).
 3) Keywords: `./keywords_parallel.sh --pattern "PL%" --provider openai --model gpt-5-mini --jobs 20 --write` (ajuste flags/verify conforme necessidade).
 4) Embeddings/clusters: `python hdbscan_embedding.py --db data/patristica_keywords.db --model qwen3-embedding:8b --chunksize 50000 --umap-components 5 --min-cluster-size 50`.
-5) Web: `cd web && npm run build && node ../tools/build_pagefind_from_shards.mjs --public dist --out dist/pagefind --base /BibliothecaPatristica`.
-6) Publicação: enviar `dist/` + `dist/pagefind/` (ou `web/public/pagefind/`) ao GitHub Pages.
+5) Web: `cd web && npm run build:search-indexador && npm run build:indices-indexador && npm run build`.
+6) Publicação: o push na branch `codex` aciona o [workflow do GitHub Pages](../.github/workflows/pages.yml), que também pode ser iniciado manualmente.
 - Logs/checagens: `logs/keywords_parallel/*.log`; `data/ocr_eval.db` para decisões do judge; smoke tests com PDFs pequenos; pytest sugeridos `test_limpeza_ocr.py`, `test_process_index.py`.
 
 ## Avisos e boas práticas
@@ -495,7 +506,8 @@ incerteza e comparação por ocorrência estão em
   - `keywords_serial.py --source ... --provider ... --model ... --write --verify/--verify-fix --llm-judge --preview-llm-judge --no-skip-noise --timeout --num-ctx --rerun-bad --openai-url/--ollama-url`.
   - `keywords_parallel.sh --jobs --pattern --source --provider --model --verify/--verify-fix --rerun-bad --no-skip-noise --dry-run --log-dir`.
   - `hdbscan_embedding.py --db --model --chunksize --umap-components --umap-neighbors --min-cluster-size --min-samples --cluster-selection-epsilon`.
-  - `build_pagefind_from_shards.mjs --public --out --base --min-count --concurrency`.
+  - `build_search_indexador_from_shards.mjs --public --source-manifest --out --binary --base --layout --documents-per-shard --volumes/--all`.
+  - `build_indices_indexador_from_json.mjs --source-manifest --out --binary --base --documents-per-shard --volumes/--all`.
   - Auxiliares: `tools/ingest_keywords_from_resumos.py` (backfill/parse em SQL), `tools/export_keywords_dicts.py` (dict para web), `tools/generate_keyword_embeddings.py` e `tools/generate_resumo_embeddings.py` (embeddings), `tools/fill_canon_keywords.py` (nomes canônicos), `tools/preview_related_pages.py` (relação de páginas via embeddings).
 
 ## Tabela rápida de ferramentas (`tools/`)
@@ -503,7 +515,7 @@ incerteza e comparação por ocorrência estão em
 - **Resumos**: `backfill_clean_resumos.py --limit 1000 --batch-size 200` (preenche campos limpos/flags em `resumos`).
 - **Keywords & judge**: `ingest_keywords_from_resumos.py` (carrega keywords do DB de resumos), `generate_keyword_embeddings.py --db data/patristica_keywords.db --batch-size 512`, `cluster_keywords.py` (embedding faltante + HDBSCAN), `fill_canon_keywords.py` (nomes canônicos), `preview_related_pages.py --db data/patristica_resumos.db --kind page --queries DOC:PAGE`, perf/bench: `bench_keywords.py`, `profile_keywords.py`.
 - **Resumos embeddings**: `hdbscan_resumo_embeddings.py` (+ utils em `resumo_embedding_utils.py`) para embeddings/clusters dos resumos.
-- **Export/publicação**: `export_enrichment_shards.py --all --no-text` (gera `data/shards/enrichment/*.ndjson` + `index.json`), `export_keywords_dicts.py --db ... --out web/public/dict --top 80 --min-count 1` (dicts), `render_publication_from_shards.py --index data/shards/enrichment/index.json --out web/public --db data/patristica_keywords.db --keywords-json web/public/dict/keywords.json --resumos-db data/patristica_resumos.db --related-topk 7 --page-block-size 50`, `build_dict_bundle.py` (all.json), `build_pagefind_from_shards.mjs --public web/public --out web/public/pagefind --base /BibliothecaPatristica`.
+- **Export/publicação**: `export_enrichment_shards.py --all --no-text` (gera `data/shards/enrichment/*.ndjson` + `index.json`), `export_keywords_dicts.py --db ... --out web/public/dict --top 80 --min-count 1` (dicts), `render_publication_from_shards.py --index data/shards/enrichment/index.json --out web/public --db data/patristica_keywords.db --keywords-json web/public/dict/keywords.json --resumos-db data/patristica_resumos.db --related-topk 7 --page-block-size 50`, `build_dict_bundle.py` (all.json), `build_search_indexador_from_shards.mjs` e `build_indices_indexador_from_json.mjs` (índices de busca).
 - **Playground/diagnóstico**: `opencv_playground.py` (cadeias OpenCV), `color_band_compare.py` (deltaE borda/centro), `read_poribp.py` (lex PorIBP), `bbox_playground.py` (visual de layout).
 
 *Limitação de idioma*: prompts, resumos e keywords são mantidos somente em PT-BR; este README em inglês é apenas referência.

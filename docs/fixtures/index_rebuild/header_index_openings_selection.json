@@ -1,0 +1,14 @@
+{
+  "version": "unrepresented-regions-v1",
+  "by_volume": [{"volume": "PO009"}, {"volume": "PG151"}],
+  "discovery": {
+    "page": ["PO009:678", "PG151:687"],
+    "context_pages": 10,
+    "tail_pages": 0
+  },
+  "scope": "Bounded discovery windows; regenerate spans from current OCR before extraction.",
+  "boundary_controls": ["PO009:686", "PG151:691"],
+  "negative_controls": ["PG060:15", "PO017:549", "PO017:550"],
+  "source": "docs/historico/2026/recuperacao/header_index_opening_recovery.md",
+  "canonical_write_allowed": false
+}

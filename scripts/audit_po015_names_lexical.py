@@ -32,7 +32,7 @@ PRIORITY = {'exact': 0, 'normalized': 1, 'fuzzy': 2, 'absent': 3}
 def history_page_identity(volume, physical, recorded_hash, local_hash):
     """Page registration permits retrieval; byte identity is only provenance.
 
-    Structural exceptions: docs/recorte_pl020_tomo_xxi_2026-09-04.md and
+    Structural exceptions: docs/historico/2026/ocr/recorte_pl020_tomo_xxi_2026-09-04.md and
     data/volume_similarity_audit/defective_volume_cleanup_manifest.json.
     Replacement history remains searchable, but needs source-generation review.
     """

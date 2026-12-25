@@ -1,0 +1,78 @@
+[
+  {
+    "applied": false,
+    "kind": "hyphenated_column_continuation",
+    "left": {
+      "char_end": 3695,
+      "char_start": 3677,
+      "line_end": 109,
+      "line_start": 109,
+      "raw": "Peccati causa quæ-",
+      "text_sha256": "de334e8bc8e888af3526270ba982e5e1650578a1c52754bb0875de7abea52d11"
+    },
+    "physical": 635,
+    "reference_attribution": "pending_cross_column_review",
+    "reference_literal": "II, 26 et seqq.",
+    "right": {
+      "char_end": 3800,
+      "char_start": 3776,
+      "line_end": 111,
+      "line_start": 111,
+      "raw": "nam sit, II, 26 et seqq.",
+      "text_sha256": "50ca578360fca634ce63fd204bc1147f362f1bf28d16e958bdb8c9fca1f895ba"
+    },
+    "source": "/homessddata/Projects/pdfocr/teste/PG046/text/f2201358-451d-41c2-a1ce-03a01a12a31b-635.txt",
+    "source_sha256": "3916bd0ec05143c2a6b9daf209a987f6c9be1943fed50e03ba6ec6faa0983f07",
+    "status": "requires_visual_review",
+    "volume": "PG046",
+    "word_candidate": "quænam",
+    "visual_review": {
+      "reviewer": "assistant",
+      "human_reviewed": false,
+      "layout_status": "supported",
+      "reference_reading": "not_certified",
+      "note": "Peccati causa quæ- termina a coluna esquerda e nam sit inicia a direita; manter os dois spans sem transferência automática.",
+      "image": "/homessddata/Projects/pdfocr/teste/PG046/images/PG046-635.png",
+      "image_sha256": "1aa9f58b909eee28cccd34e9386dcad864fe47f0dbb38bfc8ef22402829b610b"
+    }
+  },
+  {
+    "kind": "cross_page_continuation",
+    "fragments": [
+      {
+        "source": "/homessddata/Projects/pdfocr/teste/PG046/text/f2201358-451d-41c2-a1ce-03a01a12a31b-635.txt",
+        "source_sha256": "3916bd0ec05143c2a6b9daf209a987f6c9be1943fed50e03ba6ec6faa0983f07",
+        "raw": "Pulchritudo corporis et membrorum Christi laudatur",
+        "char_start": 7165,
+        "char_end": 7215,
+        "line_start": 202,
+        "line_end": 202,
+        "text_sha256": "0202b7555540e3b309e759e5c4b87b7fa616ebd801f273813ca74e2006bce6fc",
+        "image": "/homessddata/Projects/pdfocr/teste/PG046/images/PG046-635.png",
+        "image_sha256": "1aa9f58b909eee28cccd34e9386dcad864fe47f0dbb38bfc8ef22402829b610b"
+      },
+      {
+        "source": "/homessddata/Projects/pdfocr/teste/PG046/text/f2201358-451d-41c2-a1ce-03a01a12a31b-636.txt",
+        "source_sha256": "67535b816e754d0867856a265e2a0722fd15721fae07d606e49bcabf0484ec56",
+        "raw": "et mystice explanatur, I, 1054, D et seqq.",
+        "char_start": 234,
+        "char_end": 276,
+        "line_start": 6,
+        "line_end": 6,
+        "text_sha256": "a8afb5890ae048d444caaadf9010d976c3567decd22701019b0e5754a646f3c1",
+        "image": "/homessddata/Projects/pdfocr/teste/PG046/images/PG046-636.png",
+        "image_sha256": "5d47ec80a61add800fb54cb1c8320554fab4722c435d6dc1fe24b45ee21a38c1"
+      }
+    ],
+    "applied": false,
+    "status": "visually_supported_relation_not_assembled",
+    "reference_attribution": "pending_multi_source_assembly",
+    "visual_review": {
+      "reviewer": "assistant",
+      "human_reviewed": false,
+      "layout_status": "supported",
+      "reference_reading": "not_certified",
+      "note": "Fim da coluna direita em 635 continua no início da coluna esquerda de 636. A entrada posterior Pulchritudo quid fica fora do fragmento."
+    }
+  }
+]

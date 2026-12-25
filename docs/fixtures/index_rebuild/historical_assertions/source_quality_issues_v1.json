@@ -1,0 +1,141 @@
+{
+  "version": "index-source-quality-issues-v1",
+  "scope": "directed_visual_reviews_not_corpus_prevalence",
+  "pages": [
+    {
+      "volume": "PG122",
+      "physical": 773,
+      "source": "teste/PG122/text/39af1f43-4060-4d98-83b7-09d480bb3fca-773.txt",
+      "image": "teste/PG122/images/PG122-773.png",
+      "review_report": "data/index_entry_parser/residual_visual_review_001/visual_pg122_773_seed73.md",
+      "issues": [
+        {
+          "id": "PG122-773-missing-d-entries",
+          "kind": "missing_printed_entries",
+          "visual_location": "Final da coluna esquerda, após Cyzicus, rubrica D até Dalassenus.",
+          "description": "Onze inícios de entrada visíveis no impresso não constam do corpo OCR; Dacibyza até Dalassenus Byzantium redit.",
+          "reviewer": "assistant",
+          "human_reviewed": false,
+          "recovery_status": "pending",
+          "observed_entry_starts": 11,
+          "search_anchors": [
+            "Dacibyza",
+            "Dadamus",
+            "Dalassenus"
+          ]
+        },
+        {
+          "id": "PG122-773-orphan-dalassenus",
+          "kind": "orphan_continuation",
+          "visual_location": "Topo da coluna central: Michaeli imperium non probat.",
+          "description": "A continuação pertence a Dalassenus, cujo início no final da coluna esquerda foi omitido. Não validar Michaeli como lema autônomo.",
+          "reviewer": "assistant",
+          "human_reviewed": false,
+          "recovery_status": "pending",
+          "search_anchors": [
+            "Dalassenus",
+            "Michaeli"
+          ]
+        },
+        {
+          "id": "PG122-773-merged-dalmatarum",
+          "kind": "merged_entries",
+          "visual_location": "Coluna central, Dalmatarum defectio e Dalmatius Cæsar designatus.",
+          "description": "O impresso separa os inícios; o OCR os reúne no mesmo parágrafo mecânico.",
+          "reviewer": "assistant",
+          "human_reviewed": false,
+          "recovery_status": "pending",
+          "search_anchors": [
+            "Dalmatarum",
+            "Dalmatius"
+          ]
+        },
+        {
+          "id": "PG122-773-missing-sqq",
+          "kind": "missing_reference_qualifier",
+          "visual_location": "Entrada Decii imperium.",
+          "description": "O impresso contém I, 453 sqq.; o OCR conserva I, 453. e omite sqq.",
+          "reviewer": "assistant",
+          "human_reviewed": false,
+          "recovery_status": "pending",
+          "search_anchors": [
+            "Decii"
+          ]
+        }
+      ],
+      "source_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+      "image_sha256": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+      "review_report_sha256": "d0508e35bade44040ed22cd88b720c30946bcf63c809a76a4f4c2c0ed2419a0d"
+    },
+    {
+      "volume": "PL101",
+      "physical": 728,
+      "source": "teste/PL101/text/f327e732-1232-4977-947b-fdf6c3e674ef-728.txt",
+      "image": "teste/PL101/images/PL101-728.png",
+      "review_report": "data/index_entry_parser/residual_visual_review_001/visual_families_pl003_pl101.md",
+      "issues": [
+        {
+          "id": "PL101-728-missing-aethiopia",
+          "kind": "missing_printed_entries",
+          "visual_location": "Coluna esquerda, entre Æternum e Ævum.",
+          "description": "Entrada Æthiopia quid significat in Scriptura, I, 766. visível na imagem e omitida no OCR.",
+          "reviewer": "assistant",
+          "human_reviewed": false,
+          "recovery_status": "pending",
+          "observed_entry_starts": 1,
+          "search_anchors": [
+            "Æthiopia"
+          ]
+        },
+        {
+          "id": "PL101-728-duplicate-428",
+          "kind": "duplicated_transcription",
+          "visual_location": "Entrada Æquinoctia e linha 428 imediatamente seguinte.",
+          "description": "Uma ocorrência impressa de 428 foi transcrita na referência II, 428. e repetida isoladamente.",
+          "reviewer": "assistant",
+          "human_reviewed": false,
+          "recovery_status": "pending",
+          "search_anchors": [
+            "Æquinoctia"
+          ]
+        }
+      ],
+      "source_sha256": "94c1e703960016f0f46c75cc4b12d6aa79004f2fc3b280a4d2000762c03e490b",
+      "image_sha256": "a7e59e094ae589f7f938e45a260866516f3aace230453608995efd28c72afc0a",
+      "review_report_sha256": "4664be4464ab890b3ec1af10eb443b763c57a4dc030b303c7cb45b3fdceeaafe"
+    },
+    {
+      "volume": "PL003",
+      "physical": 821,
+      "source": "teste/PL003/text/18af8a0f-5a90-4c9e-b2bd-8cf36fc44e37-821.txt",
+      "image": "teste/PL003/images/PL003-821.png",
+      "review_report": "data/index_entry_parser/residual_visual_review_001/visual_families_pl003_pl101.md",
+      "issues": [
+        {
+          "id": "PL003-821-duplicate-column-transition",
+          "kind": "duplicated_transcription",
+          "visual_location": "Fim da coluna esquerda e topo da direita, após Nemini regna dederunt.",
+          "description": "O OCR duplica a passagem de I, 423 sqq.; nec dare potuerunt até Passi sunt patriam suam everti, I, 426 sqq.",
+          "reviewer": "assistant",
+          "human_reviewed": false,
+          "recovery_status": "pending",
+          "search_anchors": [
+            "nec dare potuerunt"
+          ]
+        },
+        {
+          "id": "PL003-821-invented-marginal-note",
+          "kind": "invented_editorial_material",
+          "visual_location": "Bloco OCR nota_marginal com A B C D e nota explicativa.",
+          "description": "O bloco marginal descrito pelo OCR não está presente no fac-símile examinado.",
+          "reviewer": "assistant",
+          "human_reviewed": false,
+          "recovery_status": "pending"
+        }
+      ],
+      "source_sha256": "3d19eb2278a951fedfa2f685b49da5d3e2ee2cbe37865b34d3af46e0a0076fa6",
+      "image_sha256": "2aad2e802a4f8c9421c284e88579e15313c43e1f23dbd85d40a7cff5968d86f4",
+      "review_report_sha256": "4664be4464ab890b3ec1af10eb443b763c57a4dc030b303c7cb45b3fdceeaafe"
+    }
+  ]
+}

@@ -14,8 +14,8 @@ global, publicação e avaliação semântica ampla continuam pendentes.
 |---|---|
 | [Estado, decisões e resultados](estado_e_resultados_2026-11-01.md) | Relato consolidado em português: o que foi construído, o que observamos, decisões, resultados e próximos passos. |
 | [Fotografia dos registros](snapshot_2026-11-01.json) | Contagens e metadados selecionados, consultados em leitura; inclui momento da captura e resultados dos testes já registrados. |
-| [Manual do playground](../kg_extractor_playground.md) | Arquitetura, CLI/UI, providers, fontes, persistência, comparação, execução contínua e limites operacionais. |
-| [Confiança autodeclarada](../kg_model_confidence.md) | Pesquisa consultada, protocolo por item, implementação e plano de calibração. |
+| [Manual do playground](kg_extractor_playground.md) | Arquitetura, CLI/UI, providers, fontes, persistência, comparação, execução contínua e limites operacionais. |
+| [Confiança autodeclarada](kg_model_confidence.md) | Pesquisa consultada, protocolo por item, implementação e plano de calibração. |
 | [A/B de navegação v2.3](navigation_ab_v23.md) | Experimento de assuntos e comparação offline do localizador de evidências. |
 | [A/B/C de atribuição v2.4](stance_ab_v24.md) | Novo experimento preparado, prompts com conferência final e exemplos contrastivos, comandos e defeito conhecido do resumo no caso Dodwell. |
 | [A/B/C/D de semântica v2.5](semantics_ab_v25.md) | Ampliação com definições operacionais dos objetos e cobertura de argumentos; 256 chamadas preparadas, comandos e critérios de revisão. |

@@ -18,6 +18,7 @@ export struct Box {
 export struct LayoutLine {
     int block;
     Box box;
+    bool isolated = false;
 };
 
 export struct Layout {

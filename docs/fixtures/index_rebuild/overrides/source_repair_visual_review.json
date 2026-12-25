@@ -1,0 +1,452 @@
+{
+  "schema": "source-repair-visual-review-v1",
+  "review_date": "2026-11-05",
+  "scope": "4 directed short-entry proposals; no global review or accuracy estimate",
+  "offset_convention": "zero-based Unicode code points, half-open [char_start,char_end), on the complete raw UTF-8 snapshot including markup, without normalization",
+  "mutation_policy": "No OCR, databases, or original recovery snapshots changed. Evidence artifacts only.",
+  "independence_note": "Repeated Tesseract literals in versions 1183575 and 1199661 are corroborating stored variants, not independent visual reviews.",
+  "page_provenance": [
+    {
+      "volume": "PL101",
+      "physical": 728,
+      "source": "/homessddata/Projects/pdfocr/teste/PL101/text/f327e732-1232-4977-947b-fdf6c3e674ef-728.txt",
+      "source_sha256": "94c1e703960016f0f46c75cc4b12d6aa79004f2fc3b280a4d2000762c03e490b",
+      "image": "/homessddata/Projects/pdfocr/teste/PL101/images/PL101-728.png",
+      "image_sha256": "a7e59e094ae589f7f938e45a260866516f3aace230453608995efd28c72afc0a",
+      "inventory": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PL101_728_001/inventory.json",
+      "inventory_sha256": "4c56ddbbb873b91df9460c4b93741961fca76b7c5fc908a853c48cf99ef2b2b5",
+      "current_version": {
+        "id": 660395,
+        "image_hash": "a7e59e094ae589f7f938e45a260866516f3aace230453608995efd28c72afc0a",
+        "image_path": "/homessddata/Projects/pdfocr/teste/PL101/images/PL101-728.png",
+        "text_hash": "94c1e703960016f0f46c75cc4b12d6aa79004f2fc3b280a4d2000762c03e490b",
+        "is_current": 1,
+        "created_at": "2026-05-03 13:54:48",
+        "engine": "ollama",
+        "model": "qwen3.5:397b-cloud",
+        "computed_text_sha256": "94c1e703960016f0f46c75cc4b12d6aa79004f2fc3b280a4d2000762c03e490b",
+        "text_hash_verified": true,
+        "same_image_sha256": true,
+        "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PL101_728_001/sources/PL101-728-version-660395.txt",
+        "matches_current_file": true,
+        "comparison_status": "compared",
+        "disagreements": 0,
+        "numeric_disagreements": 0,
+        "snapshot_sha256": "94c1e703960016f0f46c75cc4b12d6aa79004f2fc3b280a4d2000762c03e490b"
+      }
+    },
+    {
+      "volume": "PG122",
+      "physical": 773,
+      "source": "/homessddata/Projects/pdfocr/teste/PG122/text/39af1f43-4060-4d98-83b7-09d480bb3fca-773.txt",
+      "source_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+      "image": "/homessddata/Projects/pdfocr/teste/PG122/images/PG122-773.png",
+      "image_sha256": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+      "inventory": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/inventory.json",
+      "inventory_sha256": "b9268ab6d6546ccbbd330e5b422ca03d2f5185a5592e9e4f3ede8555ee20863c",
+      "current_version": {
+        "id": 1183652,
+        "image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+        "image_path": "/homessddata/Projects/pdfocr/teste/PG122/images/PG122-773.png",
+        "text_hash": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+        "is_current": 1,
+        "created_at": "2026-08-28 03:13:19",
+        "engine": "openai",
+        "model": "gpt-5.6-luna",
+        "computed_text_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+        "text_hash_verified": true,
+        "same_image_sha256": true,
+        "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1183652.txt",
+        "matches_current_file": true,
+        "comparison_status": "compared",
+        "disagreements": 0,
+        "numeric_disagreements": 0,
+        "snapshot_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e"
+      }
+    }
+  ],
+  "proposals": [
+    {
+      "id": "PL101_728_aethiopia",
+      "volume": "PL101",
+      "physical": 728,
+      "lemma": "Æthiopia",
+      "status": "proposal_only_visual_reviewed",
+      "image": "/homessddata/Projects/pdfocr/teste/PL101/images/PL101-728.png",
+      "image_sha256": "a7e59e094ae589f7f938e45a260866516f3aace230453608995efd28c72afc0a",
+      "current_source": "/homessddata/Projects/pdfocr/teste/PL101/text/f327e732-1232-4977-947b-fdf6c3e674ef-728.txt",
+      "current_source_sha256": "94c1e703960016f0f46c75cc4b12d6aa79004f2fc3b280a4d2000762c03e490b",
+      "current_version_id": 660395,
+      "current_snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PL101_728_001/sources/PL101-728-version-660395.txt",
+      "current_snapshot_sha256": "94c1e703960016f0f46c75cc4b12d6aa79004f2fc3b280a4d2000762c03e490b",
+      "current_span": null,
+      "current_presence": "entry_absent_visual_and_text_comparison",
+      "alternative_spans": [
+        {
+          "version_id": 544540,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PL101_728_001/sources/PL101-728-version-544540.txt",
+          "snapshot_sha256": "7633dfe7c18c86ba681f7fd3480f72de708a27156af3b97cf218b563123a6a13",
+          "version_text_hash": "7633dfe7c18c86ba681f7fd3480f72de708a27156af3b97cf218b563123a6a13",
+          "version_image_hash": "a7e59e094ae589f7f938e45a260866516f3aace230453608995efd28c72afc0a",
+          "same_image_sha256": true,
+          "engine": "openai",
+          "model": "gpt-5-mini",
+          "char_start": 2123,
+          "char_end": 2169,
+          "literal": "Æthiopia quid significat in Scriptura, I, 766.",
+          "status": "eligible_same_image"
+        },
+        {
+          "version_id": 1029694,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PL101_728_001/sources/PL101-728-version-1029694.txt",
+          "snapshot_sha256": "467f82104f4f193f841e04a60f167e53fee29b553cd9249f8d3e1ab0d82fdcab",
+          "version_text_hash": "467f82104f4f193f841e04a60f167e53fee29b553cd9249f8d3e1ab0d82fdcab",
+          "version_image_hash": "a7e59e094ae589f7f938e45a260866516f3aace230453608995efd28c72afc0a",
+          "same_image_sha256": true,
+          "engine": "tesseract",
+          "model": "migne",
+          "char_start": 1880,
+          "char_end": 1926,
+          "literal": "Æthiopia quid significat in Scriptura, I, 766.",
+          "status": "eligible_same_image"
+        },
+        {
+          "version_id": 423683,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PL101_728_001/sources/PL101-728-version-423683.txt",
+          "snapshot_sha256": "eff84d669916c72521b2ecb4522574bb9112e5e6f3962ace7ead29cf5e16aefc",
+          "version_text_hash": "eff84d669916c72521b2ecb4522574bb9112e5e6f3962ace7ead29cf5e16aefc",
+          "version_image_hash": "a7e59e094ae589f7f938e45a260866516f3aace230453608995efd28c72afc0a",
+          "same_image_sha256": true,
+          "engine": "openai",
+          "model": "gpt-5-mini",
+          "char_start": 2046,
+          "char_end": 2093,
+          "literal": "Aethiopia quid significat in Scriptura, I, 766.",
+          "status": "eligible_same_image"
+        }
+      ],
+      "visual_reading": {
+        "literal": "Æthiopia quid significat in Scriptura, I, 766.",
+        "location": "coluna esquerda; entre Æternum e Ævum",
+        "method": "view_image detail=original, full facsimile",
+        "confidence": "high_for_this_short_entry_only",
+        "bbox": null
+      },
+      "conflicts": [
+        {
+          "type": "ligature",
+          "versions": [
+            423683
+          ],
+          "alternative": "Aethiopia",
+          "visual": "Æthiopia",
+          "resolution": "preserve_alternative_literal_separately"
+        }
+      ],
+      "reference_namespace_status": "literal_uninterpreted",
+      "reference_destination": null,
+      "applied": false
+    },
+    {
+      "id": "PG122_773_dacibyza",
+      "volume": "PG122",
+      "physical": 773,
+      "lemma": "Dacibyza",
+      "status": "proposal_only_visual_reviewed",
+      "image": "/homessddata/Projects/pdfocr/teste/PG122/images/PG122-773.png",
+      "image_sha256": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+      "current_source": "/homessddata/Projects/pdfocr/teste/PG122/text/39af1f43-4060-4d98-83b7-09d480bb3fca-773.txt",
+      "current_source_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+      "current_version_id": 1183652,
+      "current_snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1183652.txt",
+      "current_snapshot_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+      "current_span": null,
+      "current_presence": "entry_absent_visual_and_text_comparison",
+      "alternative_spans": [
+        {
+          "version_id": 1199661,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1199661.txt",
+          "snapshot_sha256": "3aa480d09e867fd2291943369d61c0e76aaf4bfc1c2666ff739eae6f310f37b6",
+          "version_text_hash": "3aa480d09e867fd2291943369d61c0e76aaf4bfc1c2666ff739eae6f310f37b6",
+          "version_image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+          "same_image_sha256": true,
+          "engine": "tesseract",
+          "model": "migne",
+          "char_start": 1919,
+          "char_end": 1936,
+          "literal": "Dacibyza, 1, 544.",
+          "status": "eligible_same_image"
+        },
+        {
+          "version_id": 1183575,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1183575.txt",
+          "snapshot_sha256": "782702ff6f37500cf64d404ef3e12adbc3216e12624ed1370505a4f5a6a09fb2",
+          "version_text_hash": "782702ff6f37500cf64d404ef3e12adbc3216e12624ed1370505a4f5a6a09fb2",
+          "version_image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+          "same_image_sha256": true,
+          "engine": "tesseract",
+          "model": "migne",
+          "char_start": 1919,
+          "char_end": 1936,
+          "literal": "Dacibyza, 1, 544.",
+          "status": "eligible_same_image"
+        },
+        {
+          "version_id": 140651,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-140651.txt",
+          "snapshot_sha256": "26d2311965c2d17d294fa7367f2ef5f039134fb82600853d6000d7982df7e905",
+          "version_text_hash": "26d2311965c2d17d294fa7367f2ef5f039134fb82600853d6000d7982df7e905",
+          "version_image_hash": "9e12f60cfe5c83d597c6ed49cfeca9ebccc15c4eb642fba612bb043b2e44b5cf",
+          "same_image_sha256": false,
+          "engine": "unknown",
+          "model": null,
+          "char_start": 1927,
+          "char_end": 1944,
+          "literal": "Dacibyza, I, 544.",
+          "status": "excluded_image_hash_mismatch"
+        }
+      ],
+      "visual_reading": {
+        "literal": "Dacibyza, I, 544.",
+        "location": "coluna esquerda; primeiro verbete após rubrica D",
+        "method": "view_image detail=original, full facsimile",
+        "confidence": "high_for_this_short_entry_only",
+        "bbox": null
+      },
+      "conflicts": [
+        {
+          "type": "roman_I_vs_arabic_1",
+          "versions": [
+            1199661,
+            1183575
+          ],
+          "alternative": "1",
+          "visual": "I",
+          "resolution": "unmodified_alternative_span_and_separate_visual_reading"
+        },
+        {
+          "type": "image_hash_mismatch",
+          "versions": [
+            140651
+          ],
+          "resolution": "excluded_as_same_image_source_even_though_literal_matches"
+        }
+      ],
+      "reference_namespace_status": "literal_uninterpreted",
+      "reference_destination": null,
+      "applied": false
+    },
+    {
+      "id": "PG122_773_dadoa",
+      "volume": "PG122",
+      "physical": 773,
+      "lemma": "Dadoa",
+      "status": "proposal_only_visual_reviewed",
+      "image": "/homessddata/Projects/pdfocr/teste/PG122/images/PG122-773.png",
+      "image_sha256": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+      "current_source": "/homessddata/Projects/pdfocr/teste/PG122/text/39af1f43-4060-4d98-83b7-09d480bb3fca-773.txt",
+      "current_source_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+      "current_version_id": 1183652,
+      "current_snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1183652.txt",
+      "current_snapshot_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+      "current_span": null,
+      "current_presence": "entry_absent_visual_and_text_comparison",
+      "alternative_spans": [
+        {
+          "version_id": 1199661,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1199661.txt",
+          "snapshot_sha256": "3aa480d09e867fd2291943369d61c0e76aaf4bfc1c2666ff739eae6f310f37b6",
+          "version_text_hash": "3aa480d09e867fd2291943369d61c0e76aaf4bfc1c2666ff739eae6f310f37b6",
+          "version_image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+          "same_image_sha256": true,
+          "engine": "tesseract",
+          "model": "migne",
+          "char_start": 2022,
+          "char_end": 2046,
+          "literal": "Dadoa hæreticus, I, 514.",
+          "status": "eligible_same_image"
+        },
+        {
+          "version_id": 1183575,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1183575.txt",
+          "snapshot_sha256": "782702ff6f37500cf64d404ef3e12adbc3216e12624ed1370505a4f5a6a09fb2",
+          "version_text_hash": "782702ff6f37500cf64d404ef3e12adbc3216e12624ed1370505a4f5a6a09fb2",
+          "version_image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+          "same_image_sha256": true,
+          "engine": "tesseract",
+          "model": "migne",
+          "char_start": 2022,
+          "char_end": 2046,
+          "literal": "Dadoa hæreticus, I, 514.",
+          "status": "eligible_same_image"
+        },
+        {
+          "version_id": 140651,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-140651.txt",
+          "snapshot_sha256": "26d2311965c2d17d294fa7367f2ef5f039134fb82600853d6000d7982df7e905",
+          "version_text_hash": "26d2311965c2d17d294fa7367f2ef5f039134fb82600853d6000d7982df7e905",
+          "version_image_hash": "9e12f60cfe5c83d597c6ed49cfeca9ebccc15c4eb642fba612bb043b2e44b5cf",
+          "same_image_sha256": false,
+          "engine": "unknown",
+          "model": null,
+          "char_start": 2028,
+          "char_end": 2052,
+          "literal": "Dados hereticus, I, 514.",
+          "status": "excluded_image_hash_mismatch"
+        }
+      ],
+      "visual_reading": {
+        "literal": "Dadoa hæreticus, I, 514.",
+        "location": "coluna esquerda; entre Dadastana e Dædalus",
+        "method": "view_image detail=original, full facsimile",
+        "confidence": "high_for_this_short_entry_only",
+        "bbox": null
+      },
+      "conflicts": [
+        {
+          "type": "lexical_and_ligature",
+          "versions": [
+            140651
+          ],
+          "alternative": "Dados hereticus",
+          "visual": "Dadoa hæreticus",
+          "resolution": "excluded_image_hash_mismatch"
+        }
+      ],
+      "reference_namespace_status": "literal_uninterpreted",
+      "reference_destination": null,
+      "applied": false
+    },
+    {
+      "id": "PG122_773_dagon",
+      "volume": "PG122",
+      "physical": 773,
+      "lemma": "Dagon",
+      "status": "proposal_only_visual_reviewed",
+      "image": "/homessddata/Projects/pdfocr/teste/PG122/images/PG122-773.png",
+      "image_sha256": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+      "current_source": "/homessddata/Projects/pdfocr/teste/PG122/text/39af1f43-4060-4d98-83b7-09d480bb3fca-773.txt",
+      "current_source_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+      "current_version_id": 1183652,
+      "current_snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1183652.txt",
+      "current_snapshot_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+      "current_span": null,
+      "current_presence": "entry_absent_visual_and_text_comparison",
+      "alternative_spans": [
+        {
+          "version_id": 1199661,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1199661.txt",
+          "snapshot_sha256": "3aa480d09e867fd2291943369d61c0e76aaf4bfc1c2666ff739eae6f310f37b6",
+          "version_text_hash": "3aa480d09e867fd2291943369d61c0e76aaf4bfc1c2666ff739eae6f310f37b6",
+          "version_image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+          "same_image_sha256": true,
+          "engine": "tesseract",
+          "model": "migne",
+          "char_start": 2467,
+          "char_end": 2494,
+          "literal": "Dagon Azoti idolum, I, 109.",
+          "status": "eligible_same_image"
+        },
+        {
+          "version_id": 1183575,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1183575.txt",
+          "snapshot_sha256": "782702ff6f37500cf64d404ef3e12adbc3216e12624ed1370505a4f5a6a09fb2",
+          "version_text_hash": "782702ff6f37500cf64d404ef3e12adbc3216e12624ed1370505a4f5a6a09fb2",
+          "version_image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+          "same_image_sha256": true,
+          "engine": "tesseract",
+          "model": "migne",
+          "char_start": 2467,
+          "char_end": 2494,
+          "literal": "Dagon Azoti idolum, I, 109.",
+          "status": "eligible_same_image"
+        }
+      ],
+      "visual_reading": {
+        "literal": "Dagon Azoti idolum, I, 109.",
+        "location": "coluna esquerda; entre Daglaipho e Dalassenus",
+        "method": "view_image detail=original, full facsimile",
+        "confidence": "high_for_this_short_entry_only",
+        "bbox": null
+      },
+      "conflicts": [],
+      "reference_namespace_status": "literal_uninterpreted",
+      "reference_destination": null,
+      "applied": false
+    }
+  ],
+  "context_only": [
+    {
+      "topic": "Dalassenus cross-column continuation; not one of four recovery proposals",
+      "visual_head": "Dalassenus Byzantium redit,II, 508.",
+      "visual_continuation": "Michaeli imperium non probat,II, 506. Perfide relegatus, II, 510.",
+      "layout": "head at foot of left column; continuation at top of middle column",
+      "alternative_head_spans": [
+        {
+          "version_id": 1199661,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1199661.txt",
+          "snapshot_sha256": "3aa480d09e867fd2291943369d61c0e76aaf4bfc1c2666ff739eae6f310f37b6",
+          "version_text_hash": "3aa480d09e867fd2291943369d61c0e76aaf4bfc1c2666ff739eae6f310f37b6",
+          "version_image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+          "same_image_sha256": true,
+          "engine": "tesseract",
+          "model": "migne",
+          "char_start": 2495,
+          "char_end": 2530,
+          "literal": "Dalassenus Byzantium redit,II, 508.",
+          "status": "eligible_same_image"
+        },
+        {
+          "version_id": 1183575,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-1183575.txt",
+          "snapshot_sha256": "782702ff6f37500cf64d404ef3e12adbc3216e12624ed1370505a4f5a6a09fb2",
+          "version_text_hash": "782702ff6f37500cf64d404ef3e12adbc3216e12624ed1370505a4f5a6a09fb2",
+          "version_image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+          "same_image_sha256": true,
+          "engine": "tesseract",
+          "model": "migne",
+          "char_start": 2495,
+          "char_end": 2530,
+          "literal": "Dalassenus Byzantium redit,II, 508.",
+          "status": "eligible_same_image"
+        },
+        {
+          "version_id": 756748,
+          "snapshot": "/homessddata/Projects/pdfocr/data/index_entry_parser/source_recovery_PG122_773_001/sources/PG122-773-version-756748.txt",
+          "snapshot_sha256": "47fc7b56b420aeb14c5a492b393fadc894ad2c2c9aeba83e1e4604a8f43ca957",
+          "version_text_hash": "47fc7b56b420aeb14c5a492b393fadc894ad2c2c9aeba83e1e4604a8f43ca957",
+          "version_image_hash": "d48990581737b30f27756093a10ffe57096e3bf14d8f39f3088bbf7e1567285e",
+          "same_image_sha256": true,
+          "engine": "openai",
+          "model": "gpt-5-mini",
+          "char_start": 2845,
+          "char_end": 2881,
+          "literal": "Dalassenus Byzantium redit, II, 508.",
+          "status": "eligible_same_image"
+        }
+      ],
+      "current_missing_head_span": null,
+      "current_continuation_span": {
+        "source": "/homessddata/Projects/pdfocr/teste/PG122/text/39af1f43-4060-4d98-83b7-09d480bb3fca-773.txt",
+        "source_sha256": "b924777c5fdbd128c964843af4378c4438fe78501f8df29b6854b6268af4546e",
+        "char_start": 2361,
+        "char_end": 2427,
+        "literal": "Michaeli imperium non probat, II, 506.\nPerfide relegatus, II, 510."
+      },
+      "status": "context_only_no_automatic_join",
+      "caution": "Do not manufacture a current-source span for the absent head or a contiguous span across different snapshots."
+    }
+  ],
+  "excluded_scope": [
+    "Complete Dacibyza-to-Dalassenus reconstruction",
+    "Numeric reference destination resolution",
+    "Whole-page OCR validation"
+  ],
+  "validation": {
+    "image_hashes_verified": true,
+    "source_hashes_verified": true,
+    "snapshot_hashes_verified": true,
+    "exact_spans_verified": true,
+    "absent_current_heads_have_null_spans": true
+  }
+}

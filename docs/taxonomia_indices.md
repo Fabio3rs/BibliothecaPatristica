@@ -27,14 +27,14 @@ No início do tomo, o índice funciona como inventário editorial do volume inte
 
 ### Exemplo na Patrologia Graeca
 
-- [PG001, `ELENCHUS`](/homessddata/Projects/pdfocr/teste/PG001/text/00d25913-d4ca-4c02-9a5a-67b37111f59b-004.txt)
-- [PG001, inventário do tomo](/homessddata/Projects/pdfocr/teste/PG001/text/00d25913-d4ca-4c02-9a5a-67b37111f59b-004.txt#L3)
-- [PG005, `ELENCHUS` com marca de biblioteca](/homessddata/Projects/pdfocr/teste/PG005/text/ef560d22-90e3-471f-80a6-56fb4536d925-010.txt)
+- [PG001, `ELENCHUS`](../teste/PG001/text/00d25913-d4ca-4c02-9a5a-67b37111f59b-004.txt)
+- [PG001, inventário do tomo](../teste/PG001/text/00d25913-d4ca-4c02-9a5a-67b37111f59b-004.txt#L3)
+- [PG005, `ELENCHUS` com marca de biblioteca](../teste/PG005/text/ef560d22-90e3-471f-80a6-56fb4536d925-010.txt)
 
 ### Exemplo na Patrologia Latina
 
-- [PL102, `ELENCHUS`](/homessddata/Projects/pdfocr/teste/PL102/text/9a177bbf-0564-4b58-905f-a07f11a198af-006.txt#L3)
-- [PL102, subtítulo do tomo](/homessddata/Projects/pdfocr/teste/PL102/text/9a177bbf-0564-4b58-905f-a07f11a198af-006.txt#L5)
+- [PL102, `ELENCHUS`](../teste/PL102/text/9a177bbf-0564-4b58-905f-a07f11a198af-006.txt#L3)
+- [PL102, subtítulo do tomo](../teste/PL102/text/9a177bbf-0564-4b58-905f-a07f11a198af-006.txt#L5)
 
 ### O que esse índice faz
 
@@ -64,13 +64,13 @@ Esse grupo aparece com fórmulas como:
 
 ### Exemplo na Patrologia Graeca
 
-- [PG001, `INDEX CAPITUM`](/homessddata/Projects/pdfocr/teste/PG001/text/6f3c6a24-457b-444d-abb0-5a057fcab6bb-100.txt#L24)
-- [PG001, capítulos I a XXI](/homessddata/Projects/pdfocr/teste/PG001/text/6f3c6a24-457b-444d-abb0-5a057fcab6bb-100.txt#L26)
+- [PG001, `INDEX CAPITUM`](../teste/PG001/text/6f3c6a24-457b-444d-abb0-5a057fcab6bb-100.txt#L24)
+- [PG001, capítulos I a XXI](../teste/PG001/text/6f3c6a24-457b-444d-abb0-5a057fcab6bb-100.txt#L26)
 
 ### Exemplo na Patrologia Latina
 
-- [PL102, `ORDO RERUM QUÆ IN HOC TOMO CONTINENTUR.`](/homessddata/Projects/pdfocr/teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-568.txt#L2)
-- [PL102, índice interno por capítulos](/homessddata/Projects/pdfocr/teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-568.txt#L18)
+- [PL102, `ORDO RERUM QUÆ IN HOC TOMO CONTINENTUR.`](../teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-568.txt#L2)
+- [PL102, índice interno por capítulos](../teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-568.txt#L18)
 
 ### O que esse índice faz
 
@@ -92,9 +92,9 @@ No final do tomo, o padrão continua sendo um `ORDO RERUM`, mas agora ele funcio
 
 ### Exemplo na Patrologia Latina
 
-- [PL102, índice final do tomo](/homessddata/Projects/pdfocr/teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-570.txt#L1)
-- [PL102, continuação do índice final](/homessddata/Projects/pdfocr/teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-572.txt#L11)
-- [PL102, fecho do volume](/homessddata/Projects/pdfocr/teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-572.txt#L75)
+- [PL102, índice final do tomo](../teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-570.txt#L1)
+- [PL102, continuação do índice final](../teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-572.txt#L11)
+- [PL102, fecho do volume](../teste/PL102/text/3075140d-d30f-4238-ab39-3a7e602d640a-572.txt#L75)
 
 ### O que esse índice faz
 
@@ -121,19 +121,19 @@ Inventário geral do tomo. É a forma mais direta de sumário editorial de volum
 
 Índice analítico, normalmente alfabético e temático. Reúne assuntos, pessoas, conceitos e referências dispersas.
 
-- exemplo: [PG002, `INDEX ANALYTICUS`](/homessddata/Projects/pdfocr/teste/PG002/text/1a90d6e8-76c6-4731-a9b6-eb5649af1ba3-631.txt#L1)
+- exemplo: [PG002, `INDEX ANALYTICUS`](../teste/PG002/text/1a90d6e8-76c6-4731-a9b6-eb5649af1ba3-631.txt#L1)
 
 ### 4.5 `INDEX RERUM ET VERBORUM`
 
 Índice de coisas e palavras. É um índice alfabético de entradas temáticas, geralmente com grande densidade de referências.
 
-- exemplo: [PG003, `INDEX RERUM ET VERBORUM`](/homessddata/Projects/pdfocr/teste/PG003/text/fbf896b3-ed57-422e-9668-d79cc8e21f05-588.txt#L1)
+- exemplo: [PG003, `INDEX RERUM ET VERBORUM`](../teste/PG003/text/fbf896b3-ed57-422e-9668-d79cc8e21f05-588.txt#L1)
 
 ### 4.6 `INDEX GRÆCITATIS`
 
 Índice grego ou índice de vocábulos gregos. Organiza entradas em grego, com referências numéricas e marcação alfabética grega.
 
-- exemplo: [PG002, `INDEX GRÆCITATIS`](/homessddata/Projects/pdfocr/teste/PG002/text/1a90d6e8-76c6-4731-a9b6-eb5649af1ba3-639.txt#L1)
+- exemplo: [PG002, `INDEX GRÆCITATIS`](../teste/PG002/text/1a90d6e8-76c6-4731-a9b6-eb5649af1ba3-639.txt#L1)
 
 ### 4.7 Índices híbridos ou especializados
 

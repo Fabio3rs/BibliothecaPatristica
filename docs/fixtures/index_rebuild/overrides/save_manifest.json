@@ -1,0 +1,563 @@
+{
+  "version": "index-overrides-save-manifest-v1",
+  "scope": "Documentation, recipes and reviewed assertions; excludes code, raw OCR, images and database dependencies",
+  "save_manifest_itself": true,
+  "manifest_self_hash_included": false,
+  "files": [
+    {
+      "path": "docs/examples/literal_target_links/pg104_photius_ab.json",
+      "bytes": 2999,
+      "sha256": "aa55c23bc095a2684b85aa848bc88d3ec3bd3201a29a36b9e0697a0fb38b0493"
+    },
+    {
+      "path": "docs/fixtures/bounded_lexical_case_reviews.json",
+      "bytes": 17792,
+      "sha256": "c7ff12d7e99006a8756b699b4d7e9fd76635585580aa7801153677525bd029e9"
+    },
+    {
+      "path": "docs/fixtures/index_lexical_stopwords.json",
+      "bytes": 1013,
+      "sha256": "0ae6e0207cdb597de66d05f40eb24ff66b9494272c66256f4b2f58d117831a68"
+    },
+    {
+      "path": "docs/fixtures/index_ocr_reading_case_reviews.json",
+      "bytes": 7343,
+      "sha256": "65373d4e41995daf1d53065cbbb9b0fced8199fe225a7bf9b311a266bd332c2a"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/campaigns_20261106.json",
+      "bytes": 12969,
+      "sha256": "05f835e8f362b6ce2de06be25817da1ada5b9c339569858e0df2259232d97b13"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/catalog_coverage_cases.json",
+      "bytes": 3216,
+      "sha256": "ed1b30e93fee0ccaf2edd38c717e57cf41ad8d03d4d646747fa41c59354dfcb2"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/connect_opening_grammars.json",
+      "bytes": 1189,
+      "sha256": "de616c6ba3e979e358a210dc2b25f9a6ad14b76ad02febd091d586967cadcc36"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/editorial_inheritance_pages.json",
+      "bytes": 817,
+      "sha256": "2fdc126022699b37f0d088310a191961f618558c6ae7002fd90f5c74c6862daa"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/header_index_openings_selection.json",
+      "bytes": 534,
+      "sha256": "730efa4c53bbbcfedb85878df97b7591d839602047c4b6bcf5c156cd9eac1b2c"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/header_opening_targets.json",
+      "bytes": 3997,
+      "sha256": "c4477b16536c07d0354ed2ab2b0a1790b6b5e5fad909985e67d866721418c4b6"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/historical_assertions/documents.jsonl",
+      "bytes": 11893,
+      "sha256": "668b2fc8269f58e43a3284172df313a24146cf25ffe9bd6c85c808a770cd4bd6"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/historical_assertions/pg046_logical_continuations_v1.json",
+      "bytes": 3412,
+      "sha256": "390b128d85f8a7d5293153048f87d985a3be71504758856e2f548e8955f00812"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/historical_assertions/pg069_internal_anchored_pilot.json",
+      "bytes": 1827,
+      "sha256": "c37bb13c054b600efbad9184b7f2501c83589abeab059d43fbea3a5c915ab413"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/historical_assertions/pg110_page_line_pilot.json",
+      "bytes": 1727,
+      "sha256": "6dad6f9c8230f96596691cc745e166567a6134c09576791c7fac5782b4ab446e"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/historical_assertions/pl010_verona_lists_anchored_pilot.json",
+      "bytes": 4510,
+      "sha256": "50e799c72b80dbf07d7183a5a16c33c373895371ff61ca7414594b3ec6bbf22a"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/historical_assertions/po022_bracketed_pilot.json",
+      "bytes": 817,
+      "sha256": "48dcff62b2bc48cf02717ec97000f1d2199a5f7d8b275b0ab254b0634d7fe415"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/historical_assertions/source_quality_issues_v1.json",
+      "bytes": 6062,
+      "sha256": "b52864d9cdaf2ec23086631026577b7d6fd9d850f7a63608baaab9b8ff1a426f"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/index_openings_pg104_pl217.json",
+      "bytes": 1222,
+      "sha256": "d1ae25eb7d8c78b155d19dd305bf74ed8d58d1094f2130f50eac0186fb3bb72f"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/index_source_section_selection.json",
+      "bytes": 18234,
+      "sha256": "134b23341e13e63c2f00cc71c9f11c0bbb55b754c9bd822cc6d06350410a5e4d"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/merge_numeric_ibid_20261107.json",
+      "bytes": 296,
+      "sha256": "12ba2db8cffd7420f7c64c35600f4c012d81ae485750188711437a9252d34b98"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/missing_volumes_full_review.json",
+      "bytes": 10968,
+      "sha256": "9d753ed7fba6e6c68dd11cdf751832a207eb8ffbba15291da496e9afff52373d"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/onomastic_pl074_section.json",
+      "bytes": 668,
+      "sha256": "0f2096023ee95fc4d84eb35d11118fa3cbb466d3f61b7aea25d42f72f9256b3b"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/onomastic_scope_reviews.json",
+      "bytes": 1230,
+      "sha256": "c178a5dbc7dd18e2894293e63cfb2cef21650967679a29fa103db3e4b2aabe6b"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/external_page_artifacts.json",
+      "bytes": 7160,
+      "sha256": "b600308fa2480a39c7e1283c81f61296fa712b9fe9edefd30807c0abb16e7964"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/pg046_numeric_proposals_not_applied.json",
+      "bytes": 2895,
+      "sha256": "adde232eb093e6632df2a2650320083829ff4c3dfeceba5e830d4c89ad717368"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/pg046_pl217_recovery_input.json",
+      "bytes": 8780,
+      "sha256": "855ad59429cd9b1a6b1816c516ae56defdd96bbb3179c9ce872273d43c73a4dd"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/pg046_pl217_selected_pages.json",
+      "bytes": 7744,
+      "sha256": "af6425c48f79143e3ddeb98a34a90937e47f5feb84321af4364d5dea82d803e7"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/pg046_visual_fragment_links.json",
+      "bytes": 3322,
+      "sha256": "db34cf0a36ff837ab833356f5194fe38bc6539cd5f7557954ab1573dc3172c6e"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/pg110_lexical_override.json",
+      "bytes": 1255,
+      "sha256": "eb28874d7368e138c7158c106eede5922b61a0fc6e02db7a42b67889fa0cde2f"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/pg110_survey_override.json",
+      "bytes": 3675,
+      "sha256": "0c2348facde44a09ef9b241ef0b94834313ca1cc18c2f87a0684309c7bedab74"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/preservation.json",
+      "bytes": 2971,
+      "sha256": "b0e9fb852fd64518883d96f49a4f559fc5e47e80c616d4a249196076296dfd0c"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/regional_volume_selection.json",
+      "bytes": 1771,
+      "sha256": "edca15963d5c052b0fa459b5f90222bde3df1bfff9eeeac43240ad115e27b80e"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/registry.json",
+      "bytes": 11503,
+      "sha256": "7239678f31d079f6fc750ab55d9ee68a2e6cbab6cc1aa1870df9f62d3a0333e3"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/overrides/source_repair_visual_review.json",
+      "bytes": 22519,
+      "sha256": "576f8a2c449d40d26952613d15604bac4821983d54c82d23ee133b3529df6bc8"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/parser_selection_20261106.json",
+      "bytes": 1157412,
+      "sha256": "aeaf7bd1f650449ee7e2775a4245bace20f01cd7717d5df527a7b6125076a38c"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/pg058_bracket_targets.json",
+      "bytes": 1377,
+      "sha256": "8b0b9362ff83ab7c65837ab248736d2f78b64ab13428a602b286ecb5eae5344e"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/pg091_lexical_sections.json",
+      "bytes": 914,
+      "sha256": "743a81436bca3a819eea8693fbe4f964be3eaa297ae19ba777264143bc98d8a6"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/pg114_index_sections.json",
+      "bytes": 1280,
+      "sha256": "9ebe70823c7e21dfe718773632b60f6f7a554e96860089901770a796c02d18f3"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/pg122_analytic_sections.json",
+      "bytes": 613,
+      "sha256": "c3203fe336d7cb942642463f8e13d7cf2fca754c03e422c7be9e680a4f09b2eb"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/pl005_roman_pair_sections.json",
+      "bytes": 1907,
+      "sha256": "1553f1330bb4dd6b71dcfe70fab8db74c5ed350464fc2eb695ceba68f1e47898"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/pl098_cenni_internal_targets.json",
+      "bytes": 6576,
+      "sha256": "06914127c5f322d0fa9ea64b1e939361a27b173ecc97cf5a63cfb10e5d8790bb"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/pl_corpus_index_sections.json",
+      "bytes": 779,
+      "sha256": "2e20b82a1fa9d8d7b586e150775d046155634b6040f210d66b09ce7f16cc8ee0"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/pl_corpus_neighbor_reviews.json",
+      "bytes": 678,
+      "sha256": "2f936bfecaa2256d636ac48174d3fe6e2d621815cb9b703e2b35d153dfcbaa4b"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/po015_onomastic_numeric.json",
+      "bytes": 581,
+      "sha256": "e38dd38ddad08331ed8eacff8b696451375dd88b7e390645bd2ace4591ba9112"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/po_missing_index_sections.json",
+      "bytes": 10798,
+      "sha256": "a9e335232e33d7c331716fa34dbe23fe3c5fe50e404c780d7e72c48b9ec03e4b"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/po_named_index_sections.json",
+      "bytes": 3128,
+      "sha256": "4325ad8182afaa62a25b26e9e9574ffee6e6031188ef8a1843b99e78d2458060"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/preserved_inputs.json",
+      "bytes": 2255,
+      "sha256": "99b440077e3a96ae94c55fe8ff07b158247667fab98aef02919dc8b4e83b706a"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/reviewed_po_target_scopes.json",
+      "bytes": 1778,
+      "sha256": "a5d5526d5425a751292cfda276deb6a9038823e22d7f8e29e76214e826655331"
+    },
+    {
+      "path": "docs/fixtures/index_rebuild/source_aliases.json",
+      "bytes": 1566,
+      "sha256": "f3c702e5075a6d5cfca8d20d463ff75904a8eeffebfbe09d3c7bc371993c1489"
+    },
+    {
+      "path": "docs/fixtures/internal_index_sections.json",
+      "bytes": 981,
+      "sha256": "ef2c0cf6fb0eff7f797be0d5972e5ed42a28d3fc2db479ebc009dc475f113572"
+    },
+    {
+      "path": "docs/fixtures/internal_ordinal_sections.json",
+      "bytes": 1072,
+      "sha256": "5b8ac5e020b796990c15d39542935f8e756c1941bfd5f4d2d5791e1bdfc4ffac"
+    },
+    {
+      "path": "docs/fixtures/named_division_sections.json",
+      "bytes": 1745,
+      "sha256": "4c643d87d39c705a326c62e333fc25a6e5048abdd83e63650a78d4309131a0b5"
+    },
+    {
+      "path": "docs/fixtures/pl148_chapter_sections.json",
+      "bytes": 703,
+      "sha256": "ed5841e40b4567672ae8ae3a46d0461dce6b12e895917f76e19259fa339c2100"
+    },
+    {
+      "path": "docs/fixtures/scoped_body_numbering.json",
+      "bytes": 4000,
+      "sha256": "0896056ba36c9ac90067dd1804995c5b26bad6a0736b399b4928ca780912c944"
+    },
+    {
+      "path": "docs/historico/2026/catalogo/index_catalog_coverage_audit.md",
+      "bytes": 10188,
+      "sha256": "323606ef054cdb0f13152f4276c21346f8107d15fae5c5bf93bfe7a457f2a785"
+    },
+    {
+      "path": "docs/historico/2026/catalogo/index_missing_volumes.md",
+      "bytes": 7253,
+      "sha256": "5c7764efb9b0fca6dfbd17583bd67666dcc57db486d0ef47dadab4a48ecb99c3"
+    },
+    {
+      "path": "docs/historico/2026/catalogo/index_missing_volumes_full_audit.md",
+      "bytes": 8196,
+      "sha256": "77b97d7387ef73bccd8f3ab3c339584f241dba16e364934801df770e2da05357"
+    },
+    {
+      "path": "docs/historico/2026/multimodal/alphabetical_reviewed_repairs.md",
+      "bytes": 55850,
+      "sha256": "cd7426ef5d817cd4c6ded41af3c07cec8e35d06ee1ef76c3b9388aa0de2d3e48"
+    },
+    {
+      "path": "docs/historico/2026/parser/index_editorial_relation_recovery.md",
+      "bytes": 13682,
+      "sha256": "0d1bc138c4e9f17f24c46f4bbf0571b10f06c602c8806b077172ff8579db26a6"
+    },
+    {
+      "path": "docs/historico/2026/parser/index_grammar_expansion.md",
+      "bytes": 5971,
+      "sha256": "6d11f7e2e3c1deb6083e954259af2143c432d9ee52d65d1203a060f79359c735"
+    },
+    {
+      "path": "docs/historico/2026/pg/pg046_clause_recovery.md",
+      "bytes": 9281,
+      "sha256": "d645024a452965a187a0dacbad9014750ab0b1e676d2c216383e43b357a445ef"
+    },
+    {
+      "path": "docs/historico/2026/pg/pg058_priority_targets.md",
+      "bytes": 7436,
+      "sha256": "1a9de4b91759732ca61e5a4913ae63e6c26fc954ac27bbfe73affa0deddad3ae"
+    },
+    {
+      "path": "docs/historico/2026/pg/pg069_facsimile_provenance_review.md",
+      "bytes": 9518,
+      "sha256": "78c88da454f6fe142aad36458ec1fbd032ade66fcfd7c9da3c9bd6b8f8a6706f"
+    },
+    {
+      "path": "docs/historico/2026/pg/pg104_opening_grammar.md",
+      "bytes": 7419,
+      "sha256": "794ee1e711d3da1d979549c322daa7d0f59ca11a6551eb198f47b5e277d34741"
+    },
+    {
+      "path": "docs/historico/2026/pg/pg114_index_grammar.md",
+      "bytes": 5596,
+      "sha256": "739ea194be3bf354f8b96cd300c362ee60ab2d67be773a3c57ad6a95193f8eda"
+    },
+    {
+      "path": "docs/historico/2026/pl/pl003_tertullian_targets.md",
+      "bytes": 3260,
+      "sha256": "b455281df8363c2bfefa4248637ce9180d6ffd5ff72e1f364d6458798f2ce91b"
+    },
+    {
+      "path": "docs/historico/2026/pl/pl098_priority_targets.md",
+      "bytes": 4556,
+      "sha256": "e1fec7cff5f0f05a208b5cfa03d55d15cc5a5f77045b015fe34a3c705c6e252e"
+    },
+    {
+      "path": "docs/historico/2026/pl/pl148_chapter_sections.md",
+      "bytes": 5179,
+      "sha256": "014f68666f4c1a560bf44d3cecd5a700fdaf701ec4d5c77504bb4d5dbb461474"
+    },
+    {
+      "path": "docs/historico/2026/pl/pl217_opening_grammar.md",
+      "bytes": 5208,
+      "sha256": "6265b1febfa7896ef32785b151ecf0ec85c53a5082190dc71ae1fc9ec95b5e17"
+    },
+    {
+      "path": "docs/historico/2026/pl/pl_corpus_index_grammar.md",
+      "bytes": 10876,
+      "sha256": "e0fda9701f14ab26d9a8233da9591542037d8a9c48db8145f89226c8298c9b2f"
+    },
+    {
+      "path": "docs/historico/2026/pl/pl_corpus_neighbor_targets.md",
+      "bytes": 7084,
+      "sha256": "3e728233592abc5072af57c6c480d90674e3b5d48bd345adc59d2722628e44ec"
+    },
+    {
+      "path": "docs/historico/2026/po/po_missing_index_grammars.md",
+      "bytes": 8356,
+      "sha256": "9eb77a0590fdf70750797112c15093c202c642e83e44ec6d3afe47549cf59d10"
+    },
+    {
+      "path": "docs/historico/2026/po/po_named_index_grammar.md",
+      "bytes": 7923,
+      "sha256": "180df4eefc8dd6e382e7d68caa47c2bccc7c7d88f79d59fe1ddab598e1ddd536"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/estimated_page_candidate_recovery.md",
+      "bytes": 11016,
+      "sha256": "64a8b74f1d86ad16423df4aed04d310c76593a696a564d23ff4ff4125c3e4bbe"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/header_index_opening_recovery.md",
+      "bytes": 6929,
+      "sha256": "1eed4a9e7b26ac6a748ca9596a8f1bc8e95dae6f5bb7c86f771c1203683fe3ce"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/header_opening_target_links.md",
+      "bytes": 6589,
+      "sha256": "a1666ab0a462db95b46ec626a55acfde2a2d29f217299c8161817ea4f514cc80"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/index_candidate_recovery_20261106.md",
+      "bytes": 11798,
+      "sha256": "721c94bc75a3f5180a6ebe98cd7c25e1ed7bae998b848c24966add6df1c763fb"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/index_numeric_ibid_consolidation.md",
+      "bytes": 6066,
+      "sha256": "8e68249b8fb6836adf1cebf2e54e23946b37a3088dbfd2f4209b3668f6edb731"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/index_ocr_reading_case_reviews.md",
+      "bytes": 4599,
+      "sha256": "797b5a5d413ba260b4915fe2244504c3009eaee2d2e81a0a21f0e811e4611c02"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/index_opening_target_connections.md",
+      "bytes": 7967,
+      "sha256": "9059cac9d103e6b364c391c0c273db3dc3aa2500c4af51359444d9696931bc15"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/ocr_confusion_recovery.md",
+      "bytes": 10067,
+      "sha256": "b7ad6dd7cb32f28ec9b213de59c1e25e98b90624f62594e72b1a8adb30a27ce7"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/priority_index_recovery.md",
+      "bytes": 8883,
+      "sha256": "f23a5d18c27a0d9de026ef8db913c0cc6edb589958203112742e9ecf67fe0c32"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/recovered_index_consolidation.md",
+      "bytes": 8487,
+      "sha256": "bdafd49de4a00df5c92d3d781a4dd5ac9def1b78495098d2d06a9f888f3369de"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/reviewed_index_target_links.md",
+      "bytes": 7821,
+      "sha256": "b5720b1653bfa96f15bf3ca0e07503c6c19d6b44cb0448f3c21587dcf6fb2068"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/reviewed_missing_index_recovery.md",
+      "bytes": 8411,
+      "sha256": "72b55d2e09d3a4ec7411bf955099d64131de17797e010c2e19c2cc072ca09b8c"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/reviewed_pg114_targets.md",
+      "bytes": 5080,
+      "sha256": "3736fe5a9cc9a48904b29e1eadfd5beb25f1a1d95260a2d259afbe466ced2ffd"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/reviewed_po_named_targets.md",
+      "bytes": 6490,
+      "sha256": "29f84646eeaf74c919a0bf460e3c112ace0870f3f7765bbd784fd728e720e61b"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/reviewed_po_page_targets.md",
+      "bytes": 6597,
+      "sha256": "8b0a257a62d9123b9ebd4f8cddb4a4c0728791354c17a31607acdb20cdecc52b"
+    },
+    {
+      "path": "docs/historico/2026/recuperacao/subdivision_clause_recovery.md",
+      "bytes": 6745,
+      "sha256": "0e8f11e5c28867b6c42f3c9367504746ff48c1c7f7ad09a88be4a7d0d85431f4"
+    },
+    {
+      "path": "docs/indices/catalogo/index_campaign_regeneration.md",
+      "bytes": 30827,
+      "sha256": "f1bef08de17f9b96b247bcb3b24bd13f17cf0d288c6e7d627a47727004a93125"
+    },
+    {
+      "path": "docs/indices/catalogo/index_search_consolidation.md",
+      "bytes": 8846,
+      "sha256": "402eaaf0da463c3f650104131f7581f9320143345825434ed4e6164ddc2d0cbc"
+    },
+    {
+      "path": "docs/indices/catalogo/index_source_section_provenance.md",
+      "bytes": 11831,
+      "sha256": "a8d4043ab7d1f28bde6ae37655e4eda44d86fd31e4cea1dfdb49bdb02eb3bd6e"
+    },
+    {
+      "path": "docs/indices/catalogo/index_specific_overrides.md",
+      "bytes": 9171,
+      "sha256": "f4c23c6ad3bbb9a96a601f95319c88aaceac1e4dfc5938acfabfb349c4229fad"
+    },
+    {
+      "path": "docs/indices/onomasticos/onomastic_cross_references.md",
+      "bytes": 7594,
+      "sha256": "9f2e66439e79a15994b25a519dcb02f8051dd80459c826fdf5bce225b03bb6a9"
+    },
+    {
+      "path": "docs/indices/onomasticos/onomastic_extraction_recovery.md",
+      "bytes": 6344,
+      "sha256": "de04bbe38a9caf5fc9bfd5d037d0d354fdd694bb07bfa74b052a3a334f05ced6"
+    },
+    {
+      "path": "docs/indices/onomasticos/onomastic_numeric_recovery.md",
+      "bytes": 5291,
+      "sha256": "0620677ad202e0e41fb61b6ae27a3b8cd1b876255cd785ba7b6d38306fddc850"
+    },
+    {
+      "path": "docs/indices/onomasticos/onomastic_recovery_campaign.md",
+      "bytes": 9243,
+      "sha256": "caedc2243409e418c2e5057e4b4e7a249ba1b5f769ba7dbbd232d5c52cb430ed"
+    },
+    {
+      "path": "docs/indices/recuperacao/analytic_inherited_index_grammar.md",
+      "bytes": 5291,
+      "sha256": "8100e4c78a4318f2fbe68ca4893fafd2674cfc4960f15c66ec988800a40410c6"
+    },
+    {
+      "path": "docs/indices/recuperacao/arnobius_book_targets.md",
+      "bytes": 5865,
+      "sha256": "34f825f059be0b0fd8ed44cd91c481f7bff1b27f0b5f74411ed54affbabb9468"
+    },
+    {
+      "path": "docs/indices/recuperacao/bounded_index_lexical.md",
+      "bytes": 9315,
+      "sha256": "ef0d2baad734a1e4c84e65744c01af0dfd0615cb23426b4afcec741f706bca5f"
+    },
+    {
+      "path": "docs/indices/recuperacao/bounded_lexical_case_reviews.md",
+      "bytes": 6869,
+      "sha256": "864b7b5f53d17bd3e24036a007a4df3e12b729547cba763e55d31f667c32cf49"
+    },
+    {
+      "path": "docs/indices/recuperacao/cedrenum_internal_targets.md",
+      "bytes": 5569,
+      "sha256": "08feb5b2f00cfe706c21d921cecd6381356dc02fbe6893c907898d897b3527a2"
+    },
+    {
+      "path": "docs/indices/recuperacao/grammar_expansion_target_links.md",
+      "bytes": 7006,
+      "sha256": "63424ddf4663dc2f012add2efacdf63b0fac8d50b2ae24d4a0ba6a68bed67cc3"
+    },
+    {
+      "path": "docs/indices/recuperacao/gudian_folio_targets.md",
+      "bytes": 5477,
+      "sha256": "a9d20dea4b8f8e035dc3ce53f3d33bd55927102e8fd9e4e245085cf8abe5968b"
+    },
+    {
+      "path": "docs/indices/recuperacao/internal_index_sections.md",
+      "bytes": 8443,
+      "sha256": "37b7fe80ce56e87c50e9400f0e13c8653b98da835a6f9f5dc7cfff3b44f1fa00"
+    },
+    {
+      "path": "docs/indices/recuperacao/lexical_letter_index_grammar.md",
+      "bytes": 5285,
+      "sha256": "9e1856c8c8eee933c4ff8159d3f17a7b8e06b81f4071ac1b635154388bc81cad"
+    },
+    {
+      "path": "docs/indices/recuperacao/literal_target_links.md",
+      "bytes": 11912,
+      "sha256": "9f70615a4074259f185ea8b2af5b729f4a5c59c3899c20c99b5524a3d28cd874"
+    },
+    {
+      "path": "docs/indices/recuperacao/named_division_sections.md",
+      "bytes": 7207,
+      "sha256": "225f0d817fb8754d5e9c836e48166853ed5e7bdfbc0a17ed9893493286cd87a3"
+    },
+    {
+      "path": "docs/indices/recuperacao/ordinal_index_sections.md",
+      "bytes": 8334,
+      "sha256": "1ce9c64fd17ad5bcf39273ee660ed64937b38e55bf47cf43b7b39dd21dda08b2"
+    },
+    {
+      "path": "docs/indices/recuperacao/roman_pair_index_grammar.md",
+      "bytes": 6243,
+      "sha256": "9edfb72628a99d973b04b17d5216233674ea43363925294593a67d33c5db1c41"
+    },
+    {
+      "path": "docs/indices/recuperacao/scoped_body_numbering_links.md",
+      "bytes": 8313,
+      "sha256": "4acb5488b80f22546409573332fe68d1bfb5ba67ed142b34e2f548c967059ffe"
+    }
+  ]
+}

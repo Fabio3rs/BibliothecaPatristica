@@ -85,7 +85,7 @@ def report(catalog, campaign, survey, regions):
     lines+=['','Sem registros: '+', '.join(summary['zero_record_volumes'])+'.',
             'Diagnósticos e evidências: `zero_record_findings.json`; são formatos ainda não suportados, não ausência comprovada de material.',
             '', 'PO003/129–130: títulos locais interrompem a notação página/linha do índice anterior. A revisão mantém histórico no catálogo e preserva os candidatos existentes.',
-            'Reprodução: `docs/unrepresented_index_regions.md`. Nenhuma escrita canônica ou inferência.']
+            'Reprodução: `docs/historico/2026/catalogo/unrepresented_index_regions.md`. Nenhuma escrita canônica ou inferência.']
     (campaign/'report.md').write_text('\n'.join(lines)+'\n')
     print(json.dumps({'campaign':summary,'remaining':missing},ensure_ascii=False))
 

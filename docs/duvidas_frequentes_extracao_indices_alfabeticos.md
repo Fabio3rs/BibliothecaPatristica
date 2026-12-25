@@ -10,10 +10,10 @@ estratégia vigente, nessa ordem.
 
 Leia este documento junto com:
 
-- [docs/contrato_extrator_indices_alfabeticos.md](/homessddata/Projects/pdfocr/docs/contrato_extrator_indices_alfabeticos.md:1)
-- [docs/levantamento_indices_alfabeticos.md](/homessddata/Projects/pdfocr/docs/levantamento_indices_alfabeticos.md:1)
-- [docs/normalizacao_indices_biblicos.md](/homessddata/Projects/pdfocr/docs/normalizacao_indices_biblicos.md:1)
-- [docs/taxonomia_indices.md](/homessddata/Projects/pdfocr/docs/taxonomia_indices.md:1)
+- [docs/contrato_extrator_indices_alfabeticos.md](contrato_extrator_indices_alfabeticos.md)
+- [docs/levantamento_indices_alfabeticos.md](levantamento_indices_alfabeticos.md)
+- [docs/normalizacao_indices_biblicos.md](normalizacao_indices_biblicos.md)
+- [docs/taxonomia_indices.md](taxonomia_indices.md)
 
 ## 1. Posso usar outros volumes como modelo?
 

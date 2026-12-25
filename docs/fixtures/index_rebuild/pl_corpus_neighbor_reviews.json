@@ -1,0 +1,14 @@
+{
+  "version": "pl-corpus-neighbor-reviews-v1",
+  "exclusions": [
+    {
+      "item_id": "region-entry:a12c1e4d8b50c502979cfc2b7c0b7c03ef3a42b0a1fa71213793b802d6645d54",
+      "file": "teste/PL070/text/8f1d1165-5614-4423-b7fe-0f79d34a1e34-072.txt",
+      "source": "teste/PL218/text/fa7451da-7cfb-4e9f-8533-52e6913f7935-120.txt",
+      "reference_raw": "LXX, 135.",
+      "image": "teste/PL218/images/PL218-120.png",
+      "printed_reference": "LXXX, 135",
+      "reason": "Facsimile reads LXXX, while current OCR reads LXX. PL070 column 135 is Cassiodorus, not Warnaharius. Preserve raw OCR; withhold this known wrong-volume candidate until source reconciliation."
+    }
+  ]
+}

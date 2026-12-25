@@ -1,0 +1,34 @@
+{
+  "id": "pg109-index-582-595-latin-369-472-v1",
+  "volume": "PG109",
+  "physical_start": 197,
+  "physical_end": 249,
+  "index_physical_start": 582,
+  "index_physical_end": 595,
+  "number_start": 369,
+  "number_end": 472,
+  "max_file_gap": 3,
+  "status": "experimental_bounded_map",
+  "namespace": "large_internal_numbers_latin_parallel_text",
+  "notice": {
+    "physical": 582,
+    "quote": "Revocatur in hoc Indice et in duobus sequentibus Lector ad numeros typis grandioribus, ut moris est nostri, in textu expressos."
+  },
+  "anchors": [
+    {
+      "number": 369,
+      "physical": 197,
+      "context": "crebrius, 369 vir scilicet",
+      "image_name": "PG109-197.png",
+      "image_sha256": "8a5693aeeafbe5eadbdb10a375ad88d07f5541bac7ca757b32d5aceeb1651bab"
+    },
+    {
+      "number": 472,
+      "physical": 249,
+      "context": "imperatore 472 avoque",
+      "image_name": "PG109-249.png",
+      "image_sha256": "ce88000fd37e8698bf60bb8c79df0e3a56bb926888437bb17648e70aed47ef86"
+    }
+  ],
+  "required_audit_rule": "PG109-582-595-internal_text_numbering"
+}

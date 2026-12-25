@@ -10,16 +10,16 @@ Este documento fecha o formato do novo extrator de índices alfabéticos, remiss
 
 Ele usa como ponto de partida o extrator atual de índices em:
 
-- [scripts/run_index_extraction.py](/homessddata/Projects/pdfocr/scripts/run_index_extraction.py:1)
-- [.codex/skills/patristic-index-extractor/scripts/index_db.py](/homessddata/Projects/pdfocr/.codex/skills/patristic-index-extractor/scripts/index_db.py:1)
+- [scripts/run_index_extraction.py](../scripts/run_index_extraction.py)
+- [.codex/skills/patristic-index-extractor/scripts/index_db.py](../.codex/skills/patristic-index-extractor/scripts/index_db.py)
 
 Mas o schema abaixo é separado, porque os casos reais observados em `PG`, `PL` e `PO` não cabem bem no modelo atual de `index_entries`.
 
 Este contrato deve ser lido junto com:
 
-- [docs/levantamento_indices_alfabeticos.md](/homessddata/Projects/pdfocr/docs/levantamento_indices_alfabeticos.md:1)
-- [docs/normalizacao_indices_biblicos.md](/homessddata/Projects/pdfocr/docs/normalizacao_indices_biblicos.md:1)
-- [docs/taxonomia_indices_po.md](/homessddata/Projects/pdfocr/docs/taxonomia_indices_po.md:188)
+- [docs/levantamento_indices_alfabeticos.md](levantamento_indices_alfabeticos.md)
+- [docs/normalizacao_indices_biblicos.md](normalizacao_indices_biblicos.md)
+- [docs/taxonomia_indices_po.md](taxonomia_indices_po.md#52-work_index_scripture)
 
 ### Ordem normativa
 
@@ -267,7 +267,7 @@ Decisões explícitas desta versão:
 - `alphabetical_locator_evidence` torna os múltiplos hints consultáveis sem abrir `raw_json`
 - aliases como `page_ref_int`, `target_file` e `editorial_anchor_file` são legados depreciados
 
-Este é o schema recomendado para o novo banco.
+O bloco abaixo preserva a camada v7. Para criar ou validar o banco, use `scripts/alphabetical_index_db.py`.
 
 ```sql
 PRAGMA foreign_keys = ON;

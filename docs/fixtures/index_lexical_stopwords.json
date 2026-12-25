@@ -1,0 +1,9 @@
+{
+  "version": "index-lexical-stopwords-v1",
+  "purpose": "Ranking lexical de candidatos; nao altera o OCR nem elimina palavras de buscas exatas.",
+  "low_weight": 0.1,
+  "latin": ["a", "ab", "ad", "ac", "atque", "aut", "cum", "de", "e", "et", "ex", "in", "inter", "per", "pro", "quod", "qui", "quae", "quid", "quo", "sed", "si", "sub", "super", "ut", "vel", "est", "sunt", "esse", "fuit", "eius", "ejus", "hoc", "haec", "hujus", "huius", "idem"],
+  "greek": ["ὁ", "ἡ", "τό", "οἱ", "αἱ", "τά", "τοῦ", "τῆς", "τῶν", "τῷ", "τῇ", "τοῖς", "ταῖς", "τόν", "τήν", "τούς", "τάς", "καί", "ἐν", "εἰς", "ἐκ", "ἐξ", "δέ", "μέν", "γάρ", "ὡς", "ἐστί"],
+  "editorial": ["ibid", "ibidem", "vide", "etiam", "cap", "caput", "liber", "libro", "tom", "tomus", "pag", "pagina", "col", "columna", "num", "numerus", "index"],
+  "protected_negations": ["non", "nec", "neque", "sine", "οὐ", "οὐκ", "οὐχ", "μή", "μηδέ", "οὐδέ"]
+}

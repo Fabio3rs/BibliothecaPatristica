@@ -1,0 +1,70 @@
+{
+  "version": "pl005-roman-pair-sections-v1",
+  "sections": [
+    {
+      "id": "PL005:arnobius-authors-book-chapter",
+      "volume": "PL005",
+      "kind": "author_index",
+      "first": 652,
+      "last": 653,
+      "opening_quote": "INDEX PRIMUS",
+      "end_quote": "INDEX II\n    RERUM.",
+      "parser": "roman_pair",
+      "context": {
+        "reference_namespace": "book_chapter",
+        "entry_kind": "author_entry",
+        "maximum_roman": 7,
+        "work": "Arnobii adversus gentes libri septem"
+      },
+      "notice_quotes": [
+        {
+          "physical": 652,
+          "quote": "NUMERUS MAJOR LIBRUM, MINOR CAPUT INDICAT."
+        }
+      ]
+    },
+    {
+      "id": "PL005:arnobius-subjects-book-chapter",
+      "volume": "PL005",
+      "kind": "thematic_index",
+      "first": 653,
+      "last": 658,
+      "opening_quote": "INDEX II\n    RERUM.",
+      "parser": "roman_pair",
+      "context": {
+        "reference_namespace": "book_chapter",
+        "entry_kind": "thematic_entry",
+        "maximum_roman": 7,
+        "work": "Arnobii adversus gentes libri septem"
+      },
+      "notice_quotes": [
+        {
+          "physical": 652,
+          "quote": "NUMERUS MAJOR LIBRUM, MINOR CAPUT INDICAT."
+        }
+      ]
+    },
+    {
+      "id": "PL005:arnobius-vocabulary-book-chapter",
+      "volume": "PL005",
+      "kind": "lexical_index",
+      "first": 659,
+      "last": 664,
+      "opening_quote": "INDEX III\n    VOCUM AC LOCUTIONUM PRÆCIPUARUM.",
+      "end_quote": "\n    PRÆFATIO.\n",
+      "parser": "roman_pair",
+      "context": {
+        "reference_namespace": "book_chapter",
+        "entry_kind": "lexical_entry",
+        "maximum_roman": 7,
+        "work": "Arnobii adversus gentes libri septem"
+      },
+      "notice_quotes": [
+        {
+          "physical": 652,
+          "quote": "NUMERUS MAJOR LIBRUM, MINOR CAPUT INDICAT."
+        }
+      ]
+    }
+  ]
+}

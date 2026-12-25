@@ -1,0 +1,55 @@
+{
+  "original": "data/index_entry_parser/global_targets_20261106_004/config.json",
+  "original_sha256": "dea3d52a570002e6e98f05d0ac85d737481db0958d6bc67c99e461585006ce47",
+  "selection": {
+    "version": "global-target-survey-v2",
+    "baseline": "/homessddata/Projects/pdfocr/data/index_entry_parser/global_targets_20261106_003",
+    "override": "/homessddata/Projects/pdfocr/data/index_entry_parser/pg110_candidate_patch_001",
+    "overridden_volumes": [
+      "PG110"
+    ],
+    "consolidation_policy": "explicit volume override; linked inputs retained unchanged",
+    "override_config": {
+      "version": "global-target-survey-v2",
+      "root": "/homessddata/Projects/pdfocr/teste",
+      "out": "/homessddata/Projects/pdfocr/data/index_entry_parser/pg110_candidate_patch_001",
+      "workers": 1,
+      "experiment_db": "/homessddata/Projects/pdfocr/data/index_entry_parser/experiments.sqlite",
+      "structured_db": "/homessddata/Projects/pdfocr/data/index_entry_parser/recovered_consolidation_003/structured/index.sqlite",
+      "literal_profile": "/homessddata/Projects/pdfocr/docs/examples/literal_target_links/pg104_photius_ab.json",
+      "literal_proposals": "/homessddata/Projects/pdfocr/data/index_entry_parser/subdivision_clauses_004/proposals.jsonl",
+      "parser_runs": [
+        "1dfc8043e93e40a1b773d32824d8364e",
+        "c111c87b1a2646509eaffc44d0192e60"
+      ],
+      "profiles": [
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/profiles/pg069_internal_anchored_pilot.json",
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/profiles/pl010_verona_lists_anchored_pilot.json",
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/profiles/pg110_page_line_pilot.json",
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/profiles/po022_bracketed_pilot.json"
+      ],
+      "code_sha256": "980bbeb6702907ffaa14372b270043f55a5251d4c8eb7addd375dd892fe8f42c",
+      "source_db_stats": {
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/experiments.sqlite": {
+          "size": 1396486144,
+          "mtime_ns": 1793903341687847307
+        },
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/recovered_consolidation_003/structured/index.sqlite": {
+          "size": 435658752,
+          "mtime_ns": 1793922960552956563
+        }
+      },
+      "selection_policy": "later parser run replaces page; consolidated replaces both; no union of page versions",
+      "input_files": {
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/profiles/pg069_internal_anchored_pilot.json": "1e426505489eb14d4568d2113a78bf73a9cc125c3c195bd1e9198c2905f8e440",
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/profiles/pl010_verona_lists_anchored_pilot.json": "50e799c72b80dbf07d7183a5a16c33c373895371ff61ca7414594b3ec6bbf22a",
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/profiles/pg110_page_line_pilot.json": "6dad6f9c8230f96596691cc745e166567a6134c09576791c7fac5782b4ab446e",
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/profiles/po022_bracketed_pilot.json": "48dcff62b2bc48cf02717ec97000f1d2199a5f7d8b275b0ab254b0634d7fe415",
+        "/homessddata/Projects/pdfocr/docs/examples/literal_target_links/pg104_photius_ab.json": "aa55c23bc095a2684b85aa848bc88d3ec3bd3201a29a36b9e0697a0fb38b0493",
+        "/homessddata/Projects/pdfocr/data/index_entry_parser/subdivision_clauses_004/proposals.jsonl": "afc57695421a618a7bb6a7f60e052db04bcfef09cfbd94c274c24ed9b8284a1a"
+      },
+      "namespace_policy": "scoped profile or diagnostic header coincidence; no implicit cross-volume mapping",
+      "source_databases_changed_during_run": []
+    }
+  }
+}
