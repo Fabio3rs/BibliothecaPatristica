@@ -1,0 +1,193 @@
+{
+  "version": "pl098-cenni-internal-v1",
+  "selection": {
+    "259e710d3f1ab9578674a55e": [
+      223,
+      229
+    ],
+    "239c5e711775e66e16e76303": [
+      441,
+      450
+    ]
+  },
+  "namespace": "cenni_tome_internal_number",
+  "notices": {
+    "I": {
+      "file": "/homessddata/Projects/pdfocr/teste/PL098/text/a1be48f5-9cc7-48aa-a325-6c9cfd7f7401-223.txt",
+      "raw": "Numeri hujus indicis respondent numeris crassiioribus in textu insertis.",
+      "span": [
+        2730,
+        2802
+      ]
+    },
+    "II": {
+      "file": "/homessddata/Projects/pdfocr/teste/PL098/text/be7fae47-8212-4d21-93f2-7ab23337bb25-441.txt",
+      "raw": "Numeri hujus indicis respondent numeris crassioribus in textu insertis.",
+      "span": [
+        3054,
+        3125
+      ]
+    }
+  },
+  "boundaries": [
+    {
+      "file": "/homessddata/Projects/pdfocr/teste/PL098/text/3c57c7ca-67f1-4d32-b4af-0e435e69b489-031.txt",
+      "raw": "ADMONITIO.",
+      "span": [
+        475,
+        485
+      ]
+    },
+    {
+      "file": "/homessddata/Projects/pdfocr/teste/PL098/text/a1be48f5-9cc7-48aa-a325-6c9cfd7f7401-248.txt",
+      "raw": "DISSERTATIO.",
+      "span": [
+        2367,
+        2379
+      ]
+    }
+  ],
+  "visual_checks": [
+    {
+      "image": "teste/PL098/images/PL098-031.png",
+      "observation": "Body opening ADMONITIO; distinct oversized Arabic numbers within prose, separate from Roman paragraphs and PL columns."
+    },
+    {
+      "image": "teste/PL098/images/PL098-441.png",
+      "observation": "Index II notice explicitly points to thick numbers inserted in text; mixed page end-of-body before INDEX."
+    },
+    {
+      "image": "teste/PL098/images/PL098-417.png",
+      "observation": "Oversized 467,468,469; Einsidlen abbey appears in note f on the same page as target468. This checks file identity, not exact span."
+    }
+  ],
+  "anchor_examples": [
+    {
+      "tome": "I",
+      "number": 518,
+      "anchors": [
+        {
+          "number": 518,
+          "file": "/homessddata/Projects/pdfocr/teste/PL098/text/a1be48f5-9cc7-48aa-a325-6c9cfd7f7401-220.txt",
+          "physical": 220,
+          "volume": "PL098",
+          "span": [
+            417,
+            420
+          ],
+          "raw": "518",
+          "snippet": "dimplere voluntatem, judicium sibi canonum\n    committunt a.\n    518 De filia vero Ermenaldi, quæ veste mutata\n    iterum post tergum",
+          "sha256": "8355f615ce138da7db6d1c53bb6df70591aa61d19ea2d92da9addf66443b8c02",
+          "sequence_support": true
+        }
+      ]
+    },
+    {
+      "tome": "II",
+      "number": 468,
+      "anchors": [
+        {
+          "number": 468,
+          "file": "/homessddata/Projects/pdfocr/teste/PL098/text/43c539bd-01df-4bdc-bb62-5c2abedd91b9-417.txt",
+          "physical": 417,
+          "volume": "PL098",
+          "span": [
+            2893,
+            2896
+          ],
+          "raw": "468",
+          "snippet": "uctoritatis, et testimonia non robotant litterarum. Id attendens 468 nostra serenitas, ea quæ de quibusdam argenti fodinis e facienda",
+          "sha256": "62439e7ad898798e72a261155e02615f254178246d01d892468b2f85a1695fd3",
+          "sequence_support": true
+        }
+      ]
+    },
+    {
+      "tome": "I",
+      "number": 381,
+      "anchors": [
+        {
+          "number": 381,
+          "file": "/homessddata/Projects/pdfocr/teste/PL098/text/57ebaad8-f4b0-414e-9f56-465f79ebbdae-168.txt",
+          "physical": 168,
+          "volume": "PL098",
+          "span": [
+            468,
+            471
+          ],
+          "raw": "381",
+          "snippet": "eremus, sed nos, sicut\njam dudum volis diximus, per revelationem 381\nterriti, nullo modo audemus ex ipsis sanctorum cor\nporibus ampli",
+          "sha256": "cbc729ca1eca9c3502b490b9c75ca48dfce1996143389f26b96e22325a98f080",
+          "sequence_support": true
+        }
+      ]
+    },
+    {
+      "tome": "II",
+      "number": 17,
+      "anchors": [
+        {
+          "number": 17,
+          "file": "/homessddata/Projects/pdfocr/teste/PL098/text/ea1af8b0-8783-4a82-9c73-2d8ee68daba1-253.txt",
+          "physical": 253,
+          "volume": "PL098",
+          "span": [
+            5389,
+            5391
+          ],
+          "raw": "17",
+          "snippet": "unt adversus eum quod di-\n    cerent. Tunc illos comprehendentes 17 predicti\n    missi magni regis, emiserunt eos in Franciam.› Pla-",
+          "sha256": "04382fc5de6aea07ad614fbe5a81c19dabc596d0839e3273a94250cd89fe5462",
+          "sequence_support": true
+        }
+      ]
+    }
+  ],
+  "pending_summary": {
+    "numbers_below_first_anchor": 4,
+    "numbers_above_namespace_max": 46,
+    "ibid_without_inheritance": 34
+  },
+  "pending_examples": [
+    {
+      "id": "region-entry:34196beda52bf70717c204266c758f9c34ccff6acc83484cc0bdbd02041dfb11",
+      "label": "Adeodatus subd. regionar. avo Gregorii",
+      "ref": "1",
+      "source": "/homessddata/Projects/pdfocr/teste/PL098/text/a1be48f5-9cc7-48aa-a325-6c9cfd7f7401-223.txt",
+      "tome": "I",
+      "reason": "numbers_below_first_anchor"
+    },
+    {
+      "id": "region-entry:837312bab50cc76b3669cde154e23f2f5d55021f96734d0d5b6c3778ca53df16",
+      "label": "Donationis integræ pos- sessionem flagiat",
+      "ref": "545",
+      "source": "/homessddata/Projects/pdfocr/teste/PL098/text/a1be48f5-9cc7-48aa-a325-6c9cfd7f7401-223.txt",
+      "tome": "I",
+      "reason": "numbers_above_namespace_max"
+    },
+    {
+      "id": "region-entry:3ccd736639c6dcd382e4858598888e3e8ad45ea31cc1507bc518d82f5ee76c71",
+      "label": "Paulunum reum illi mittit, similiter secum fieri optat in quisque preping in sub- diers huii homines alludeto",
+      "ref": "561",
+      "source": "/homessddata/Projects/pdfocr/teste/PL098/text/a1be48f5-9cc7-48aa-a325-6c9cfd7f7401-223.txt",
+      "tome": "I",
+      "reason": "numbers_above_namespace_max"
+    },
+    {
+      "id": "region-entry:ededcbc28039ec63e67c8a31960af916cccb79a83a090a2a5336e381afea0bd7",
+      "label": "Abtuleripse in amnos ponten",
+      "ref": "541",
+      "source": "/homessddata/Projects/pdfocr/teste/PL098/text/a1be48f5-9cc7-48aa-a325-6c9cfd7f7401-223.txt",
+      "tome": "I",
+      "reason": "numbers_above_namespace_max"
+    },
+    {
+      "id": "region-entry:9318602e92fa5930bb156ee364caa1359f537018f4cc3c5fa3c46b711d668788",
+      "label": "Ambrosius primiceritus Stephani II legatus ad Aisulum",
+      "ref": "571",
+      "source": "/homessddata/Projects/pdfocr/teste/PL098/text/a1be48f5-9cc7-48aa-a325-6c9cfd7f7401-223.txt",
+      "tome": "I",
+      "reason": "numbers_above_namespace_max"
+    }
+  ]
+}

@@ -204,7 +204,7 @@ Para uma run **nova** que você queira revalidar e registrar, `validate --run ID
 | `playground/prompt_registry.py`, `prompts/registry.json` | Variante completa sem duplicar componentes |
 | `playground/experiment_runner.py` | Impede que resume genérico contorne o executor A/B |
 | `scripts/playgrounds/kg_extractor_playground.py` | Novos comandos e seleção de política no validate |
-| `.gitignore`, `docs/kg_extractor_playground.md` | Ignorar os novos artefatos locais e documentar o fluxo |
+| `.gitignore`, `docs/knowledge_graph/kg_extractor_playground.md` | Ignorar os novos artefatos locais e documentar o fluxo |
 | `tests/test_kg_evidence_locator_v3.py`, `tests/fixtures/kg_locator_audit.json` | Regressões reais e controles negativos |
 | `tests/test_kg_ab_runner.py` | Agenda, congelamento, mocks, resume, proteção e relatórios |
 

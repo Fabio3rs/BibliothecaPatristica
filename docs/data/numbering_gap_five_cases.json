@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "case_id": "PL015_1005_36",
+      "item_ids": [
+        "13c9de01280c0cfe9b82ed810298c00512b319a89814f3d622f8f224ba470468",
+        "f2ffbcd26310e2c98752f2bf969f8a6bb410855d1fbe2ba04a1f2e12961d494e"
+      ],
+      "diagnosis": "compound_benedictine_locator_split_and_current_ocr_marker_omission",
+      "reviewed_candidates": [
+        {
+          "volume": "PL015",
+          "physical": 29,
+          "path": "teste/PL015/text/c78bb72f-2de1-4769-87a3-f17fd823b766-029.txt",
+          "basis": "Coluna beneditina 1005, parágrafo 36; frase literal e fac-símile.",
+          "status": "visually_supported_candidate"
+        }
+      ],
+      "probes": [
+        {
+          "volume": "PL015",
+          "start": 521,
+          "end": 521,
+          "pattern": "Duplex.{0,400}posterior",
+          "role": "editorial_convention"
+        },
+        {
+          "volume": "PL015",
+          "start": 1,
+          "end": 520,
+          "pattern": "omnis\\s+qui\\s+se\\s+exaltat,?\\s+etiamsi\\s+vera\\s+dicat",
+          "role": "phrase_search"
+        },
+        {
+          "volume": "PL015",
+          "start": 29,
+          "end": 29,
+          "pattern": "\\b100[56]\\b|\\b36\\.",
+          "role": "internal_markers"
+        }
+      ],
+      "history_pages": [
+        {
+          "volume": "PL015",
+          "physical": 29,
+          "pattern": "\\b100[56]\\b|omnis\\s+qui\\s+se\\s+exaltat"
+        }
+      ],
+      "visual_observations": [
+        {
+          "image": "teste/PL015/images/PL015-521.png",
+          "reviewed_sha256": "baf74f6582abf76bd5cd09f81f783121bb7a75ffbe347d5ab55eaa4b9abc4c77",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Aviso: primeira notação = coluna beneditina inserida em negrito; segunda = número do texto."
+        },
+        {
+          "image": "teste/PL015/images/PL015-029.png",
+          "reviewed_sha256": "b2526f9fba309f657f3b12fd45a3772e0707930457a8379928566a4a0af976e2",
+          "reviewer": "assistant_visual_directed",
+          "reading": "1005 à esquerda, 1006 à direita; parágrafo 36 contém omnis qui se exaltat, etiamsi vera dicat, offendit."
+        }
+      ]
+    },
+    {
+      "case_id": "PL058_167",
+      "item_ids": [
+        "027cd2a2b79689234e51bfd48d2652325c10c0da2328f21319ffc92495556008"
+      ],
+      "diagnosis": "internal_body_number_not_header",
+      "reviewed_candidates": [
+        {
+          "volume": "PL058",
+          "physical": 173,
+          "path": "teste/PL058/text/56daf267-acb7-4a46-985c-f0bc691cb433-173.txt",
+          "basis": "Marcador 167 em negrito seguido de 24. Aquensis; Cresconius episcopus Aquensis, Numidis.",
+          "status": "visually_supported_candidate"
+        }
+      ],
+      "probes": [
+        {
+          "volume": "PL058",
+          "start": 566,
+          "end": 566,
+          "pattern": "In\\s+hoc\\s+indice.{0,350}Prologum",
+          "role": "editorial_convention"
+        },
+        {
+          "volume": "PL058",
+          "start": 142,
+          "end": 190,
+          "pattern": "Cresconius\\s+episcopus\\s+Aquensis|\\b167\\b",
+          "role": "internal_marker_and_name"
+        }
+      ],
+      "history_pages": [
+        {
+          "volume": "PL058",
+          "physical": 173,
+          "pattern": "\\b167\\b|Cresconius\\s+episcopus\\s+Aquensis"
+        }
+      ],
+      "visual_observations": [
+        {
+          "image": "teste/PL058/images/PL058-566.png",
+          "reviewed_sha256": "ccbbfbf288f2b8c0f3d6c577a2b56ca8c62eabe92ead54a5dcb7e744dd29e3e0",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Rodapé remete aos números grossos no texto, com explicações em 179–180 e 275."
+        },
+        {
+          "image": "teste/PL058/images/PL058-173.png",
+          "reviewed_sha256": "2c54beab546f6b1002fb4372612464a44096a3694a4d682fe1d4c0b34e85fa82",
+          "reviewer": "assistant_visual_directed",
+          "reading": "167 é marcador editorial em negrito dentro de uma frase, não seu argumento numérico; Aquensis e Cresconius na coluna direita antes de 168."
+        }
+      ]
+    },
+    {
+      "case_id": "PL079_502",
+      "item_ids": [
+        "3d1f3449e54f1692e6ab220de6a56ae2aa8f75d017fe438b3486c2d8021c3a19"
+      ],
+      "diagnosis": "source_digit_ocr_error_and_internal_numbering",
+      "reviewed_candidates": [
+        {
+          "volume": "PL079",
+          "physical": 188,
+          "path": "teste/PL079/text/2458ec4e-e4a8-4b96-8116-212b0ec70ddf-188.txt",
+          "basis": "Leitura visual 302; marcador 302 e correspondência per dexteram aeterna ... praesens vita figuratur.",
+          "status": "visually_supported_candidate"
+        }
+      ],
+      "probes": [
+        {
+          "volume": "PL079",
+          "start": 718,
+          "end": 718,
+          "pattern": "Numeri\\s+respondent.{0,220}678",
+          "role": "editorial_convention"
+        },
+        {
+          "volume": "PL079",
+          "start": 729,
+          "end": 729,
+          "pattern": "Per\\s+dexteram.{0,110}",
+          "role": "source_reading"
+        },
+        {
+          "volume": "PL079",
+          "start": 1,
+          "end": 346,
+          "pattern": "dexteram.{0,90}(?:æterna|aeterna)",
+          "role": "lexical_candidates"
+        },
+        {
+          "volume": "PL079",
+          "start": 188,
+          "end": 188,
+          "pattern": "\\b30[23]\\b",
+          "role": "internal_markers"
+        },
+        {
+          "volume": "PL079",
+          "start": 302,
+          "end": 302,
+          "pattern": "\\b502\\b",
+          "role": "uncorrected_number_counterexample"
+        }
+      ],
+      "history_pages": [
+        {
+          "volume": "PL079",
+          "physical": 729,
+          "pattern": "Per\\s+dexteram.{0,150}"
+        }
+      ],
+      "visual_observations": [
+        {
+          "image": "teste/PL079/images/PL079-718.png",
+          "reviewed_sha256": "25dc16ab58071d24c9a52916a7e70ddedea81baa88564ce861ebeacd93c78740",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Índice cobre primeira parte, colunas 9–678; números grossos dentro do texto."
+        },
+        {
+          "image": "teste/PL079/images/PL079-729.png",
+          "reviewed_sha256": "a2c05deefc049577b49d0d09e854e7213d94c72fc0d4c6da9c37b87e2d1655a4",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Primeira referência de Per dexteram vita aeterna figuratur é 302, não 502."
+        },
+        {
+          "image": "teste/PL079/images/PL079-188.png",
+          "reviewed_sha256": "7df5e73f00b28649d4fd0d3c0d77483a8fabf1439a76b735e15e86289ca6136f",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Marcador 302 seguido da explicação: per dexteram aeterna, per sinistram vero praesens vita figuratur."
+        }
+      ]
+    },
+    {
+      "case_id": "PL221_Raynaldi",
+      "item_ids": [
+        "67a5b776270c4a961b0d6a2f83d3b0c7dd04d7bfd86576623802ed6cf6219933"
+      ],
+      "diagnosis": "inherited_cross_volume_and_source_digit_ocr_error",
+      "reviewed_candidates": [
+        {
+          "volume": "PL150",
+          "physical": 695,
+          "path": "teste/PL150/text/9dbf58ef-2c8b-4e3e-8b8c-5aff20e4137a-695.txt",
+          "basis": "CL herdado; índice impresso 1385; abertura RAYNALDI EPISTOLAE, contexto e sequência das páginas.",
+          "status": "visually_supported_candidate"
+        }
+      ],
+      "probes": [
+        {
+          "volume": "PL221",
+          "start": 635,
+          "end": 635,
+          "pattern": "RAYNALDUS\\s+I.{0,220}Raynaldi\\s+epistolae.{0,20}",
+          "role": "source_volume_context"
+        },
+        {
+          "volume": "PL150",
+          "start": 690,
+          "end": 699,
+          "pattern": "RAYNALDI\\s+EPISTOL[ÆAE]+|\\b138[13578]\\b",
+          "role": "title_and_sequence"
+        }
+      ],
+      "history_pages": [
+        {
+          "volume": "PL221",
+          "physical": 635,
+          "pattern": "Raynaldi\\s+epistol.{0,30}"
+        },
+        {
+          "volume": "PL150",
+          "physical": 695,
+          "pattern": "\\b13\\d\\d\\b|RAYNALDI\\s+EPISTOL[ÆAE]+"
+        }
+      ],
+      "visual_observations": [
+        {
+          "image": "teste/PL221/images/PL221-635.png",
+          "reviewed_sha256": "b2e0d1ccea52203dc62a4114de77467181e49d0864c26c68409f2bae38831d04",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Raynaldus I: Notitia historica CL,1381; Raynaldi epistolae 1385 (OCR corrente1388)."
+        },
+        {
+          "image": "teste/PL150/images/PL150-694.png",
+          "reviewed_sha256": "af12a7426a45674a88d2b2be40c8df774864fcac2f85044d85b7f1fb6c8ae9bc",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Continuação da notitia historica de Raynaldus antes das epístolas; cabeçalho deteriorado."
+        },
+        {
+          "image": "teste/PL150/images/PL150-695.png",
+          "reviewed_sha256": "665984b937248e2e923f4b40cb1a9f4977b90de326256d05230a2ddd9014411b",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Abertura RAYNALDI EPISTOLAE com primeira carta Ad clerum Atrebatensem. Dígitos do cabeçalho deteriorados; não confiar no OCR1363/1364."
+        }
+      ]
+    },
+    {
+      "case_id": "PL074_Orandi",
+      "item_ids": [
+        "ae15a9fba4991350f57e998c37b14ed5f8edccff2dea6ce08876dad35228cb44"
+      ],
+      "diagnosis": "source_ocr_error_plus_conflicting_printed_indexes_cross_volume",
+      "reviewed_candidates": [
+        {
+          "volume": "PL073",
+          "physical": 475,
+          "path": "teste/PL073/text/01eccecc-74b5-46ac-811d-4bfb1b923ee4-475.txt",
+          "basis": "Índice paralelo PL074/670 remete a614; marcador614, Macarius sobre como orar, início da comparação da água turva.",
+          "status": "strong_candidate_printed_reference_conflict"
+        },
+        {
+          "volume": "PL073",
+          "physical": 476,
+          "path": "teste/PL073/text/01eccecc-74b5-46ac-811d-4bfb1b923ee4-476.txt",
+          "basis": "Continuação de Anima purgata: sic et anima, nisi purgata fuerit ... non potest orare Deum.",
+          "status": "continuation_of_related_ibid_clause"
+        },
+        {
+          "volume": "PL074",
+          "physical": 22,
+          "path": "teste/PL074/text/d71d2b78-42a8-4be4-b523-8cf31fb5e5ce-022.txt",
+          "basis": "Janela numérica811 entre810 em021 e812 em022; Eusebius sobre oração contínua. Evidência de conteúdo mais fraca que PL073/475.",
+          "status": "literal_number_alternative"
+        }
+      ],
+      "probes": [
+        {
+          "volume": "PL074",
+          "start": 640,
+          "end": 640,
+          "pattern": "Revocatur\\s+lector.{0,130}expressos",
+          "role": "editorial_convention"
+        },
+        {
+          "volume": "PL074",
+          "start": 696,
+          "end": 696,
+          "pattern": "Orandi\\s+modus.{0,80}",
+          "role": "source_reading"
+        },
+        {
+          "volume": "PL074",
+          "start": 670,
+          "end": 670,
+          "pattern": "Orandum\\s+purgata.{0,170}",
+          "role": "parallel_index"
+        },
+        {
+          "volume": "PL073",
+          "start": 1,
+          "end": 620,
+          "pattern": "aqua\\s+turbida|sic\\s+et\\s+anima.{0,140}|Quomodo\\s+debemus\\s+orare",
+          "role": "lexical_search"
+        },
+        {
+          "volume": "PL073",
+          "start": 475,
+          "end": 476,
+          "pattern": "\\b61[345]\\b|abbatem\\s+Macarium",
+          "role": "internal_markers"
+        },
+        {
+          "volume": "PL074",
+          "start": 21,
+          "end": 23,
+          "pattern": "\\b81[012]\\b|cum\\s+Deo\\s+assidu.{0,20}colloqui",
+          "role": "literal_number_alternative"
+        }
+      ],
+      "history_pages": [
+        {
+          "volume": "PL074",
+          "physical": 696,
+          "pattern": "Orandi\\s+\\w+.{0,70}"
+        },
+        {
+          "volume": "PL073",
+          "physical": 475,
+          "pattern": "\\b614\\b|Quomodo\\s+debemus\\s+orare"
+        }
+      ],
+      "visual_observations": [
+        {
+          "image": "teste/PL074/images/PL074-640.png",
+          "reviewed_sha256": "98520519a2507339cb9a9034902ae9f3afc631d33bf1e23d04f66bfd16f72ecd",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Índices in Vitas Patrum remetem aos números grossos do texto."
+        },
+        {
+          "image": "teste/PL074/images/PL074-696.png",
+          "reviewed_sha256": "70b75a446a1df71bb9835fa96dc46316eabbea9c93ef3232cc526627577b1558",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Leitura811 em Orandi modus, seguida de Anima purgata orandum, ibid.; OCRcorrente681 diverge."
+        },
+        {
+          "image": "teste/PL074/images/PL074-670.png",
+          "reviewed_sha256": "fcfaa376a25e40d0515e5795a2ed6bd2bd52328fff88aceec50573664c668f45",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Orandum purgata anima...614; Orandi modus Macarii, ibid."
+        },
+        {
+          "image": "teste/PL073/images/PL073-475.png",
+          "reviewed_sha256": "cf08604e04aab97d1200199370a6797b96d66b7aaa7f069a24302f1a95cfdf73",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Número614 no corpo; item10 Macarius sobre como orar; item13 inicia comparação da água turva."
+        },
+        {
+          "image": "teste/PL073/images/PL073-476.png",
+          "reviewed_sha256": "af950a0c278724023a0a5a8744e03a57e64840e8e268e63b105652317c71bd21",
+          "reviewer": "assistant_visual_directed",
+          "reading": "Item13 continua: sic et anima, nisi purgata fuerit a cogitationibus alienis, contemplative non potest orare Deum."
+        }
+      ]
+    }
+  ]
+}

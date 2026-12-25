@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "volume": "PG069",
+  "method": "body_sequence",
+  "notation": "plain_page_list",
+  "parser_profile": "pg069",
+  "index_physical_start": 740,
+  "index_physical_end": 743,
+  "notice": {
+    "path": "PG069/text/d3d2ac2a-6157-40c6-b1c4-320fa0cab848-740.txt",
+    "sha256": "032f8a72842aa944b45e079d7d1776f5ba382f6159b802dcbfbb5b47ed10512a",
+    "quote": "Revocatur lector ad numeros typis grandioribus in textu expressos."
+  },
+  "series": {
+    "id": "PG069:internal-large-type:bounded-pilot",
+    "volume": "PG069",
+    "physical_start": 80,
+    "physical_end": 210,
+    "scripts": [
+      "latino"
+    ],
+    "maximum_number": 400,
+    "reviewed_anchors": [
+      {
+        "number": 138,
+        "physical_sequence": 128,
+        "source_sha256": "04c8fbfebc486fe8067ee45cb3f74176e38688c19314a1d75f0664f194a70efd",
+        "review": "Previous assistant visual inspection, not independent human ground truth. docs/historico/2026/pg/pg069_facsimile_provenance_review.md",
+        "facsimile": "teste/PG069/images/PG069-128.png"
+      },
+      {
+        "number": 160,
+        "physical_sequence": 144,
+        "source_sha256": "c803b003ecee030f9e03758e236fe546c35e6bc4f5fdc76c9ed497171227b705",
+        "review": "Previous assistant visual inspection, not independent human ground truth. docs/historico/2026/pg/pg069_facsimile_provenance_review.md",
+        "facsimile": "teste/PG069/images/PG069-144.png"
+      }
+    ]
+  },
+  "scope_note": "Investigative body window including previously inspected Rachel/Pax neighborhoods; no attribution of this numbering to a named historical edition. Excludes page 744 with section transition. This is not complete coverage of the work. Anchors 138/128 and 160/144 from previous visual audit constrain monotonicity; same development cases, not independent validation."
+}

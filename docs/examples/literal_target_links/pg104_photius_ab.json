@@ -1,0 +1,84 @@
+{
+  "version": "literal-target-links-v1",
+  "namespace": "Photius:Bibliotheca:Latin-internal-number-ab",
+  "notation": "explicit_number_ab_list",
+  "index_scope": {
+    "volume": "PG104",
+    "first": 777,
+    "last": 805
+  },
+  "cited_work": "Photii Myriobiblon sive Bibliotheca",
+  "cited_edition": "internal Latin numbering; historical edition not asserted",
+  "evidence": [
+    {
+      "path": "PG104/text/e9eabad1-5b62-4dd4-a0de-cdb99e55fd81-777.txt",
+      "sha256": "371db5744c180a5ea4e0cf4ba53e0b875ba4e8b32e821b9bd7616995cc44a41f",
+      "quote": "Revocatur lector ad numeros grandiores textui Latino intermistos.",
+      "role": "index_notice"
+    },
+    {
+      "path": "PG103/text/8538bdab-0219-421a-a626-144f9bbd7185-011.txt",
+      "sha256": "16eb421f598b84f3e23015cdf4597be290d6248f3d12b9d973a1d4227550a96a",
+      "quote": "PHOTII\n    MYRIOBIBLON SIVE BIBLIOTHECA.",
+      "role": "target_work_title"
+    },
+    {
+      "path": "PG104/text/53de4e00-1edb-4e0a-a562-502aca3cd1a6-010.txt",
+      "sha256": "4f80128f42d3913854b446f889c0bfcb0b6b97e2af5a48ff3e0ac770fe806417",
+      "quote": "PHOTII\n    MYRIOBIBLON SIVE BIBLIOTHECA.\n    (CONTINUATIO.)",
+      "role": "target_continuation_title"
+    },
+    {
+      "path": "PG104/text/e9eabad1-5b62-4dd4-a0de-cdb99e55fd81-806.txt",
+      "sha256": "a8eeef87b471a2c4eee4658d2b5a79640cc279524dfb17a02404e47a7026655b",
+      "quote": "RERUM NOTABILIORUM QUÆ IN SYNTAGMATE INVENIUNTUR.",
+      "role": "following_index_boundary"
+    },
+    {
+      "path": "PG104/text/f393e31c-9be9-4f55-a169-3ba7c52620c1-197.txt",
+      "sha256": "68fcb6214d554d77ae0045d6acf7b89877a3dd9a61e842cf2de0e12042e37187",
+      "quote": "IN NOTAS AD BIBLIOTHECAM PHOTII.",
+      "role": "following_target_boundary"
+    }
+  ],
+  "targets": [
+    {
+      "volume": "PG103",
+      "first": 28,
+      "last": 798
+    },
+    {
+      "volume": "PG104",
+      "first": 10,
+      "last": 196
+    }
+  ],
+  "route_basis": "Same named work in PG103 and explicit CONTINUATIO in PG104; target scopes are a bounded investigative profile.",
+  "sequence": {
+    "min_anchors": 7,
+    "max_number_gap": 2,
+    "max_file_gap": 3
+  },
+  "max_files": 4,
+  "scope_note": "Do not map other PG104 indices. Literal a/b are matched without claiming their typographic meaning. References beyond observed range remain pending.",
+  "visual_checks": [
+    {
+      "volume": "PG103",
+      "physical": 30,
+      "marker": "2 b",
+      "image": "teste/PG103/images/PG103-030.png",
+      "scope": "marker in Latin body, not header 47/48",
+      "date": "2026-11-05",
+      "image_sha256": "0323e04281e8581fac7692d7ca5ac0511d498a0bf6b8c9613284ff5f9ba8b080"
+    },
+    {
+      "volume": "PG104",
+      "physical": 100,
+      "marker": "495b",
+      "image": "teste/PG104/images/PG104-100.png",
+      "scope": "marker before Hyperidis orationes, not header 189/190",
+      "date": "2026-11-05",
+      "image_sha256": "8c6752d8c02697456906a06ea0cafe65dfd80301bd224bfc5c1a4fd705249f9f"
+    }
+  ]
+}

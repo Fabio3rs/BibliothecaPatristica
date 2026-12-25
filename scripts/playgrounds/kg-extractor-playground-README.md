@@ -43,6 +43,6 @@ synthetic input/output remain the single authoritative starter assets in this di
 python scripts/playgrounds/kg_extractor_playground.py serve
 ```
 
-Open `http://127.0.0.1:8766`. See [the implementation guide](../../docs/kg_extractor_playground.md)
+Open `http://127.0.0.1:8766`. See [the implementation guide](../../docs/knowledge_graph/kg_extractor_playground.md)
 for CLI, providers, source/shadow policy, benchmark loading, tests and limitations.
 The validator in this kit delegates to the full playground validation pipeline.

@@ -80,9 +80,9 @@ assessments to reprocessing. See the diagram, commands, and exceptions in the
 
 ## Related documentation
 - Two-pass VLM with three-way OCR reconciliation: `docs/PIPELINE.md#three-way-ocr-english`
-- OCR corpus and structured text format: `docs/CORPUS_OCR_FORMAT.md`
-- Semantic unification paper (English): `docs/LLM_unification_paper_en.md`
-- Versão em Português / Portuguese version: `docs/LLM_unification_paper.md`
+- OCR corpus and structured text format: `docs/ocr/CORPUS_OCR_FORMAT.md`
+- Semantic unification paper (English): `docs/artigos/LLM_unification_paper_en.md`
+- Versão em Português / Portuguese version: `docs/artigos/LLM_unification_paper.md`
 
 ## Prereqs
 - Python 3.10+, Tesseract (lat/grc), Poppler (`pdftocairo`).

@@ -1,0 +1,72 @@
+{
+  "version": "catalog-coverage-cases-v1",
+  "cases": [
+    {
+      "volume": "PG091",
+      "physical": 823,
+      "source": "teste/PG091/text/c61c5555-0694-4bd8-8f43-937ede070ce9-823.txt",
+      "source_sha256": "7129a8de9faf01b9031a2d8147747292266c05df4e437591695c7eaa4904fd55",
+      "quote": "ἀπαρτρέπτως, 119 b.",
+      "span": [
+        346,
+        365
+      ],
+      "image": "teste/PG091/images/PG091-823.png",
+      "review": "Assistant inspected the whole facsimile on 2026-11-07; confirms index format and cited first row, not complete page transcription.",
+      "selection": "purposeful contrasting cases from coverage ranking, not a random accuracy sample",
+      "catalog_rows_on_page": 0,
+      "diagnostic_literal_proposals": 241,
+      "historical_parser_results": [
+        {
+          "run_id": "1dfc8043e93e40a1b773d32824d8364e",
+          "entries": 0,
+          "residual_reasons": [
+            "unclosed_or_unsupported_text",
+            "unclosed_or_unsupported_text",
+            "unclosed_or_unsupported_text",
+            "unclosed_or_unsupported_text",
+            "unclosed_or_unsupported_text",
+            "unclosed_or_unsupported_text"
+          ]
+        }
+      ],
+      "finding": "The old REF_END grammar does not accept lowercase a/b after the number; six unsupported residuals and zero entries were recorded."
+    },
+    {
+      "volume": "PL005",
+      "physical": 660,
+      "source": "teste/PL005/text/ca4b0920-3107-4258-ba35-529ed773ab3c-660.txt",
+      "source_sha256": "a13f282790179238dad9d75f2648ce87a87db47ceb43f5f338d62ee482bb7267",
+      "quote": "Combibere, coimbibere V, 30.",
+      "span": [
+        394,
+        422
+      ],
+      "image": "teste/PL005/images/PL005-660.png",
+      "review": "Assistant inspected the whole facsimile on 2026-11-07; confirms index format and cited first row, not complete page transcription.",
+      "selection": "purposeful contrasting cases from coverage ranking, not a random accuracy sample",
+      "catalog_rows_on_page": 0,
+      "diagnostic_literal_proposals": 242,
+      "historical_parser_results": [],
+      "finding": "No run_pages attempt found. Roman/Arabic pairs are visible; the generic diagnostic parser wrongly leaves V in the owner, so its proposal count is not correct extraction."
+    },
+    {
+      "volume": "PG122",
+      "physical": 768,
+      "source": "teste/PG122/text/39af1f43-4060-4d98-83b7-09d480bb3fca-768.txt",
+      "source_sha256": "1b1b04040604f10e01091b3f924db3e733d524e11cd255c2a5edbb88fa73f3ab",
+      "quote": "Agamemnon, I, 217.",
+      "span": [
+        227,
+        245
+      ],
+      "image": "teste/PG122/images/PG122-768.png",
+      "review": "Assistant inspected the whole facsimile on 2026-11-07; confirms index format and cited first row, not complete page transcription.",
+      "selection": "purposeful contrasting cases from coverage ranking, not a random accuracy sample",
+      "catalog_rows_on_page": 0,
+      "diagnostic_literal_proposals": 234,
+      "historical_parser_results": [],
+      "finding": "No run_pages attempt found. The printed entry includes multiple clauses, Roman namespace and ibid dependencies; these need contextual parsing."
+    }
+  ]
+}

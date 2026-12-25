@@ -1,0 +1,43 @@
+{
+  "volume": "PG110",
+  "notation": "page_line_leo_simple",
+  "parser_profile": "generic-literal-experimental",
+  "index_physical_start": 661,
+  "index_physical_end": 665,
+  "notice": {
+    "path": "PG110/text/fc71e7ab-8ea5-4e9a-9197-0d4e455a3fb6-660.txt",
+    "sha256": "1a71d163ec0d7f49ec4254fe42bf416ba68f56bbf73773a876dd58a7a84894f0",
+    "quote": "Primus numerus signat paginas editionis Petropolitanae quarum seriem in textu grandioribus typis expressimus ;\nsecundus lineas ejusdem editionis"
+  },
+  "series": [
+    {
+      "id": "PG110:embedded_greek",
+      "volume": "PG110",
+      "physical_start": 26,
+      "physical_end": 647,
+      "scripts": [
+        "grego"
+      ],
+      "maximum_number": 1000,
+      "reviewed_anchors": [
+        {
+          "number": 45,
+          "physical_sequence": 57,
+          "source_sha256": "35fb892f679b5a69fbafabbd38bdddd354db9d72953830a61e45a42818116777",
+          "facsimile": "/homessddata/Projects/pdfocr/teste/PG110/images/PG110-057.png",
+          "review": "Bold embedded page marker visually checked against the facsimile."
+        },
+        {
+          "number": 423,
+          "physical_sequence": 322,
+          "source_sha256": "cf82a9aedee07bed0fd84fbeeec071ac6c2c3327ba56c75f93f724c85fe8e733",
+          "facsimile": "/homessddata/Projects/pdfocr/teste/PG110/images/PG110-322.png",
+          "review": "Bold embedded page marker visually checked against the facsimile."
+        }
+      ],
+      "key": "petropolitana",
+      "method": "body_sequence"
+    }
+  ],
+  "scope_note": "Glossary only, excluding mixed transition 660. Simple explicit page/line or page/line + Leo pair. Leo has no proven mapping in this profile; never inherit Petropolitana mapping."
+}

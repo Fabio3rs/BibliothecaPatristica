@@ -1,0 +1,108 @@
+{
+  "version": "po-named-indices-v1",
+  "sections": [
+    {
+      "volume": "PO008",
+      "id": "po008-plerophories-syriac-names",
+      "kind": "onomastic_index",
+      "first": 195,
+      "last": 198,
+      "opening_quote": "TABLE DES NOMS PROPRES SYRIAQUES",
+      "parser": "po_named",
+      "family": "names_page_or_line"
+    },
+    {
+      "volume": "PO008",
+      "id": "po008-plerophories-syriac-words",
+      "kind": "lexical_index",
+      "first": 199,
+      "last": 202,
+      "opening_quote": "TABLE DES MOTS SYRIAQUES ÉTRANGERS",
+      "parser": "po_named",
+      "family": "names_page_or_line"
+    },
+    {
+      "volume": "PO008",
+      "id": "po008-plerophories-greek",
+      "kind": "lexical_index",
+      "first": 203,
+      "last": 204,
+      "opening_quote": "TABLE GRECQUE DES NOMS PROPRES",
+      "parser": "po_named",
+      "family": "names_page_or_line"
+    },
+    {
+      "volume": "PO008",
+      "id": "po008-plerophories-scripture",
+      "kind": "scripture_index",
+      "first": 205,
+      "last": 205,
+      "opening_quote": "TABLE DES RENVOIS A L'ÉCRITURE",
+      "parser": "po_named",
+      "family": "ordinary"
+    },
+    {
+      "volume": "PO008",
+      "id": "po008-plerophories-manuscripts",
+      "kind": "index_unspecified",
+      "first": 206,
+      "last": 206,
+      "opening_quote": "TABLE DES MANUSCRITS UTILISÉS",
+      "parser": "po_named",
+      "family": "manuscripts"
+    },
+    {
+      "volume": "PO008",
+      "id": "po008-plerophories-subjects",
+      "kind": "thematic_index",
+      "first": 207,
+      "last": 215,
+      "opening_quote": "TABLE ALPHABÉTIQUE DES MATIÈRES¹",
+      "parser": "po_named",
+      "family": "ordinary",
+      "notice_quotes": [
+        {
+          "physical": 207,
+          "quote": "1. Nous ajoutons cette table à l'usage des lecteurs qui ne lisent pas le syriaque. Elle ne fait pas d'ailleurs double emploi avec les tables précédentes des noms propres, car elle est consacrée plus spécialement aux matières."
+        }
+      ]
+    },
+    {
+      "volume": "PO008",
+      "id": "po008-apostles-canons-subjects",
+      "kind": "thematic_index",
+      "first": 706,
+      "last": 715,
+      "opening_quote": "TABLE ALPHABÉTIQUE",
+      "parser": "po_named",
+      "family": "book_canon_page",
+      "notice_quotes": [
+        {
+          "physical": 706,
+          "quote": "Les chiffres romains indiquent le livre; les chiffres gras, le numéro du canon; les autres chiffres, la pagination du fascicule."
+        }
+      ]
+    },
+    {
+      "volume": "PO008",
+      "id": "po008-apostles-canons-scripture",
+      "kind": "scripture_index",
+      "first": 716,
+      "last": 718,
+      "opening_quote": "TABLE DES PASSAGES DE LA BIBLE",
+      "parser": "po_named",
+      "family": "scripture_single_period",
+      "end_quote": "TABLE DES CHAPITRES"
+    },
+    {
+      "volume": "PO018",
+      "id": "po018-nubian-scripture",
+      "kind": "scripture_index",
+      "first": 519,
+      "last": 519,
+      "opening_quote": "DES PASSAGES DE LA SAINTE ÉCRITURE.",
+      "parser": "po_named",
+      "family": "named_document"
+    }
+  ]
+}

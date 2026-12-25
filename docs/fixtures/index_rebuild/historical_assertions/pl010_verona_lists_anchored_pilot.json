@@ -1,0 +1,99 @@
+{
+  "volume": "PL010",
+  "notation": "explicit_tome_list",
+  "parser_profile": "generic-literal-experimental",
+  "index_physical_start": 481,
+  "index_physical_end": 489,
+  "notice": {
+    "path": "PL010/text/df16dfcc-4a07-4c19-a107-59484f57a476-462.txt",
+    "sha256": "acc11b9e2f1a11e8aa811d5e2e01fecf3e3056e268e1a7d448cd704663bf93a3",
+    "quote": "Numeri arabici paginas edit. Veron., in hac nostra crassioribus characteribus expressas, Romani Operum Hilarii tomum indicant."
+  },
+  "series": [
+    {
+      "id": "Hilarius:I:Verona",
+      "volume": "PL009",
+      "tome": "I",
+      "physical_start": 1,
+      "physical_end": 500,
+      "maximum_number": 1000,
+      "key": "I",
+      "method": "body_sequence",
+      "scripts": [
+        "latino",
+        "misto"
+      ],
+      "reviewed_anchors": [
+        {
+          "number": 105,
+          "physical_sequence": 184,
+          "source_sha256": "8db7138772f795858649ce56510d4357bb185796411d636e06095838794f0319",
+          "facsimile": "/homessddata/Projects/pdfocr/teste/PL009/images/PL009-184.png",
+          "image_sha256": "23047cfb8de7215f1dcd386f92b2be16eb07bf45a7213b2d0a5581cedd7506f5",
+          "review": "Assistant visual check 2026-11-05: large internal printed marker; not a paragraph counter. Development anchor, not independent validation."
+        },
+        {
+          "number": 225,
+          "physical_sequence": 243,
+          "source_sha256": "12d6590d702ca6817e406fba98e7ba58bad64a1a3238a5e01e02aac8292273ea",
+          "facsimile": "/homessddata/Projects/pdfocr/teste/PL009/images/PL009-243.png",
+          "image_sha256": "c23e86ec4c5c4f798f3adb5b6d074f2e622f7fe7976b19f4dba5c1ed54cefc3e",
+          "review": "Assistant visual check 2026-11-05: large internal printed marker; not a paragraph counter. Development anchor, not independent validation."
+        }
+      ],
+      "cited_work": "Hilarius Pictaviensis: Opera omnia",
+      "cited_edition": "Verona (paginação declarada pelo índice; ano não estabelecido)",
+      "binding_evidence": [
+        {
+          "role": "work_title_page",
+          "path": "PL009/text/8736367d-f093-4922-bfa5-2b1e192bfa88-007.txt",
+          "sha256": "c6f28cebb63e452b23197ce4de820c3ba77653e0245ec9a35c6fa8b6fed509e2",
+          "quotes": [
+            "HILARII",
+            "OPERA OMNIA",
+            "TOMUS I."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Hilarius:II:Verona",
+      "volume": "PL010",
+      "tome": "II",
+      "physical_start": 1,
+      "physical_end": 461,
+      "maximum_number": 1000,
+      "key": "II",
+      "method": "body_sequence",
+      "scripts": [
+        "latino",
+        "misto"
+      ],
+      "reviewed_anchors": [
+        {
+          "number": 409,
+          "physical_sequence": 221,
+          "source_sha256": "1523dd453da9c9c69dee8d273d9edf7e0445287fd353302c1a4e5609b39c3ef2",
+          "facsimile": "/homessddata/Projects/pdfocr/teste/PL010/images/PL010-221.png",
+          "image_sha256": "a00a10a10b5c60c67d98174c07efcd4fcfeeb699a4b8420bd6c37371389123e7",
+          "review": "Assistant visual check 2026-11-05: large internal printed marker; not a paragraph counter. Development anchor, not independent validation."
+        }
+      ],
+      "cited_work": "Hilarius Pictaviensis: Opera omnia",
+      "cited_edition": "Verona (paginação declarada pelo índice; ano não estabelecido)",
+      "binding_evidence": [
+        {
+          "role": "work_title_page",
+          "path": "PL010/text/5e5d7d69-070a-470b-8fa2-7184c4ae07b9-007.txt",
+          "sha256": "3eeec0a8a0a453fbe4f0bc89027fd84d9cf79b478b6d0bad9ca3181b68190084",
+          "quotes": [
+            "HILARII",
+            "OPERA OMNIA",
+            "TOMUS II ET ULTIMUS."
+          ]
+        }
+      ]
+    }
+  ],
+  "scope_note": "Explicit I/II citations only. Uses exploratory Hilarius volume scopes from existing audit; body sequence is not proven Verona identity. No inherited tome. Anchors reject incompatible paragraph sequences; include mixed-script main text. Marker I/205 is visually present on PL009/233 but deliberately omitted in OCR: remains missing, no invented OCR occurrence. Volume binding: title page supplies work tome; index notice supplies cited Verona pagination. Publication dates on title pages are not assumed to be Verona edition dates. Numeric list extension: inherit explicit I/II only within one uninterrupted numeric suffix; preserve repeats and closed ranges. Never inherit a tome between entries. Same physical window cap for ranges."
+}

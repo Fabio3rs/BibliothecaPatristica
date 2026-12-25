@@ -79,8 +79,8 @@ para reprocessamento. Veja o diagrama, os comandos e as exceções no
 
 ## Documentação relacionada
 - VLM em duas passagens com reconciliação tripla: `docs/PIPELINE.md#ocr-three-way`
-- Paper: "Unificação Semântica para Saídas de LLMs" (Português): `docs/LLM_unification_paper.md`
-- English version: `docs/LLM_unification_paper_en.md`
+- Paper: "Unificação Semântica para Saídas de LLMs" (Português): `docs/artigos/LLM_unification_paper.md`
+- English version: `docs/artigos/LLM_unification_paper_en.md`
 
 ## Pré-requisitos rápidos
 - Python 3.10+, Tesseract (lat/grc) e Poppler (`pdftocairo`).

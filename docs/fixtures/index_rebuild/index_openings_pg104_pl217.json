@@ -1,0 +1,34 @@
+{
+  "version": "index-opening-study-v1",
+  "purpose": "Opening-guided literal extraction; numeric namespaces are not physical page numbers. Boundaries and review evidence are documented in pg104_opening_grammar.md and pl217_opening_grammar.md.",
+  "sections": [
+    {
+      "id": "PG104:Bibliotheca:index",
+      "volume": "PG104",
+      "grammar": "pg104-openings-v1",
+      "namespace": "Photius:Bibliotheca:Latin-internal-number-ab",
+      "opening_source": "PG104/text/e9eabad1-5b62-4dd4-a0de-cdb99e55fd81-777.txt",
+      "first": 777,
+      "last": 805
+    },
+    {
+      "id": "PG104:Syntagma:index",
+      "volume": "PG104",
+      "grammar": "pg104-openings-v1",
+      "namespace": "PG104:Syntagma:Latin-internal-number",
+      "opening_source": "PG104/text/e9eabad1-5b62-4dd4-a0de-cdb99e55fd81-806.txt",
+      "first": 806,
+      "last": 809
+    },
+    {
+      "id": "PL217:epistle_incipits:index",
+      "volume": "PL217",
+      "grammar": "pl217-openings-v1",
+      "namespace": "book_epistle",
+      "opening_source": "PL217/text/76224dcc-209a-487f-a8c4-586ba27380fe-585.txt",
+      "title_sources": ["PL217/text/e823e215-ee67-462b-a5a3-4e6fa92cd62c-008.txt"],
+      "first": 585,
+      "last": 600
+    }
+  ]
+}

@@ -7,6 +7,13 @@
 - **Público**: operadores técnicos do projeto e colaboradores que rodem jobs localmente ou em CI.
 - **Escopo**: scripts CLI (Python/Node/Bash) e artefatos em disco. Fora de escopo: detalhes de UI Astro além do build.
 
+### OCR regional com Tesseract
+
+Para conferir a leitura de uma página multilíngue, use o [guia de OCR em C++](../tools/ocr/README.md).
+O comando `./tools/ocr/cli/ocr-page.cpp teste/PO023/images/PO023-771.png` usa a classificação de idiomas e o layout da página para selecionar os modelos. Por padrão, executa o reconhecimento e imprime XML sem gravar no banco. Use `--format json` para obter também as caixas e os dados de reconhecimento.
+
+O fluxo regional usa `pdfocr-idiomas.sqlite3`. O [versionamento de páginas](ocr/VERSIONING_PLAN.md) em `ocr_versions.db` preserva as leituras de página inteira e seus blocos editoriais.
+
 ## Pré-requisitos rápidos
 - Python 3.10+, Node 18+ (ESM/top-level await), Tesseract com traineddata lat/grc, Poppler (`pdftocairo`).
 - `pip install -r requirements.txt`; para front-end: `cd web && npm install` (+ `npm install --save-dev pagefind`).
@@ -426,10 +433,10 @@ sinalizações para ranking/apresentação; modificações permanentes mantêm s
 `scripts/index_candidate_search.py` exporta os experimentos existentes para SQLite
 FTS5, preserva alternativas e avalia Recall@K, Precision@K, MRR e cobertura com
 amostras revisadas. Política, pesos e comandos em
-[`index_candidate_search_policy.md`](index_candidate_search_policy.md).
+[`index_candidate_search_policy.md`](indices/catalogo/index_candidate_search_policy.md).
 Gramáticas de tomo/página, página/linha e PO, recuperação de candidatos com
 incerteza e comparação por ocorrência estão em
-[`index_candidate_recovery_20261106.md`](index_candidate_recovery_20261106.md).
+[`index_candidate_recovery_20261106.md`](historico/2026/recuperacao/index_candidate_recovery_20261106.md).
 
 ## Embeddings e clustering (`hdbscan_embedding.py`)
 - Entrada: tabela `keyword_embedding` (BLOB float32) em `data/patristica_keywords.db` (pode filtrar por `--model`).
@@ -445,7 +452,7 @@ incerteza e comparação por ocorrência estão em
 - Varreduras interrompidas podem continuar com `--resume`; transações interrompidas são recuperadas com `--recover-only`. `--workers` é um orçamento híbrido: volumes pesados usam pool interno e volumes pequenos usam um pool persistente entre volumes.
 - Scan e matching usam processos; a agregação retorna à ordem estável e a escrita final permanece determinística sob lock.
 - Apply/importador usam lock cooperativo, journal recuperável, `fsync` e promoção atômica do SQLite; resultados negativos permanecem no relatório sidecar.
-- O contrato, formatos cobertos, estados de evidência e limites estão em `docs/pipeline_reparo_alvos_estruturais.md`.
+- O contrato, formatos cobertos, estados de evidência e limites estão em `docs/indices/extracao/pipeline_reparo_alvos_estruturais.md`.
 - Rode esse reparo depois da extração/validação do payload e antes de materializar os shards que leem `patristic_indices.db`.
 
 ## Geração dos shards do site

@@ -1,0 +1,26 @@
+{
+  "version": "onomastic-scope-reviews-v1",
+  "reading_reviews": ["docs/fixtures/index_rebuild/pl_corpus_neighbor_reviews.json"],
+  "scopes": [
+    {
+      "volume": "PG110",
+      "start_physical": 660,
+      "end_physical": 665,
+      "opening_source": "teste/PG110/text/fc71e7ab-8ea5-4e9a-9197-0d4e455a3fb6-660.txt",
+      "opening_literal": "ΓΛΩΣΣΑΡΙΟΝ",
+      "actual_kind": "lexical_index",
+      "documentation": "docs/historico/2026/pg/pg110_page_line_candidates.md",
+      "basis": "Existing facsimile/OCR review identifies glossary after names on mixed page 660. Scope starts at the literal heading; no use of LLM bbox. This audit flags old author-index assignments without altering them."
+    },
+    {
+      "volume": "PO015",
+      "start_physical": 297,
+      "end_physical": 299,
+      "opening_source": "teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-297.txt",
+      "opening_literal": "TABLE DES NOMS PROPRES",
+      "actual_kind": "onomastic_index",
+      "documentation": "docs/historico/2026/po/po015_names_catalog_vertical.md",
+      "basis": "Reviewed names section; Greek names with fascicle-page/line references. Include older po015: occurrence IDs without regional metadata."
+    }
+  ]
+}

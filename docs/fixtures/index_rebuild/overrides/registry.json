@@ -1,0 +1,243 @@
+{
+  "version": "index-overrides-register-v1",
+  "scope": "Specific decisions identified in the audited 13-layer catalog; not a claim to inventory every historical experiment",
+  "overrides": [
+    {
+      "id": "parser_precedence",
+      "status": "applied_selection",
+      "scope": "3279 pages / 321 volumes",
+      "rule": "The second parser run replaces the first for a shared source; do not union page versions.",
+      "files": [
+        "docs/fixtures/index_rebuild/parser_selection_20261106.json"
+      ],
+      "consumer": "scripts/rebuild_index_parser_selection.py",
+      "evidence": "tools/indexing/global_target_survey.py:load_pages",
+      "remaining_dependencies": []
+    },
+    {
+      "id": "source_aliases",
+      "status": "applied_to_replay",
+      "scope": "PG141/530; PL123/296,298,398",
+      "rule": "Explicit old-to-current paths preserving volume and physical page; no automatic OCR substitution.",
+      "files": [
+        "docs/fixtures/index_rebuild/source_aliases.json"
+      ],
+      "consumer": "scripts/rebuild_index_parser_selection.py --source-aliases",
+      "evidence": "docs/historico/2026/multimodal/alphabetical_reviewed_repairs.md",
+      "remaining_dependencies": []
+    },
+    {
+      "id": "pg046_pl217_page_selection",
+      "status": "applied_selection",
+      "scope": "23 pages, PG046 and PL217",
+      "rule": "Explicit page selection overrides campaign proposals; 22 replacements and reintroduction of PG046/637 with corrected optima OCR.",
+      "files": [
+        "docs/fixtures/index_rebuild/overrides/pg046_pl217_selected_pages.json",
+        "docs/fixtures/index_rebuild/overrides/pg046_pl217_recovery_input.json",
+        "docs/fixtures/index_rebuild/overrides/external_page_artifacts.json"
+      ],
+      "consumer": "scripts/consolidate_recovered_indices.py --override-selection",
+      "evidence": "docs/historico/2026/recuperacao/recovered_index_consolidation.md",
+      "remaining_dependencies": [
+        "Selected page artifacts; coverage_completion_001; original input databases referenced in the recovery manifest"
+      ]
+    },
+    {
+      "id": "pg046_continuity",
+      "status": "applied_layout_only",
+      "scope": "PG046/635–636",
+      "rule": "Assemble Peccati across columns and Pulchritudo across pages, preserving fragment spans; logical claims replace physical references in effective_reference_groups.",
+      "files": [
+        "docs/fixtures/index_rebuild/historical_assertions/pg046_logical_continuations_v1.json",
+        "docs/fixtures/index_rebuild/overrides/pg046_visual_fragment_links.json"
+      ],
+      "consumer": "scripts/consolidate_recovered_indices.py --assembly-reviews",
+      "evidence": "docs/historico/2026/pg/pg046_clause_recovery.md",
+      "remaining_dependencies": [
+        "Original OCR and facsimiles; selected page records"
+      ]
+    },
+    {
+      "id": "pg046_numeric_readings",
+      "status": "proposal_not_applied",
+      "scope": "PG046/629 and 631",
+      "rule": "805→803 and 265→263 are visual proposals; do not rewrite OCR or references on restore.",
+      "files": [
+        "docs/fixtures/index_rebuild/overrides/pg046_numeric_proposals_not_applied.json"
+      ],
+      "consumer": "No automatic application",
+      "evidence": "docs/historico/2026/pg/pg046_clause_recovery.md",
+      "remaining_dependencies": [
+        "ocr_versions.db readings 888127 and 888113; facsimiles"
+      ]
+    },
+    {
+      "id": "historical_missing_text",
+      "status": "staged_reviewed_assertions",
+      "scope": "PL101/728 and PG122/773",
+      "rule": "Preserve four visually read occurrences and alternative readings; visual offsets are not current OCR offsets.",
+      "files": [
+        "docs/fixtures/index_rebuild/historical_assertions/documents.jsonl",
+        "docs/fixtures/index_rebuild/overrides/source_repair_visual_review.json",
+        "docs/fixtures/index_rebuild/historical_assertions/source_quality_issues_v1.json"
+      ],
+      "consumer": "scripts/reconcile_index_source_candidates.py --reviewed",
+      "evidence": "docs/historico/2026/recuperacao/recovered_index_consolidation.md",
+      "remaining_dependencies": [
+        "Recovery campaign and historical OCR/image evidence; not human gold"
+      ]
+    },
+    {
+      "id": "pg069_numbering",
+      "status": "scoped_locator_profile",
+      "scope": "PG069 index 740–743; body 80–210",
+      "rule": "Internal large printed numbers; anchors 138→128 and 160→144; no named edition inferred.",
+      "files": [
+        "docs/fixtures/index_rebuild/historical_assertions/pg069_internal_anchored_pilot.json"
+      ],
+      "consumer": "scripts/survey_global_index_targets.py --profile",
+      "evidence": "docs/historico/2026/pg/pg069_facsimile_provenance_review.md",
+      "remaining_dependencies": [
+        "OCR within declared scope; reviewed anchors"
+      ]
+    },
+    {
+      "id": "pl010_verona",
+      "status": "scoped_locator_profile",
+      "scope": "PL010 index 481–489; bounded PL009 and PL010 bodies",
+      "rule": "Roman I→PL009 and II→PL010 for Hilarius Verona pagination only, with title-page evidence.",
+      "files": [
+        "docs/fixtures/index_rebuild/historical_assertions/pl010_verona_lists_anchored_pilot.json"
+      ],
+      "consumer": "scripts/survey_global_index_targets.py --profile",
+      "evidence": "docs/historico/2026/recuperacao/index_candidate_recovery_20261106.md",
+      "remaining_dependencies": [
+        "OCR within declared scope; reviewed anchors"
+      ]
+    },
+    {
+      "id": "pg110_petropolitana",
+      "status": "scoped_locator_profile",
+      "scope": "PG110 index 661–665; body 26–647",
+      "rule": "Petropolitana page/line mapping; do not reuse for Leo or Cedrenus.",
+      "files": [
+        "docs/fixtures/index_rebuild/historical_assertions/pg110_page_line_pilot.json"
+      ],
+      "consumer": "scripts/survey_global_index_targets.py --profile",
+      "evidence": "docs/historico/2026/recuperacao/index_candidate_recovery_20261106.md",
+      "remaining_dependencies": [
+        "OCR within declared scope; reviewed anchors"
+      ]
+    },
+    {
+      "id": "po022_brackets",
+      "status": "scoped_locator_profile",
+      "scope": "PO022 index 313–318; body 213–312",
+      "rule": "Bracketed Severus pagination only; earlier Macaire excluded; page located, subline not certified.",
+      "files": [
+        "docs/fixtures/index_rebuild/historical_assertions/po022_bracketed_pilot.json"
+      ],
+      "consumer": "scripts/survey_global_index_targets.py --profile",
+      "evidence": "docs/historico/2026/recuperacao/index_candidate_recovery_20261106.md",
+      "remaining_dependencies": [
+        "OCR within declared scope; reviewed anchors"
+      ]
+    },
+    {
+      "id": "pg104_literal",
+      "status": "applied_literal_override",
+      "scope": "PG104 pages covered by the Photius profile",
+      "rule": "Literal subdivision proposals replace selected page versions in scope, after structured overrides. PL003 proposals are not thereby selected.",
+      "files": [
+        "docs/examples/literal_target_links/pg104_photius_ab.json"
+      ],
+      "consumer": "scripts/survey_global_index_targets.py --literal-profile --literal-proposals",
+      "evidence": "docs/indices/recuperacao/literal_target_links.md",
+      "remaining_dependencies": [
+        "data/index_entry_parser/subdivision_clauses_004/proposals.jsonl; structured consolidation"
+      ]
+    },
+    {
+      "id": "pg110_volume_replay",
+      "status": "applied_volume_override",
+      "scope": "PG110 only",
+      "rule": "Replace the PG110 volume artifacts in survey and lexical campaigns; not a hand-authored destination table.",
+      "files": [
+        "docs/fixtures/index_rebuild/overrides/pg110_survey_override.json",
+        "docs/fixtures/index_rebuild/overrides/pg110_lexical_override.json"
+      ],
+      "consumer": "scripts/merge_index_candidate_campaign.py",
+      "evidence": "docs/historico/2026/recuperacao/index_candidate_recovery_20261106.md",
+      "remaining_dependencies": [
+        "Baseline campaigns and fresh PG110 survey/lexical output"
+      ]
+    },
+    {
+      "id": "regional_selection",
+      "status": "applied_selection",
+      "scope": "39 volumes including PO003",
+      "rule": "Replay the original volume list; do not select absent volumes against the final catalog. PO003 later refreshes only unlinked items.",
+      "files": [
+        "docs/fixtures/index_rebuild/overrides/regional_volume_selection.json"
+      ],
+      "consumer": "scripts/recover_unrepresented_index_regions.py --selection-manifest",
+      "evidence": "docs/indices/catalogo/index_campaign_regeneration.md",
+      "remaining_dependencies": [
+        "Regional inventory with section bounds/spans; consolidation --refresh-unlinked for PO003"
+      ]
+    },
+    {
+      "id": "bounded_internal_plans",
+      "status": "applied_section_plans",
+      "scope": "PL096, PG095, PG031, PG065, PG130, PG150, PL148",
+      "rule": "Use explicit index/body bounds, literal boundaries and documented numbering families.",
+      "files": [
+        "docs/fixtures/internal_index_sections.json",
+        "docs/fixtures/internal_ordinal_sections.json",
+        "docs/fixtures/named_division_sections.json",
+        "docs/fixtures/pl148_chapter_sections.json"
+      ],
+      "consumer": "scripts/recover_internal_index_sections.py --plan",
+      "evidence": "docs/indices/catalogo/index_campaign_regeneration.md",
+      "remaining_dependencies": [
+        "Current raw OCR"
+      ]
+    },
+    {
+      "id": "pl167_pg043_internal_body_numbering",
+      "status": "applied_candidate_overlay",
+      "scope": "PL167 index 921–940/body 104–920; PG043 Nonnus index 474–484/body 388–473",
+      "rule": "Use explicit index notices and locally verified anchors to recover OCR page-file candidates from internal body numbering. Preserve alternatives and bounded neighboring pages; passage localization is optional.",
+      "files": [
+        "docs/fixtures/scoped_body_numbering.json"
+      ],
+      "consumer": "scripts/recover_scoped_body_links.py; scripts/consolidate_index_search.py merge-relations",
+      "evidence": "docs/indices/recuperacao/scoped_body_numbering_links.md",
+      "remaining_dependencies": [
+        "Regional extracted records with IDs, owner/reference spans and section IDs in the input experimental catalog",
+        "Current raw OCR in the declared body and index scopes"
+      ],
+      "canonical_write_allowed": false,
+      "certified": false
+    },
+    {
+      "id": "pg043_pl167_ocr_and_segmentation_diagnostics",
+      "status": "diagnostic_evidence_not_applied",
+      "scope": "Targeted PG043/PL167 facsimile cases; bounded lexical audit697records",
+      "rule": "Preserve alternate readings, expected numeric ranges and parser anomaly flags. Printed corrections are evidence only; no automatic OCR overwrite or link replacement.",
+      "files": [
+        "docs/fixtures/bounded_lexical_case_reviews.json",
+        "docs/fixtures/index_ocr_reading_case_reviews.json"
+      ],
+      "consumer": "scripts/audit_bounded_index_lexical.py",
+      "evidence": "docs/indices/recuperacao/bounded_index_lexical.md",
+      "remaining_dependencies": [
+        "Input results.jsonl from scoped body numbering links",
+        "Current OCR in planned scopes",
+        "ocr_versions.db for historical alternatives; source facsimiles for visual reviews"
+      ],
+      "canonical_write_allowed": false,
+      "certified": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "sections": [
+    {
+      "id": "PG130-panoplia-titles", "volume": "PG130", "family": "title_number",
+      "index_pages": [22,23], "index_start_literal": "ΠΙΝΑΞ",
+      "index_end_before": "EUTHYMII MONACHI",
+      "body_pages": [23,672], "body_start_literal": "EUTHYMII MONACHI",
+      "boundary_basis": "PG130/22-23 bilingual table ends before the work opening on the same page. Candidate-opening search extends through title XXVIII at physical 672, not a claim about the end of the work."
+    },
+    {
+      "id": "PG150-caleca-homilies", "volume": "PG150", "family": "manuscript_homily",
+      "index_pages": [129,130], "index_start_literal": "JOANNIS CALECÆ HOMILIARUM",
+      "index_end_before": "Postea sequitur Lectionarium",
+      "body_pages": [131,133],
+      "reference_context": {
+        "namespace": "Coislinianus-386-manuscript-folio",
+        "source_volume": "PG150", "source_physical": 129,
+        "literal": "(Apud Montfaucon, Bibl. Coislin., p. 402, cod CCCLXXXVI, sæc. xiv.)"
+      },
+      "boundary_basis": "Numbered catalog 1-60 ends before Postea sequitur; Fol. denotes manuscript leaves. Search incipit only in the immediately following printed sermon, never convert folio to local page."
+    },
+    {
+      "id": "PG150-cabasilas-books", "volume": "PG150", "family": "book_number",
+      "index_pages": [251,251], "index_start_literal": "INDEX LIBRORUM.",
+      "index_end_before": "ΝΙΚΟΛΑΟΥ ΤΟΥ ΚΑΒΑΣΙΛΑ",
+      "body_pages": [251,347], "body_start_literal": "ΝΙΚΟΛΑΟΥ ΤΟΥ ΚΑΒΑΣΙΛΑ",
+      "boundary_basis": "PG150/251 table of seven books ends at the bilingual work title; search openings through book VII at physical 347, not all continuation pages."
+    }
+  ]
+}

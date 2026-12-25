@@ -17,6 +17,7 @@ This repository contains the corpus, processing pipelines, and static Bibliothec
 
 - Versão completa em português (PT-BR): [README.pt-BR.md](README.pt-BR.md)
 - Full version in English: [README.en.md](README.en.md)
+- [Documentação por assunto](docs/README.md)
 - Pipeline técnico detalhado, incluindo VLM em duas passagens e reconciliação tripla de OCR: [docs/PIPELINE.md](docs/PIPELINE.md#ocr-three-way)
 - Aplicação web Astro: [`web/`](web/)
 

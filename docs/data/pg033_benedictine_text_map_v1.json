@@ -1,0 +1,51 @@
+{
+  "id": "pg033-benedictine-arabic-text-186-228-v1",
+  "volume": "PG033",
+  "physical_start": 397,
+  "physical_end": 449,
+  "index_physical_start": 828,
+  "index_physical_end": 868,
+  "number_start": 186,
+  "number_end": 228,
+  "max_file_gap": 3,
+  "status": "experimental_bounded_text_map",
+  "namespace": "benedictine_arabic_text_page",
+  "notice": {
+    "physical": 828,
+    "quote": "Paginæ sunt editionis Benedictinæ quarum seriem typis crassioribus expressimus in textu. Numerus Romanus dissertationes, Arabicus contextum et notas designat."
+  },
+  "anchors": [
+    {
+      "number": 186,
+      "physical": 397,
+      "context": "186 Verum ut Deus",
+      "image_name": "PG033-397.png",
+      "image_sha256": "e422eb782d37273c0ea2f308e1bd89ac8881c8c3fe49dbc12589740aa4e75ce9"
+    },
+    {
+      "number": 202,
+      "physical": 417,
+      "context": "30. 202 Arguet te",
+      "image_name": "PG033-417.png",
+      "image_sha256": "2ebf6de3ced0231299a607adf078c302b8cb879958bade46f977f953417dac7f"
+    },
+    {
+      "number": 229,
+      "physical": 449,
+      "context": "229 X.",
+      "image_name": "PG033-449.png",
+      "image_sha256": "5844b72d14ffcc1f1dc81236a691a6748c52a7b6b8f529a856f283a30f92673d"
+    }
+  ],
+  "required_audit_rule": "PG033-828-868-internal_text_numbering",
+  "scope_warning": "Text markers only; do not certify note destinations or Roman locators. Index continues into869, excluded until regional audit is refreshed.",
+  "marker_scripts": [
+    "latino",
+    "misto"
+  ],
+  "mixed_script_review": {
+    "physical": 431,
+    "number": 214,
+    "reason": "Latin main text contains a Greek quote; the XML uses script=misto. Facsimile confirms the large214 marker."
+  }
+}

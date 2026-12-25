@@ -1,0 +1,25 @@
+{
+  "original": "data/index_catalog/global_lexical_versions_004/config.json",
+  "original_sha256": "c1509e1c245b97926e8c63711e12e89e19c90b44ea2a1be3c627fce3fc67d882",
+  "selection": {
+    "version": "global-index-lexical-v2",
+    "baseline": "/homessddata/Projects/pdfocr/data/index_catalog/global_lexical_versions_003",
+    "override": "/homessddata/Projects/pdfocr/data/index_catalog/pg110_lexical_patch_001",
+    "overridden_volumes": [
+      "PG110"
+    ],
+    "consolidation_policy": "explicit volume override; linked inputs retained unchanged",
+    "override_config": {
+      "survey": "/homessddata/Projects/pdfocr/data/index_entry_parser/pg110_candidate_patch_001",
+      "catalog": "/homessddata/Projects/pdfocr/data/index_catalog/po015_names_003",
+      "root": "/homessddata/Projects/pdfocr/teste",
+      "versions_db": "/homessddata/Projects/pdfocr/data/ocr_versions.db",
+      "workers": 1,
+      "volume": null,
+      "out": "/homessddata/Projects/pdfocr/data/index_catalog/pg110_lexical_patch_001",
+      "version": "global-index-lexical-v2",
+      "code_sha256": "6c33fb566a7015292e3b65e1d615053e54d7a3af77702e575f55926b054299d4",
+      "lexical_code_sha256": "ef824133e0ab2df2ac5b7f5d77750272d7e107482dc262e13bc8db08c43a7d39"
+    }
+  }
+}

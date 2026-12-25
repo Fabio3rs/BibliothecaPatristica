@@ -1,0 +1,33 @@
+{
+  "version": "pg058-bracket-priority-targets-v1",
+  "evidence_status": "assistant_visual_review_not_human_gold",
+  "namespace": "chrysostom_matthew_bracket_page",
+  "notice": {
+    "source": "teste/PG058/text/74f6b307-de86-4df2-84b5-d4663b55a7f6-394.txt",
+    "image": "teste/PG058/images/PG058-394.png",
+    "opening": "VERBORUM, LOCUTIONUM ET VARIARUM LECTIONUM",
+    "visual_reading": "Cæterum paginæ per textum inter uncos requirendæ sunt.",
+    "qualification": "OCR varies; preserve raw block rather than rewriting source"
+  },
+  "target_samples": [
+    {
+      "reference_raw": "44 c. m.",
+      "image": "teste/PG057/images/PG057-050.png",
+      "volume": "PG057", "physical": 50,
+      "observed": "[44]; apparatus variant ἀγαθῶν / ἀρετῶν",
+      "qualification": "confirms numeric destination; does not certify owner's clause segmentation"
+    },
+    {
+      "reference_raw": "845",
+      "image": "teste/PG058/images/PG058-327.png",
+      "volume": "PG058", "physical": 327,
+      "observed": "[843], [844], [845] in body; PG column header 791/792",
+      "qualification": "last editorial page continues on physical328 before addendum"
+    }
+  ],
+  "reviewed_body_scopes": [
+    {"volume": "PG057", "first": 25, "last": 395},
+    {"volume": "PG058", "first": 9, "last": 328,
+     "last_cutoff": "Quæ sequuntur ex Montef. excerpta sunt."}
+  ]
+}

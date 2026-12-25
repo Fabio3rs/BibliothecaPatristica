@@ -1,0 +1,25 @@
+{
+  "version": "pl-corpus-author-sections-v1",
+  "sections": [{
+    "id": "PL218:index-iii-alphabetic-authors",
+    "volume": "PL218",
+    "kind": "author_index",
+    "first": 101,
+    "last": 121,
+    "opening_quote": "III.\n    INDEX ALPHABETICUS",
+    "end_quote": "IV.\n\nINDEX CHRONOLOGICUS",
+    "parser": "pl_corpus",
+    "family": "pl_corpus_author_date_tome_column",
+    "namespace": "pl_corpus_tome_column",
+    "context": {
+      "family": "pl_corpus_author_date_tome_column",
+      "reference_namespace": "pl_corpus_tome_column",
+      "entry_kind": "author_entry",
+      "target_collection": "PL"
+    },
+    "notice_quotes": [{
+      "physical": 101,
+      "quote": "NOTA. Numerus primus, tempus sive annum, secundus tomum, tertius columnam designat."
+    }]
+  }]
+}
