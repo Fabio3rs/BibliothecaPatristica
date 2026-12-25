@@ -15,6 +15,7 @@ import {
   appendTurnContext,
   compactConversationContext,
   contextPolicyForModel,
+  manualContextPolicy,
   elideOldToolExchanges,
   extractiveCheckpoint,
   providerMessages,
@@ -944,4 +945,44 @@ test('a round pause followed by a network retry keeps completed work', async () 
   assert.equal(result.content, 'Done.');
   assert.equal(result.rounds, 2);
   assert.equal(calls, 1);
+});
+
+test('manual token limits preserve defaults and rescale the compaction thresholds', () => {
+  for (const model of ['mock', 'gemma4:cloud']) {
+    assert.deepEqual(manualContextPolicy(model), contextPolicyForModel(model));
+    const policy = manualContextPolicy(model, { contextWindowTokens: 32768, maxTokens: 8192 });
+    assert.equal(policy.hardLimitTokens, 24576);
+    assert.ok(policy.softLowTokens < policy.softTargetTokens);
+    assert.ok(policy.softTargetTokens < policy.softHighTokens);
+    assert.ok(policy.softHighTokens < policy.hardLimitTokens);
+  }
+});
+
+test('summary and answer limits are independent across compatible providers', async () => {
+  for (const model of ['mock', 'gpt-test']) {
+    const bodies = [];
+    const limits = { contextWindowTokens: 16384, maxTokens: 1024, softHighTokens: 500, summaryMaxTokens: 128 };
+    await runChatCompletionLoop({
+      apiUrl: 'http://provider.test/v1',
+      model,
+      systemPrompt: 'Research.',
+      conversationMessages: [
+        { role: 'user', content: 'x'.repeat(3000) },
+        { role: 'assistant', content: 'Earlier results.' },
+        { role: 'user', content: 'More.' },
+        { role: 'assistant', content: 'More results.' },
+        { role: 'user', content: 'Continue.' },
+      ],
+      contextPolicy: manualContextPolicy(model, limits),
+      maxTokens: limits.maxTokens,
+      executeTool: async () => ({ ok: true }),
+      fetchImpl: async (_, request) => {
+        bodies.push(JSON.parse(request.body));
+        return jsonResponse(completion({ role: 'assistant', content: 'Answer.' }));
+      },
+    });
+    const key = model === 'mock' ? 'max_tokens' : 'max_completion_tokens';
+    assert.deepEqual(bodies.map((body) => body[key]), [128, 1024]);
+    assert.deepEqual(bodies.map((body) => body.stream), [false, true]);
+  }
 });
