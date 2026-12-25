@@ -30,4 +30,13 @@ int main() {
         regions[4].first != 7 || !regions[4].profile.empty()) {
         throw std::runtime_error("Agrupamento incorreto de linhas OCR");
     }
+    const auto mixed = validate_language_ranges(
+        R"([[1,2,["gez","lat","grc"]],[3,7,["fra"]]])", layout.count);
+    const auto profiles = plan_regions(layout, mixed, true);
+    if (plan_regions(layout, mixed).front().profile != "gez+migne" ||
+        profiles.front().profile != "Ethiopic+migne" ||
+        comparison_profile(profiles.front()) != "Ethiopic+lat+grc" ||
+        comparison_profile(profiles.back())) {
+        throw std::runtime_error("Perfis de OCR misto incorretos");
+    }
 }

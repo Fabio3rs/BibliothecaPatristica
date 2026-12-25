@@ -8,10 +8,10 @@ struct Options {
     static constexpr argparse::info argparse_info{
         .description = "Avalia recortes de OCR com o JEV e registra "
                        "probabilidades no SQLite.",
-        .examples = "./jev.cpp --payload --line-id 39980\n"
-                    "./jev.cpp --evaluate --pending --limit 20 --dry-run\n"
-                    "./jev.cpp --evaluate --pending --limit 20 --jobs 4\n"
-                    "./jev.cpp --evaluate --store DB ID RUN MODE STATUS SOURCE "
+        .examples = "./tools/ocr/cli/jev.cpp --payload --line-id 39980\n"
+                    "./tools/ocr/cli/jev.cpp --evaluate --pending --limit 20 --dry-run\n"
+                    "./tools/ocr/cli/jev.cpp --evaluate --pending --limit 20 --jobs 4\n"
+                    "./tools/ocr/cli/jev.cpp --evaluate --store DB ID RUN MODE STATUS SOURCE "
                     "< linha.png",
     };
     argparse::flag payload{.help =

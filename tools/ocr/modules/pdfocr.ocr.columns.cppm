@@ -20,6 +20,7 @@ export struct EditorialBlock {
     int source_block;
     Box box;
     std::vector<EditorialLine> lines;
+    std::string script = "desconhecido";
 };
 
 export struct ColumnLayout {
@@ -150,7 +151,7 @@ std::vector<RawLine> collect_lines(std::span<const TsvNode> nodes) {
 }
 
 std::optional<int> separator(std::span<const RawLine> nearby, const RawLine &line,
-                             int width, int height) {
+                             int width, int height, bool conservative) {
     const int min_extent = std::max(1, width / 9);
     const int min_gap = std::max(1, height);
     const int step = std::max(1, width / 100);
@@ -159,20 +160,22 @@ std::optional<int> separator(std::span<const RawLine> nearby, const RawLine &lin
     for (int x = width / 2 - width / 5; x <= width / 2 + width / 5; x += step) {
         int left = 0;
         int right = 0;
-        int paired = 0;
+        int paired = 0, crossing = 0;
         for (const auto &other : nearby) {
             if (&other == &line) {
                 continue;
             }
             const auto vote = sides_at(other, x, min_extent, min_gap);
             if (vote.crosses) {
+                ++crossing;
                 continue;
             }
             left += vote.left;
             right += vote.right;
             paired += vote.left && vote.right;
         }
-        if (std::min(left, right) < 2) {
+        // A few aligned word spaces in otherwise continuous text are not a gutter.
+        if (std::min(left, right) < 2 || (conservative && crossing >= std::min(left, right))) {
             continue;
         }
         const int score = std::min(left, right) + paired;
@@ -233,8 +236,8 @@ void append(std::vector<EditorialBlock> &blocks, const RawLine &raw,
 }
 
 // As caixas e a ordem dos nós pertencem ao mesmo TSV validado.
-export ColumnLayout repair_columns(std::string_view tsv, int width, int height) {
-    const auto nodes = read_tsv_lossless(tsv, width, height);
+export ColumnLayout repair_columns(std::span<const TsvNode> nodes, int width, int height,
+                                    bool conservative) {
     auto lines = collect_lines(nodes);
     ColumnLayout layout{width, height, {}, {}, false};
     std::vector<int> heights;
@@ -278,7 +281,7 @@ export ColumnLayout repair_columns(std::string_view tsv, int width, int height) 
         const auto y = center_y(line);
         const auto first = std::ranges::lower_bound(lines, y - radius, {}, center_y);
         const auto last = std::ranges::upper_bound(lines, y + radius, {}, center_y);
-        const auto x = separator(std::span(first, last), line, width, line_height);
+        const auto x = separator(std::span(first, last), line, width, line_height, conservative);
         if (x) {
             const auto *marker = gutter_marker(line, *x, line_height);
             const auto sides = sides_at(line, *x, min_extent, line_height, marker);
@@ -324,4 +327,7 @@ export ColumnLayout repair_columns(std::string_view tsv, int width, int height) 
     return layout;
 }
 
+export ColumnLayout repair_columns(std::string_view tsv, int width, int height) {
+    return repair_columns(read_tsv_lossless(tsv, width, height), width, height, false);
+}
 }

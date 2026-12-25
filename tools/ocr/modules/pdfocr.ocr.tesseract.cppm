@@ -111,7 +111,8 @@ export class TesseractPage {
         return recognize(image.get(), nullptr, false).tsv;
     }
 
-    std::string recognize_region(Box box, const std::string &profile, bool single_line) {
+    std::string recognize_region(Box box, const std::string &profile, bool single_line,
+                                 std::string *tsv_out = nullptr) {
         if (box.left < 0 || box.top < 0 || box.width <= 0 || box.height <= 0 ||
             box.left > width() - box.width || box.top > height() - box.height) {
             throw std::runtime_error("Região fora da imagem");
@@ -146,6 +147,13 @@ export class TesseractPage {
         std::unique_ptr<char[]> text{api->GetUTF8Text()};
         if (!text) {
             throw std::runtime_error("Falha ao extrair texto UTF-8");
+        }
+        if (tsv_out) {
+            std::unique_ptr<char[]> tsv{api->GetTSVText(0)};
+            if (!tsv) {
+                throw std::runtime_error("Falha ao extrair TSV regional");
+            }
+            *tsv_out = tsv.get();
         }
         return text.get();
     }

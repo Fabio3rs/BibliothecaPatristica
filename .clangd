@@ -3,8 +3,11 @@ CompileFlags:
 ---
 If:
   PathMatch:
-    - '(tsv|dewarp|detect-languages|ocr-regions|xml-from-tsv)\.cpp'
+    - 'noise/generate\.cpp'
+    - '(tsv|dewarp|detect-languages|ocr-regions)\.cpp'
     - 'scripts/playgrounds/gemma4-languages/gemma4-(ab|idiomas|rotas)\.cpp'
+    - 'tools/ocr/cli/(ocr-page|xml-from-tsv|jev|jev-judge)\.cpp'
+    - 'scripts/playgrounds/cpp/(openssl-version|opencv-blur)\.cpp'
     - 'tools/ocr/tests/.*\.cpp'
 Diagnostics:
   Suppress: [pp_invalid_directive]
