@@ -1,3 +1,4 @@
+import { manualContextPolicy } from './agent-chat-context.js';
 import {
   AgentChatError,
   DEFAULT_MAX_ROUNDS,
@@ -60,6 +61,7 @@ function loadSettings({ defaultPrompt, locale }) {
     : '';
   return {
     apiUrl: typeof stored.apiUrl === 'string' ? stored.apiUrl : '',
+    tokenLimits: stored.tokenLimits || {},
     maxRounds: stored.maxRounds,
     maxToolCalls: stored.maxToolCalls,
     model: typeof stored.model === 'string' ? stored.model : '',
@@ -80,6 +82,7 @@ function saveSettings(settings, config) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     apiUrl: settings.apiUrl,
     model: settings.model,
+    tokenLimits: settings.tokenLimits,
     maxRounds: settings.maxRounds,
     maxToolCalls: settings.maxToolCalls,
     promptOverrides,
@@ -339,6 +342,56 @@ export function buildRouteContext({ href, locale = 'pt-br', include = true } = {
   ].join('\n');
 }
 
+function enableDrawerResize(drawer, handle) {
+  const key = 'bibliotheca:agent-chat:width';
+  const min = 380;
+  let preferred = 0;
+  try { preferred = Number(localStorage.getItem(key)) || 0; } catch { /* session only */ }
+
+  function resize(width, save = false) {
+    const max = Math.max(min, document.documentElement.clientWidth - 12);
+    const defaultWidth = parseFloat(getComputedStyle(document.documentElement).fontSize) * 32;
+    const value = Math.round(Math.max(min, Math.min(max, width || defaultWidth)));
+    drawer.style.setProperty('--drawer-width', `${value}px`);
+    handle.setAttribute('aria-valuemin', min);
+    handle.setAttribute('aria-valuemax', max);
+    handle.setAttribute('aria-valuenow', value);
+    handle.setAttribute('aria-valuetext', `${value} px`);
+    if (save) {
+      preferred = width ? value : 0;
+      try { localStorage.setItem(key, String(preferred)); } catch { /* session only */ }
+    }
+  }
+
+  resize(preferred);
+  window.addEventListener('resize', () => resize(preferred));
+  handle.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    event.preventDefault();
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove', (event) => {
+    if (handle.hasPointerCapture(event.pointerId)) resize(Math.max(min, drawer.getBoundingClientRect().right - event.clientX));
+  });
+  handle.addEventListener('pointerup', (event) => {
+    if (handle.hasPointerCapture(event.pointerId)) resize(drawer.offsetWidth, true);
+  });
+  handle.addEventListener('pointercancel', () => resize(preferred));
+  handle.addEventListener('dblclick', () => resize(0, true));
+  handle.addEventListener('keydown', (event) => {
+    const widths = {
+      ArrowLeft: drawer.offsetWidth + 24,
+      ArrowRight: drawer.offsetWidth - 24,
+      Home: min,
+      End: window.innerWidth,
+      Enter: 0,
+    };
+    if (!Object.hasOwn(widths, event.key)) return;
+    event.preventDefault();
+    resize(widths[event.key], true);
+  });
+}
+
 function initializeAgentChat(root) {
   if (root.dataset.initialized === 'true') return;
   root.dataset.initialized = 'true';
@@ -361,6 +414,7 @@ function initializeAgentChat(root) {
   const launcher = find('launcher');
   const backdrop = find('backdrop');
   const drawer = find('drawer');
+  enableDrawerResize(drawer, find('resize'));
   const closeButton = find('close');
   const transcript = find('transcript');
   const composer = find('composer');
@@ -373,6 +427,7 @@ function initializeAgentChat(root) {
   const apiUrlInput = find('api-url');
   const apiKeyInput = find('api-key');
   const modelInput = find('model');
+  const tokenFields = [...settingsForm.querySelectorAll('[data-token-limit]')];
   const roundsInput = find('max-rounds');
   const callsInput = find('max-tool-calls');
   let resumeActions = null;
@@ -402,9 +457,43 @@ function initializeAgentChat(root) {
     searchIndexVersion: config.searchIndexVersion,
   });
 
+  function readTokenLimits() {
+    return Object.fromEntries(tokenFields.filter((field) => field.value)
+      .map((field) => [field.dataset.tokenLimit, field.valueAsNumber]));
+  }
+
+  function syncTokenLimits() {
+    const limits = readTokenLimits();
+    const policy = manualContextPolicy(modelInput.value, limits);
+    for (const field of tokenFields) {
+      const key = field.dataset.tokenLimit;
+      if (key !== 'maxTokens') field.placeholder = String(policy[key]);
+      if (key === 'softHighTokens') field.max = Math.max(1, policy.hardLimitTokens - 1);
+      else if (key !== 'contextWindowTokens') field.max = policy.contextWindowTokens - 2;
+      else field.max = Number.MAX_SAFE_INTEGER;
+    }
+  }
+
+  function readSettings() {
+    return {
+      apiUrl: apiUrlInput.value.trim(),
+      model: modelInput.value.trim(),
+      maxRounds: roundsInput.valueAsNumber,
+      maxToolCalls: callsInput.valueAsNumber,
+      tokenLimits: readTokenLimits(),
+      systemPrompt: promptInput.value.trim(),
+      debug: debugInput.checked,
+      promptOverrides: settings.promptOverrides,
+    };
+  }
+
+  for (const field of [modelInput, ...tokenFields]) field.addEventListener('input', syncTokenLimits);
+
   function syncSettingsForm() {
     apiUrlInput.value = settings.apiUrl;
     modelInput.value = settings.model;
+    for (const field of tokenFields) field.value = settings.tokenLimits[field.dataset.tokenLimit] ?? '';
+    syncTokenLimits();
     roundsInput.value = settings.maxRounds ?? DEFAULT_MAX_ROUNDS;
     callsInput.value = settings.maxToolCalls ?? DEFAULT_MAX_TOOL_CALLS;
     if (!roundsInput.validity.valid) roundsInput.value = DEFAULT_MAX_ROUNDS;
@@ -586,6 +675,27 @@ function initializeAgentChat(root) {
     container.appendChild(details);
   }
 
+  function addCopyButton(label, text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'agent-chat-copy';
+    button.textContent = strings.copyMessage;
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = strings.copied;
+        window.setTimeout(() => { button.textContent = strings.copyMessage; }, 1500);
+      } catch {
+        setStatus(strings.messageCopyFailed, 'error');
+      }
+    });
+    label.append(button);
+  }
+
+  const welcome = transcript.querySelector('[data-welcome]');
+  addCopyButton(welcome.querySelector('.agent-chat-message-label'), welcome.querySelector('.agent-chat-message-body').textContent.trim());
+
   function appendMessage(role, text, sources = [], options = {}) {
     const displayedSources = role === 'assistant' ? selectCitedSources(text, sources) : sources;
     const article = document.createElement('article');
@@ -597,6 +707,7 @@ function initializeAgentChat(root) {
     const body = document.createElement('div');
     body.className = 'agent-chat-message-body';
     appendSafeMarkdown(body, text, displayedSources, strings, article);
+    addCopyButton(label, text);
     article.append(label, body);
     renderSources(article, displayedSources);
     renderUsage(article, options.usage);
@@ -896,7 +1007,8 @@ function initializeAgentChat(root) {
     if (activeController) return;
     const userText = input.value.trim();
     if (!resume && !userText) return;
-    const invalid = [roundsInput, callsInput].find((field) => !field.validity.valid);
+    syncTokenLimits();
+    const invalid = [roundsInput, callsInput, ...tokenFields].find((field) => !field.validity.valid);
     if (invalid) {
       activateTab('debug');
       settingsDetails.open = true;
@@ -905,15 +1017,7 @@ function initializeAgentChat(root) {
       return;
     }
     const previousConnection = `${settings.apiUrl}\n${settings.model}`;
-    settings = {
-      apiUrl: apiUrlInput.value.trim(),
-      model: modelInput.value.trim(),
-      maxRounds: roundsInput.valueAsNumber,
-      maxToolCalls: callsInput.valueAsNumber,
-      systemPrompt: promptInput.value.trim(),
-      debug: debugInput.checked,
-      promptOverrides: settings.promptOverrides,
-    };
+    settings = readSettings();
     if (`${settings.apiUrl}\n${settings.model}` !== previousConnection) {
       connectionState = settings.apiUrl && settings.model ? 'configured' : 'missing';
       syncConnectionSummary();
@@ -951,6 +1055,8 @@ function initializeAgentChat(root) {
         model: settings.model,
         systemPrompt: composeAgentSystemPrompt(settings.systemPrompt, config.requiredPrompt),
         resume,
+        contextPolicy: manualContextPolicy(settings.model, settings.tokenLimits),
+        maxTokens: settings.tokenLimits.maxTokens,
         maxRounds: settings.maxRounds,
         maxToolCalls: settings.maxToolCalls,
         routeContext: routeContext(),
@@ -1047,15 +1153,8 @@ function initializeAgentChat(root) {
   });
   settingsForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    settings = {
-      apiUrl: apiUrlInput.value.trim(),
-      model: modelInput.value.trim(),
-      maxRounds: roundsInput.valueAsNumber,
-      maxToolCalls: callsInput.valueAsNumber,
-      systemPrompt: promptInput.value.trim() || config.defaultPrompt,
-      debug: debugInput.checked,
-      promptOverrides: settings.promptOverrides,
-    };
+    settings = readSettings();
+    settings.systemPrompt ||= config.defaultPrompt;
     apiKey = apiKeyInput.value;
     connectionState = settings.apiUrl && settings.model ? 'configured' : 'missing';
     promptInput.value = settings.systemPrompt;
@@ -1112,7 +1211,7 @@ function initializeAgentChat(root) {
       return;
     }
     if (event.key !== 'Tab') return;
-    const focusable = [...drawer.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], summary')]
+    const focusable = [...drawer.querySelectorAll('[tabindex="0"], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], summary')]
       .filter((element) => !element.hidden && element.offsetParent !== null);
     if (!focusable.length) return;
     const first = focusable[0];

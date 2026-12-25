@@ -741,6 +741,7 @@ export async function runChatCompletionLoop(options) {
     resume,
     maxRounds = DEFAULT_MAX_ROUNDS,
     maxToolCalls = DEFAULT_MAX_TOOL_CALLS,
+    maxTokens,
     reasoningEffort = 'none',
     temperature,
     topP,
@@ -753,6 +754,8 @@ export async function runChatCompletionLoop(options) {
   if (!String(systemPrompt || '').trim()) throw new AgentChatError('missing_prompt', 'System prompt is required.');
   if (typeof executeTool !== 'function') throw new AgentChatError('configuration', 'Tool executor is required.');
 
+  const isGptModel = /(?:^|[/:_-])gpt-/i.test(String(model).trim());
+  const tokenLimit = (limit) => isGptModel ? { max_completion_tokens: limit } : { max_tokens: limit };
   const endpoint = normalizeChatEndpoint(apiUrl);
   const contextState = resume?.contextState || priorContext;
   const registry = initializeSourceRegistry(resume?.sourceRegistry || sourceRegistry);
@@ -787,7 +790,6 @@ export async function runChatCompletionLoop(options) {
     lastPromptTokens: beforeEstimate,
     summarize: async ({ messages, sourceLedger, maxTokens }) => {
       if (signal?.aborted) throw new AgentChatError('aborted', 'Request aborted.');
-      const isGptModel = /(?:^|[/:_-])gpt-/i.test(String(model).trim());
       const summaryPayload = await requestCompletion({
         endpoint,
         apiKey,
@@ -813,7 +815,7 @@ export async function runChatCompletionLoop(options) {
             },
           ],
           ...(!isGptModel ? { temperature: 0 } : {}),
-          ...(isGptModel ? { max_completion_tokens: maxTokens } : { max_tokens: maxTokens }),
+          ...tokenLimit(maxTokens),
           stream: false,
         },
       });
@@ -942,6 +944,7 @@ export async function runChatCompletionLoop(options) {
       messages: requestMessages,
       tools: toolDefinitions,
       tool_choice: 'auto',
+      ...(maxTokens ? tokenLimit(maxTokens) : {}),
       ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
       ...(Number.isFinite(temperature) ? { temperature: Number(temperature) } : {}),
       ...(Number.isFinite(topP) ? { top_p: Number(topP) } : {}),

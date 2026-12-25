@@ -34,6 +34,26 @@ export function contextPolicyForModel(model, overrides = {}) {
   return { ...base, ...overrides };
 }
 
+// Scale the model's compaction thresholds when the user changes the window.
+// Keep room for either a normal completion or a compaction summary.
+export function manualContextPolicy(model, limits = {}) {
+  const base = contextPolicyForModel(model);
+  const window = limits.contextWindowTokens ?? base.contextWindowTokens;
+  const scale = window / base.contextWindowTokens;
+  const summary = limits.summaryMaxTokens ?? Math.max(1, Math.floor(base.summaryMaxTokens * scale));
+  const hard = Math.min(Math.floor(base.hardLimitTokens * scale), window - Math.max(limits.maxTokens ?? 0, summary));
+  const high = limits.softHighTokens ?? Math.min(Math.floor(base.softHighTokens * scale), hard - 1);
+  return {
+    ...base,
+    contextWindowTokens: window,
+    summaryMaxTokens: summary,
+    hardLimitTokens: hard,
+    softHighTokens: high,
+    softTargetTokens: Math.floor(high * base.softTargetTokens / base.softHighTokens),
+    softLowTokens: Math.floor(high * base.softLowTokens / base.softHighTokens),
+  };
+}
+
 function serializedValue(value) {
   if (typeof value === 'string') return value;
   try {
