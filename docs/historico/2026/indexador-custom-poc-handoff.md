@@ -341,7 +341,7 @@ Foram adicionados ao `web/package.json`:
 ## Benchmark Pagefind versus custom
 
 O relatório detalhado e o comando de reprodução estão em
-[`benchmark_pagefind_vs_indexador.md`](../../busca/benchmark_pagefind_vs_indexador.md).
+[`benchmark_pagefind_vs_indexador.md`](busca/benchmark_pagefind_vs_indexador.md).
 
 Configuração da rodada de 2026-08-09:
 
@@ -639,7 +639,7 @@ definitiva para produção.
 
 Ao iniciar uma nova sessão:
 
-1. ler este documento e `docs/busca/benchmark_pagefind_vs_indexador.md`;
+1. ler este documento e `docs/historico/2026/busca/benchmark_pagefind_vs_indexador.md`;
 2. verificar `git status` no repositório principal e no
    `.work/PatrologiaIndexer` separadamente;
 3. confirmar os commits `b20a8b3` e `b26f6e0` no indexador;

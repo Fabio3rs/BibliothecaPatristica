@@ -1,5 +1,19 @@
 # Plano arquitetural de implementação das tools de pesquisa
 
+Status: implementado em parte, com a pesquisa por variantes ainda desligada no site. O texto abaixo preserva o plano original; a tabela mostra o estado do código em 2026-12-25.
+
+| Fase | Estado |
+|---|---|
+| 0. Casos de avaliação | Disponíveis no [playground do agente](../../scripts/playgrounds/agent_rag/README.md) |
+| 1. Normalização das consultas | Implementada em `web/src/scripts/agent-query-strategies.js`, sem a chave canônica prevista |
+| 2. Várias consultas e fusão por rank | Implementada, mas depende de `searchStrategy: 'multi_query_rrf'`. O site não passa essa opção e usa `legacy_dsl`; o benchmark permite comparar as duas |
+| 3. Resultados compactos e política linguística | Parcial: as buscas devolvem `modelContext`, mas não há `searched_layer` nem `ocr_searched`, e o prompt do site ainda ensina a DSL |
+| 4. OCR estruturado | Implementado em `web/public/scripts/ocr-text.mjs`; as variantes também dependem de `multi_query_rrf`. Faltam `scripts_detected` e `mode` |
+| 5. Grupos conceituais | Pendente |
+| 6. Reaproveitamento de chamadas no turno | Implementado em `web/src/scripts/agent-chat-core.js`, com `reused: true` |
+
+A próxima decisão é ativar ou não `multi_query_rrf` no site, com base nos resultados do benchmark.
+
 ## Objetivo
 
 Evoluir as ferramentas de pesquisa do assistente para aceitar consultas simples e
@@ -21,7 +35,7 @@ Este plano cobre `search_corpus`, `search_indices` e `get_page_ocr`. As tools
 `search_scripture` e `list_volumes` continuam especializadas e não devem adotar o
 mesmo contrato apenas por uniformidade.
 
-## Estado atual relevante
+## Estado anterior à implementação
 
 ### `search_corpus`
 

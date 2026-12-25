@@ -90,7 +90,7 @@ Referências técnicas: [formato TSV oficial do Tesseract](https://github.com/te
 ## Materiais existentes analisados
 
 - `main2.py`: prompts `PROMPT` e verificação; blocos `tipo/script/bbox`, ordem de colunas, notas marginais A–D; `<notas>` é comentário, não transcrição.
-- `ocr_versions_db.py` e `docs/ocr/VERSIONING_PLAN.md`: proveniência e hashes das versões.
+- `ocr_versions_db.py` e `docs/ocr/VERSIONAMENTO_OCR.md`: proveniência e hashes das versões.
 - `tools/ocr_overlay.py`: hierarquia TSV e visualização de palavras/linhas.
 - `layout_analysis.py`: heurísticas especializadas em duas colunas. Não aplicadas globalmente: capa, índices, notas e páginas multilíngues não obedecem sempre a essa hipótese.
 - `tools/tesseract_compare.py`, `tools/tesseract_playground.py`: configuração/pré-processamento existentes; rotação/borda exigiriam transformação geométrica explícita.

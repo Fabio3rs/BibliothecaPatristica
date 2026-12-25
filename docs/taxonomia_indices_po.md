@@ -42,9 +42,9 @@ No início do tomo, o bloco principal costuma ser uma página de título do volu
 
 Exemplos:
 
-- [PO002, página de tomo](/homessddata/Projects/pdfocr/teste/PO002/text/e864031f-59cd-41cb-9156-b68e2e816b03-007.txt)
-- [PO006, página de tomo](/homessddata/Projects/pdfocr/teste/PO006/text/74c6644a-c3d5-4439-9036-5c7b69bc93a3-009.txt)
-- [PO025, página de tomo](/homessddata/Projects/pdfocr/teste/PO025/text/2fbd31ea-9bfd-4f60-882c-014f92b95a80-007.txt)
+- [PO002, página de tomo](../teste/PO002/text/e864031f-59cd-41cb-9156-b68e2e816b03-007.txt)
+- [PO006, página de tomo](../teste/PO006/text/74c6644a-c3d5-4439-9036-5c7b69bc93a3-009.txt)
+- [PO025, página de tomo](../teste/PO025/text/2fbd31ea-9bfd-4f60-882c-014f92b95a80-007.txt)
 
 ### 2.1 `volume_title`
 
@@ -63,9 +63,9 @@ Depois do `volume_title`, o tomo frequentemente apresenta uma `TABLE DES MATIÈR
 
 Exemplos:
 
-- [PO006, tabela do tomo](/homessddata/Projects/pdfocr/teste/PO006/text/4c78809c-1ec7-47fd-a989-430be3a9acd5-716.txt)
-- [PO017, tabela do tomo](/homessddata/Projects/pdfocr/teste/PO017/text/f06319d9-2073-4044-8357-c88185a2b931-888.txt)
-- [PO021, tabela do tomo](/homessddata/Projects/pdfocr/teste/PO021/text/2e8903be-9e03-4337-8c2d-25dad00e6187-892.txt)
+- [PO006, tabela do tomo](../teste/PO006/text/4c78809c-1ec7-47fd-a989-430be3a9acd5-716.txt)
+- [PO017, tabela do tomo](../teste/PO017/text/f06319d9-2073-4044-8357-c88185a2b931-888.txt)
+- [PO021, tabela do tomo](../teste/PO021/text/2e8903be-9e03-4337-8c2d-25dad00e6187-892.txt)
 
 Sinais típicos:
 
@@ -106,9 +106,9 @@ Títulos típicos:
 
 Exemplos:
 
-- [PO025, avertissement](/homessddata/Projects/pdfocr/teste/PO025/text/2fbd31ea-9bfd-4f60-882c-014f92b95a80-015.txt)
-- [PO006, introduction](/homessddata/Projects/pdfocr/teste/PO006/text/ed8ed943-5599-48c7-b8c7-e1632b8f2b49-655.txt)
-- [PO019, préface](/homessddata/Projects/pdfocr/teste/PO019/text/b3268972-e840-4e4f-9b02-d55a690edef0-645.txt)
+- [PO025, avertissement](../teste/PO025/text/2fbd31ea-9bfd-4f60-882c-014f92b95a80-015.txt)
+- [PO006, introduction](../teste/PO006/text/ed8ed943-5599-48c7-b8c7-e1632b8f2b49-655.txt)
+- [PO019, préface](../teste/PO019/text/b3268972-e840-4e4f-9b02-d55a690edef0-645.txt)
 
 Sinais típicos:
 
@@ -123,8 +123,8 @@ Algumas obras têm uma `TABLE DES MATIÈRES` própria logo após a abertura ou p
 
 Exemplos:
 
-- [PO006, table contenues dans ce livre](/homessddata/Projects/pdfocr/teste/PO006/text/661f644d-637e-4d26-b06d-a692725ee9bb-482.txt)
-- [PO022, table interne](/homessddata/Projects/pdfocr/teste/PO022/text/48338044-d88b-47b6-9133-5d327e80b571-322.txt)
+- [PO006, table contenues dans ce livre](../teste/PO006/text/661f644d-637e-4d26-b06d-a692725ee9bb-482.txt)
+- [PO022, table interne](../teste/PO022/text/48338044-d88b-47b6-9133-5d327e80b571-322.txt)
 
 Sinais típicos:
 
@@ -174,9 +174,9 @@ Títulos típicos:
 
 Exemplos:
 
-- [PO015, table des noms propres](/homessddata/Projects/pdfocr/teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-297.txt)
-- [PO023, noms propres syriaques](/homessddata/Projects/pdfocr/teste/PO023/text/6f06fe5b-2e04-403d-a2d8-9092173f0442-176.txt)
-- [PO025, noms propres syriaques](/homessddata/Projects/pdfocr/teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-817.txt)
+- [PO015, table des noms propres](../teste/PO015/text/127a4528-a58f-4ad4-8e84-43f9817c2384-297.txt)
+- [PO023, noms propres syriaques](../teste/PO023/text/6f06fe5b-2e04-403d-a2d8-9092173f0442-176.txt)
+- [PO025, noms propres syriaques](../teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-817.txt)
 
 Sinais típicos:
 
@@ -196,8 +196,8 @@ Títulos típicos:
 
 Exemplos:
 
-- [PO025, index des citations](/homessddata/Projects/pdfocr/teste/PO025/text/e1a2562f-9409-4b2a-a1d8-7ffde83fdce4-622.txt)
-- [PO018, index des passages](/homessddata/Projects/pdfocr/teste/PO018/text/cd2a5d23-7480-4116-a783-fb49cc50a195-521.txt)
+- [PO025, index des citations](../teste/PO025/text/e1a2562f-9409-4b2a-a1d8-7ffde83fdce4-622.txt)
+- [PO018, index des passages](../teste/PO018/text/cd2a5d23-7480-4116-a783-fb49cc50a195-521.txt)
 
 Sinais típicos:
 
@@ -216,8 +216,8 @@ Títulos típicos:
 
 Exemplos:
 
-- [PO008, table alphabétique](/homessddata/Projects/pdfocr/teste/PO008/text/b44b3c65-b6a1-4d11-84f8-04b95b885221-706.txt)
-- [PO006, table alphabétique des matières](/homessddata/Projects/pdfocr/teste/PO006/text/4c78809c-1ec7-47fd-a989-430be3a9acd5-713.txt)
+- [PO008, table alphabétique](../teste/PO008/text/b44b3c65-b6a1-4d11-84f8-04b95b885221-706.txt)
+- [PO006, table alphabétique des matières](../teste/PO006/text/4c78809c-1ec7-47fd-a989-430be3a9acd5-713.txt)
 
 Sinais típicos:
 
@@ -235,8 +235,8 @@ Títulos típicos:
 
 Exemplos:
 
-- [PO014, table analytique](/homessddata/Projects/pdfocr/teste/PO014/text/740adcbf-b82c-420a-9452-141b681730bc-853.txt)
-- [PO017, table analytique](/homessddata/Projects/pdfocr/teste/PO017/text/f06319d9-2073-4044-8357-c88185a2b931-885.txt)
+- [PO014, table analytique](../teste/PO014/text/740adcbf-b82c-420a-9452-141b681730bc-853.txt)
+- [PO017, table analytique](../teste/PO017/text/f06319d9-2073-4044-8357-c88185a2b931-885.txt)
 
 Sinais típicos:
 
@@ -258,9 +258,9 @@ Títulos típicos:
 
 Exemplos:
 
-- [PO017, addenda and corrigenda](/homessddata/Projects/pdfocr/teste/PO017/text/c9aa7c42-dfb4-4f60-9184-95e47e455c26-329.txt)
-- [PO019, corrigenda](/homessddata/Projects/pdfocr/teste/PO019/text/ced07bbc-e86b-4202-b8d2-87016ccf3630-624.txt)
-- [PO025, addenda](/homessddata/Projects/pdfocr/teste/PO025/text/e1a2562f-9409-4b2a-a1d8-7ffde83fdce4-624.txt)
+- [PO017, addenda and corrigenda](../teste/PO017/text/c9aa7c42-dfb4-4f60-9184-95e47e455c26-329.txt)
+- [PO019, corrigenda](../teste/PO019/text/ced07bbc-e86b-4202-b8d2-87016ccf3630-624.txt)
+- [PO025, addenda](../teste/PO025/text/e1a2562f-9409-4b2a-a1d8-7ffde83fdce4-624.txt)
 
 Sinais típicos:
 
@@ -278,7 +278,7 @@ Alguns tomos trazem tabelas cumulativas de tomos anteriores, ou catálogos parci
 
 Exemplo:
 
-- [PO010, tables des matières des tomes I à X](/homessddata/Projects/pdfocr/teste/PO010/text/c05699c3-9b43-4f96-a187-8460f36bf4d5-672.txt)
+- [PO010, tables des matières des tomes I à X](../teste/PO010/text/c05699c3-9b43-4f96-a187-8460f36bf4d5-672.txt)
 
 Sinais típicos:
 

@@ -6,7 +6,7 @@ O objetivo original aqui não era ainda fechar o schema final, mas fechar o sufi
 
 Esse estágio já foi concluído no contrato em:
 
-- [contrato_extrator_indices_alfabeticos.md](/homessddata/Projects/pdfocr/docs/contrato_extrator_indices_alfabeticos.md:1)
+- [contrato_extrator_indices_alfabeticos.md](contrato_extrator_indices_alfabeticos.md)
 
 Portanto, este documento deve agora ser lido como:
 
@@ -159,8 +159,8 @@ Se for preciso reduzir o escopo inicial, os seis volumes mais informativos são:
 
 Arquivos relevantes:
 
-- [PG003, INDEX RERUM ET VERBORUM](/homessddata/Projects/pdfocr/teste/PG003/text/fbf896b3-ed57-422e-9668-d79cc8e21f05-591.txt:1)
-- [PG003, ORDO RERUM](/homessddata/Projects/pdfocr/teste/PG003/text/fbf896b3-ed57-422e-9668-d79cc8e21f05-596.txt:1)
+- [PG003, INDEX RERUM ET VERBORUM](../teste/PG003/text/fbf896b3-ed57-422e-9668-d79cc8e21f05-591.txt)
+- [PG003, ORDO RERUM](../teste/PG003/text/fbf896b3-ed57-422e-9668-d79cc8e21f05-596.txt)
 
 Padrões observados:
 
@@ -182,7 +182,7 @@ Implicação:
 
 Arquivo relevante:
 
-- [PG011, INDEX ANALYTICUS](/homessddata/Projects/pdfocr/teste/PG011/text/b52f0a60-de4c-4137-9a0f-a5102e881925-966.txt:1)
+- [PG011, INDEX ANALYTICUS](../teste/PG011/text/b52f0a60-de4c-4137-9a0f-a5102e881925-966.txt)
 
 Padrões observados:
 
@@ -201,8 +201,8 @@ Implicação:
 
 Arquivos relevantes:
 
-- [PG036, INDEX ANALYTICUS](/homessddata/Projects/pdfocr/teste/PG036/text/4bcea90d-6809-4174-804c-e363c596f952-696.txt:1)
-- [PG036, INDEX ORATIONUM](/homessddata/Projects/pdfocr/teste/PG036/text/4bcea90d-6809-4174-804c-e363c596f952-665.txt:1)
+- [PG036, INDEX ANALYTICUS](../teste/PG036/text/4bcea90d-6809-4174-804c-e363c596f952-696.txt)
+- [PG036, INDEX ORATIONUM](../teste/PG036/text/4bcea90d-6809-4174-804c-e363c596f952-665.txt)
 
 Padrões observados:
 
@@ -221,8 +221,8 @@ Implicação:
 
 Arquivos relevantes:
 
-- [PL143, INDEX ONOMASTICUS](/homessddata/Projects/pdfocr/teste/PL143/text/3f6bc174-597b-4055-810f-331a363722e9-802.txt:1)
-- [PL143, INDEX IN CHRONICON / ELENCHUS ONOMASTICUS LOCALIS GERMANIÆ](/homessddata/Projects/pdfocr/teste/PL143/text/3f6bc174-597b-4055-810f-331a363722e9-805.txt:1)
+- [PL143, INDEX ONOMASTICUS](../teste/PL143/text/3f6bc174-597b-4055-810f-331a363722e9-802.txt)
+- [PL143, INDEX IN CHRONICON / ELENCHUS ONOMASTICUS LOCALIS GERMANIÆ](../teste/PL143/text/3f6bc174-597b-4055-810f-331a363722e9-805.txt)
 
 Padrões observados:
 
@@ -245,8 +245,8 @@ Implicação:
 
 Arquivos relevantes detectados:
 
-- [PL198, INDEX IN ADAMUM SCOTUM](/homessddata/Projects/pdfocr/teste/PL198/text/73ee1ffc-330e-41ca-89d7-38bd826f3273-932.txt:1)
-- [PL198, INDEX IN ADAMUM SCOTUM](/homessddata/Projects/pdfocr/teste/PL198/text/73ee1ffc-330e-41ca-89d7-38bd826f3273-939.txt:1)
+- [PL198, INDEX IN ADAMUM SCOTUM](../teste/PL198/text/73ee1ffc-330e-41ca-89d7-38bd826f3273-932.txt)
+- [PL198, INDEX IN ADAMUM SCOTUM](../teste/PL198/text/73ee1ffc-330e-41ca-89d7-38bd826f3273-939.txt)
 
 Padrões observados:
 
@@ -261,12 +261,12 @@ Implicação:
 
 Arquivos relevantes detectados:
 
-- [PO025, INDEX DES CITATIONS DES ÉCRITURES](/homessddata/Projects/pdfocr/teste/PO025/text/e1a2562f-9409-4b2a-a1d8-7ffde83fdce4-622.txt:1)
-- [PO025, TABLE DES NOMS PROPRES SYRIAQUES](/homessddata/Projects/pdfocr/teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-817.txt:1)
-- [PO025, TABLE DES CITATIONS DE LA BIBLE](/homessddata/Projects/pdfocr/teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-826.txt:1)
-- [PO025, TABLE DES PÉRICOPES DE L'ÉCRITURE](/homessddata/Projects/pdfocr/teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-483.txt:1)
-- [PO025, TABLE DE CONCORDANCE](/homessddata/Projects/pdfocr/teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-490.txt:1)
-- [PO025, TABLES no sumário final](/homessddata/Projects/pdfocr/teste/PO025/text/b73c79c4-2a40-4b45-9516-1b504f5e1f0e-184.txt:1)
+- [PO025, INDEX DES CITATIONS DES ÉCRITURES](../teste/PO025/text/e1a2562f-9409-4b2a-a1d8-7ffde83fdce4-622.txt)
+- [PO025, TABLE DES NOMS PROPRES SYRIAQUES](../teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-817.txt)
+- [PO025, TABLE DES CITATIONS DE LA BIBLE](../teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-826.txt)
+- [PO025, TABLE DES PÉRICOPES DE L'ÉCRITURE](../teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-483.txt)
+- [PO025, TABLE DE CONCORDANCE](../teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-490.txt)
+- [PO025, TABLES no sumário final](../teste/PO025/text/b73c79c4-2a40-4b45-9516-1b504f5e1f0e-184.txt)
 
 Padrões observados:
 
@@ -405,7 +405,7 @@ Além da taxonomia por tipo editorial, já existem formatos materiais suficiente
 
 Exemplo:
 
-- [PG003, INDEX RERUM ET VERBORUM](/homessddata/Projects/pdfocr/teste/PG003/text/fbf896b3-ed57-422e-9668-d79cc8e21f05-591.txt:1)
+- [PG003, INDEX RERUM ET VERBORUM](../teste/PG003/text/fbf896b3-ed57-422e-9668-d79cc8e21f05-591.txt)
 
 Características:
 
@@ -424,7 +424,7 @@ Consequência:
 
 Exemplo:
 
-- [PL143, INDEX IN CHRONICON / ELENCHUS ONOMASTICUS LOCALIS GERMANIÆ](/homessddata/Projects/pdfocr/teste/PL143/text/3f6bc174-597b-4055-810f-331a363722e9-805.txt:1)
+- [PL143, INDEX IN CHRONICON / ELENCHUS ONOMASTICUS LOCALIS GERMANIÆ](../teste/PL143/text/3f6bc174-597b-4055-810f-331a363722e9-805.txt)
 
 Características:
 
@@ -447,7 +447,7 @@ Consequência:
 
 Exemplo:
 
-- [PO025, TABLE DES CITATIONS DE LA BIBLE](/homessddata/Projects/pdfocr/teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-826.txt:1)
+- [PO025, TABLE DES CITATIONS DE LA BIBLE](../teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-826.txt)
 
 Características:
 
@@ -465,7 +465,7 @@ Consequência:
 
 Exemplo:
 
-- [PO025, TABLE DES PÉRICOPES DE L'ÉCRITURE](/homessddata/Projects/pdfocr/teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-483.txt:1)
+- [PO025, TABLE DES PÉRICOPES DE L'ÉCRITURE](../teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-483.txt)
 
 Características:
 
@@ -483,7 +483,7 @@ Consequência:
 
 Exemplo:
 
-- [PO025, TABLE DE CONCORDANCE](/homessddata/Projects/pdfocr/teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-490.txt:1)
+- [PO025, TABLE DE CONCORDANCE](../teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-490.txt)
 
 Características:
 
@@ -501,7 +501,7 @@ Consequência:
 
 Exemplo:
 
-- [PO025, TABLE DES NOMS PROPRES SYRIAQUES](/homessddata/Projects/pdfocr/teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-817.txt:1)
+- [PO025, TABLE DES NOMS PROPRES SYRIAQUES](../teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-817.txt)
 
 Características:
 

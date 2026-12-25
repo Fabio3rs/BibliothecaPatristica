@@ -39,7 +39,7 @@ Fontes: [Bibliothèque Interuniversitaire de la Sorbonne — PL](https://www.bis
 - `main2.py` — OCR página a página com Tesseract, OpenCV e VLM, incluindo validação e reconciliação tripla em duas passagens visuais, com paralelismo limitado por OMP.
 - `resumo_serial.py` — Gera resumos/keywords por página a partir dos `.txt` (Ollama padrão ou OpenAI).
 - `download/` — Ver `download/README.md` para baixar PDFs (`download.py`) e checar faltantes (`checkfaltantes.py`).
-- `web/` — Site estático Astro com busca Pagefind e navegação multilíngue.
+- `web/` — Site estático Astro com busca PatrologiaIndexer (WASM) e navegação multilíngue.
 - `requirements.txt` — Dependências mínimas: numpy, opencv-python, Pillow, pytesseract, pdf2image.
 
 ## Como rodar (rápido)
@@ -102,7 +102,7 @@ para reprocessamento. Veja o diagrama, os comandos e as exceções no
 
 ## Estado / Roadmap
 - OCR estável; resumos/keywords em produção.
-- Site Astro + Pagefind publicado no GitHub Pages.
+- Site Astro + PatrologiaIndexer publicado no GitHub Pages.
 - Melhorias em limpeza/normalização de OCR e fix de lacunas seguem em progresso.
 - Ampliação dos índices editoriais e alfabéticos e refinamentos da busca seguem em progresso.
 

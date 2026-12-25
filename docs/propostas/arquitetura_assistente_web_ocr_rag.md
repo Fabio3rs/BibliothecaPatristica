@@ -1,6 +1,23 @@
 # Proposta de arquitetura do assistente web: OCR, recuperação e citações
 
-Status: proposta para discussão e implementação incremental.
+Status: implementada em parte. O texto abaixo preserva a proposta original; a tabela mostra o estado do código em 2026-12-25.
+
+| Item | Estado |
+|---|---|
+| Correção de hífens por caixa | Implementada em `web/public/scripts/ocr-text.mjs`, usada pelo viewer e pelo assistente |
+| Cópia do texto de cada caixa | Implementada no viewer |
+| Contexto da página atual | Implementado em `buildRouteContext`, com `kind` igual a `viewer` ou `none` |
+| Busca por parágrafo no OCR | Implementada: frase exata, proximidade e tolerância a erros de OCR; sem correspondência, devolve `matched_query=false` |
+| Leitura parcial com cursor | Implementada em `get_page_ocr`, com `complete` e `next_cursor` |
+| Resultado compacto (`modelContext`) | Implementado em `search_corpus`, `search_indices` e `get_page_metadata` |
+| Compactação da conversa em épocas | Implementada, com os limites 112K, 128K, 144K e 224K no perfil Gemma 4 |
+| Avaliação com perguntas representativas | Disponível no [playground do agente](../../scripts/playgrounds/agent_rag/README.md) |
+| Parâmetro `ocr_mode` | Não adotado; a leitura do OCR ficou em uma ferramenta separada, `get_page_ocr` |
+| Próxima ação sugerida | Adaptada: `recommended_call` em cada resultado, em vez de `next_actions` |
+| Resumos das páginas relacionadas | Pendente; `get_page_metadata` devolve somente volume e página |
+| Resumos nos resultados dos índices | Pendente em `search_indices` |
+| Locators `[volume, página]` na resposta | Pendente; a interface mostra citações numeradas |
+| Destaque do trecho citado no viewer | Pendente; o viewer aceita `highlight` na URL, mas o assistente não o envia |
 
 ## Objetivos
 

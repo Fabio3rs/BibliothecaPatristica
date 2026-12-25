@@ -8,7 +8,7 @@ O [pipeline técnico](PIPELINE.md) acompanha uma página desde o PDF até a publ
 |---|---|
 | Interpretar XML, blocos e ordem de leitura | [Formato do corpus](ocr/CORPUS_OCR_FORMAT.md) |
 | Escolher o modelo por região e reconstruir a página | [OCR regional e de página](../tools/ocr/README.md) |
-| Comparar leituras anteriores da página | [Versionamento de OCR](ocr/VERSIONING_PLAN.md) e [oficina de layout](ocr/OCR_LAYOUT_WORKBENCH.md) |
+| Comparar leituras anteriores da página | [Versionamento de OCR](ocr/VERSIONAMENTO_OCR.md) e [oficina de layout](ocr/OCR_LAYOUT_WORKBENCH.md) |
 | Avaliar recortes ou testar dicas de reconhecimento | [Avaliação JEV](ocr/JEV_OCR.md) e [experimentos A/B](ocr/OCR_AB_HINTS.md) |
 | Preparar material de treinamento | [Exportação de LSTMF](training/EXPORT_TRAINING_BUNDLES.md) e [proposta de geração sintética](propostas/TEXT2IMAGEPATRISTICA.md) |
 
@@ -27,7 +27,7 @@ Antes de mover ou editar evidências, confira o [registro das decisões específ
 ## Resumos, busca e pesquisa
 
 - [Pipeline de resumos v2](resumos/pipeline_resumos_v2.md), [operação do piloto](resumos/poc_resumos_v2_operacao_2026-08-24.md) e [reparo da ordem temporal](resumos/fix_time_breaks.md).
-- [Estudos de busca](busca/) e [grafo de conhecimento](knowledge_graph/README.md).
+- [Busca publicada](PIPELINE.md#busca-web-patrologiaindexer), [estudos de busca](historico/2026/busca/) e [grafo de conhecimento](knowledge_graph/README.md).
 - Unificação semântica de saídas de modelos em [português](artigos/LLM_unification_paper.md) e [inglês](artigos/LLM_unification_paper_en.md).
 
 ## Propostas e histórico

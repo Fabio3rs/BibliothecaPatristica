@@ -20,7 +20,7 @@ Os módulos `png` e `language_cache` compartilham a leitura do PNG e do TSV
 entre a detecção e o OCR regional. O módulo `language_detector` trata da
 comunicação com o modelo e do reaproveitamento das classificações.
 As regras de agrupamento e de escolha dos perfis ficam em `regions`.
-Veja também a [documentação do JEV](../../docs/JEV_OCR.md).
+Veja também a [documentação do JEV](../../docs/ocr/JEV_OCR.md).
 
 ## Reconstrução da página
 
@@ -51,6 +51,17 @@ O XML padrão usa caixas normalizadas em 0–1000. O texto puro separa blocos
 por linha vazia. Os diagnósticos saem em stderr. A saída 1 indica erro
 impeditivo e 2 indica cobertura incompleta ou geometria para revisão.
 Sem texto reconhecido, somente o JSON traz uma página para diagnóstico.
+
+### Escrita dos blocos
+
+O campo `script` em C++, XML e JSON segue o vocabulário dos prompts de
+`main2.py`. A reconstrução conta letras por escrita Unicode (ICU) em palavras
+com confiança de pelo menos 60. Exige pelo menos três letras confiáveis e
+cobertura de um terço das letras do bloco. Cada escrita precisa de três
+letras e 10% das letras confiáveis para participar da decisão. Duas ou mais
+escritas relevantes produzem `misto`. Evidência insuficiente ou uma escrita
+única fora do vocabulário produz `desconhecido`. Os limites são heurísticos.
+A classificação não altera o texto, os idiomas detectados ou o tipo editorial.
 
 ### Revisão visual e integração
 

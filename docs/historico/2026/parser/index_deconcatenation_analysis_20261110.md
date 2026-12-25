@@ -106,7 +106,7 @@ Foi validada a capacidade de inspecionar a imagem do fac-símile em tempo real n
 
 ## 6. O Parser Corrigido e Regras Implementadas
 
-Foi construído o módulo [`tools/indexing/deconcatenated_index_parser.py`](file:///homessddata/Projects/pdfocr/tools/indexing/deconcatenated_index_parser.py), incorporando:
+Foi construído o módulo [`tools/indexing/deconcatenated_index_parser.py`](../../../../tools/indexing/deconcatenated_index_parser.py), incorporando:
 
 1. **Parsing XML Semântico:** Utiliza `tools.ocr_xml_utils.parse_ocr_xml_page` para iterar apenas nos blocos de texto principal, ignorando cabeçalhos e notas marginais.
 2. **Des-hifenização de Fim de Linha:** Integra a regra de `scripts/limpeza_ocr.py`:
@@ -127,7 +127,7 @@ Foi construído o módulo [`tools/indexing/deconcatenated_index_parser.py`](file
 
 ## 7. Resultados do Dry-Run em Lote (15 Páginas)
 
-Executado via [`tools/indexing/batch_inspect_deconcatenation.py`](file:///homessddata/Projects/pdfocr/tools/indexing/batch_inspect_deconcatenation.py) em modo **100% somente leitura**:
+Executado via [`tools/indexing/batch_inspect_deconcatenation.py`](../../../../tools/indexing/batch_inspect_deconcatenation.py) em modo **100% somente leitura**:
 
 | Volume | Página | Tipo de Índice | Itens no Search Antigo | Novos Verbetes Extraídos | `ibid.` Resolvidos | Colunas Vinculadas |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
@@ -157,10 +157,10 @@ Executado via [`tools/indexing/batch_inspect_deconcatenation.py`](file:///homess
 
 ## 8. Arquivos Criados na Sessão
 
-- [`tools/indexing/deconcatenated_index_parser.py`](file:///homessddata/Projects/pdfocr/tools/indexing/deconcatenated_index_parser.py): Módulo do parser aprimorado com XML semântico, des-hifenização e herança de `ibid.`.
-- [`tools/indexing/dry_run_deconcatenation.py`](file:///homessddata/Projects/pdfocr/tools/indexing/dry_run_deconcatenation.py): Script de auditoria pontual e comparativa.
-- [`tools/indexing/batch_inspect_deconcatenation.py`](file:///homessddata/Projects/pdfocr/tools/indexing/batch_inspect_deconcatenation.py): Executor de inspeção em lote para volumes e páginas selecionados.
-- [`docs/historico/2026/parser/index_deconcatenation_analysis_20261110.md`](file:///homessddata/Projects/pdfocr/docs/historico/2026/parser/index_deconcatenation_analysis_20261110.md): Este relatório de documentação da sessão.
+- [`tools/indexing/deconcatenated_index_parser.py`](../../../../tools/indexing/deconcatenated_index_parser.py): Módulo do parser aprimorado com XML semântico, des-hifenização e herança de `ibid.`.
+- [`tools/indexing/dry_run_deconcatenation.py`](../../../../tools/indexing/dry_run_deconcatenation.py): Script de auditoria pontual e comparativa.
+- [`tools/indexing/batch_inspect_deconcatenation.py`](../../../../tools/indexing/batch_inspect_deconcatenation.py): Executor de inspeção em lote para volumes e páginas selecionados.
+- [`docs/historico/2026/parser/index_deconcatenation_analysis_20261110.md`](index_deconcatenation_analysis_20261110.md): Este relatório de documentação da sessão.
 
 
 ---
@@ -192,7 +192,7 @@ Durante a execução em larga escala, listas densas de números (ex.: *Arcus arg
   - O processamento de todos os 2.854 verbetes de `PL128` caiu de minutos com travamento para apenas **0,13 segundos**.
 
 ### 8.3. Execução Corpus-Wide com Multiprocessamento (20 Workers)
-O script [`tools/indexing/sanitized_search_consolidation.py`](file:///homessddata/Projects/pdfocr/tools/indexing/sanitized_search_consolidation.py) foi executado sobre **todos os 273 volumes** do catálogo consolidado utilizando um `multiprocessing.Pool` com **20 workers**.
+O script [`tools/indexing/sanitized_search_consolidation.py`](../../../../tools/indexing/sanitized_search_consolidation.py) foi executado sobre **todos os 273 volumes** do catálogo consolidado utilizando um `multiprocessing.Pool` com **20 workers**.
 
 #### Métricas Finais da Consolidação Geral (Pós-Ajustes Finos e Validação por Fac-símile):
 | Métrica | Base Anterior (`search.sqlite`) | Base Sanitizada (`test_sanitized_20261110`) | Delta / Impacto |

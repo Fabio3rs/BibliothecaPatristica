@@ -20,23 +20,23 @@ O objetivo é:
 
 Este documento deve ser lido junto com:
 
-- [levantamento_indices_alfabeticos.md](/homessddata/Projects/pdfocr/docs/levantamento_indices_alfabeticos.md:1)
-- [contrato_extrator_indices_alfabeticos.md](/homessddata/Projects/pdfocr/docs/contrato_extrator_indices_alfabeticos.md:1)
-- [taxonomia_indices_po.md](/homessddata/Projects/pdfocr/docs/taxonomia_indices_po.md:188)
+- [levantamento_indices_alfabeticos.md](levantamento_indices_alfabeticos.md)
+- [contrato_extrator_indices_alfabeticos.md](contrato_extrator_indices_alfabeticos.md)
+- [taxonomia_indices_po.md](taxonomia_indices_po.md#52-work_index_scripture)
 
 Este documento é normativo apenas para a camada bíblica e fica subordinado ao contrato de schema
 em `contrato_extrator_indices_alfabeticos.md`. O levantamento e o FAQ são descritivos.
 
 Casos reais que sustentam estas regras:
 
-- [PO025, TABLE DES CITATIONS DE LA BIBLE](/homessddata/Projects/pdfocr/teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-826.txt:1)
-- [PO025, TABLE DES PÉRICOPES DE L'ÉCRITURE](/homessddata/Projects/pdfocr/teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-483.txt:1)
-- [PO025, TABLE DES PERICOPES DE L'ECRITURE](/homessddata/Projects/pdfocr/teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-484.txt:1)
-- [PO025, TABLE DE CONCORDANCE](/homessddata/Projects/pdfocr/teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-490.txt:1)
-- [PL221, índice canônico com Regum, Paralipomenon, Esdrae, Sapientiæ e Ecclesiastici](/homessddata/Projects/pdfocr/teste/PL221/text/d2ae06b2-c0dd-4fe4-b03a-e68dc3995a3a-020.txt:73)
-- [PG001, `Jo. VII, 24` em aparato latino](/homessddata/Projects/pdfocr/teste/PG001/text/94fbe3de-f05d-46c7-a1e8-ad445e5abaef-345.txt:55)
-- [PO022, `I ROIS / II, 8`](/homessddata/Projects/pdfocr/teste/PO022/text/48338044-d88b-47b6-9133-5d327e80b571-319.txt:30)
-- [PO010, numeração inglesa histórica `I/III/IV Kings`](/homessddata/Projects/pdfocr/teste/PO010/text/4e4f8da3-b0a1-44da-9726-14c2c32bc2f0-529.txt:44)
+- [PO025, TABLE DES CITATIONS DE LA BIBLE](../teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-826.txt)
+- [PO025, TABLE DES PÉRICOPES DE L'ÉCRITURE](../teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-483.txt)
+- [PO025, TABLE DES PERICOPES DE L'ECRITURE](../teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-484.txt)
+- [PO025, TABLE DE CONCORDANCE](../teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-490.txt)
+- [PL221, índice canônico com Regum, Paralipomenon, Esdrae, Sapientiæ e Ecclesiastici](../teste/PL221/text/d2ae06b2-c0dd-4fe4-b03a-e68dc3995a3a-020.txt#L73)
+- [PG001, `Jo. VII, 24` em aparato latino](../teste/PG001/text/94fbe3de-f05d-46c7-a1e8-ad445e5abaef-345.txt#L55)
+- [PO022, `I ROIS / II, 8`](../teste/PO022/text/48338044-d88b-47b6-9133-5d327e80b571-319.txt#L30)
+- [PO010, numeração inglesa histórica `I/III/IV Kings`](../teste/PO010/text/4e4f8da3-b0a1-44da-9726-14c2c32bc2f0-529.txt#L44)
 
 ## 1. Princípio central
 
@@ -59,9 +59,9 @@ Normalização bíblica nunca deve apagar o literal do índice.
 
 O projeto já possui infraestrutura útil para citações bíblicas:
 
-- [scripture_ref_normalizer.py](/homessddata/Projects/pdfocr/scripture_ref_normalizer.py:1)
-- [tests/test_scripture_ref_variants.py](/homessddata/Projects/pdfocr/tests/test_scripture_ref_variants.py:1)
-- [tools/fill_canon_keywords.py](/homessddata/Projects/pdfocr/tools/fill_canon_keywords.py:120)
+- [scripture_ref_normalizer.py](../scripture_ref_normalizer.py)
+- [tests/test_scripture_ref_variants.py](../tests/test_scripture_ref_variants.py)
+- [tools/fill_canon_keywords.py](../tools/fill_canon_keywords.py#L120)
 
 Essa infraestrutura foi escrita principalmente para:
 
@@ -92,7 +92,7 @@ O corpus já mostra que “índice bíblico” não é uma classe única.
 
 Exemplo:
 
-- [PO025, TABLE DES CITATIONS DE LA BIBLE](/homessddata/Projects/pdfocr/teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-826.txt:1)
+- [PO025, TABLE DES CITATIONS DE LA BIBLE](../teste/PO025/text/e2ff8472-852c-459a-bd8f-e86b9c01ad9b-826.txt)
 
 Estrutura observada:
 
@@ -108,7 +108,7 @@ Unidade natural:
 
 Exemplo:
 
-- [PO025, TABLE DES PÉRICOPES DE L'ÉCRITURE](/homessddata/Projects/pdfocr/teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-483.txt:1)
+- [PO025, TABLE DES PÉRICOPES DE L'ÉCRITURE](../teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-483.txt)
 
 Estrutura observada:
 
@@ -125,7 +125,7 @@ Unidade natural:
 
 Exemplo:
 
-- [PO025, TABLE DE CONCORDANCE](/homessddata/Projects/pdfocr/teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-490.txt:1)
+- [PO025, TABLE DE CONCORDANCE](../teste/PO025/text/de4224d9-6414-41e0-bbe2-ceb7bdd253c7-490.txt)
 
 Estrutura observada:
 
@@ -226,7 +226,7 @@ Mas a saída canônica deve ser unificada em um nome português estável.
 ### 6.2 Base de nomes
 
 A fonte canônica da pipeline alfabética é
-[scripture_book_catalog.py](/homessddata/Projects/pdfocr/tools/scripture/book_catalog.py:1).
+[scripture_book_catalog.py](../tools/scripture/book_catalog.py).
 Ela contém exatamente os 73 livros do cânon católico e aliases editoriais em português, latim,
 francês e inglês. `scripture_ref_normalizer.py` continua útil para texto corrido, mas não é a
 autoridade do índice estruturado.
@@ -322,7 +322,7 @@ contexto é uma citação bíblica latina confirmada, o mapeamento contextual é
 - `II Esdrae` → `Neemias`
 - `I/II Paralipomenon` → `1/2 Crônicas`
 
-Isso é comprovado no próprio aparato de [PL036](/homessddata/Projects/pdfocr/teste/PL036/text/3e37c6a9-1701-43c7-b217-cc14087a841a-015.txt:6), que declara a comparação com a
+Isso é comprovado no próprio aparato de [PL036](../teste/PL036/text/3e37c6a9-1701-43c7-b217-cc14087a841a-015.txt#L6), que declara a comparação com a
 Vulgata Sixto-Clementina, e por formas históricas `Regum` em PL036, PL221 e PG001.
 
 Uma tabela francesa histórica pode conservar a mesma numeração sob o título `Rois`. Em uma
@@ -333,9 +333,9 @@ Uma tabela francesa histórica pode conservar a mesma numeração sob o título 
 - `III Rois` → `1 Reis`
 - `IV Rois` → `2 Reis`
 
-O caso real de [PO022, `I ROIS`, `II, 8`](/homessddata/Projects/pdfocr/teste/PO022/text/48338044-d88b-47b6-9133-5d327e80b571-319.txt:30)
+O caso real de [PO022, `I ROIS`, `II, 8`](../teste/PO022/text/48338044-d88b-47b6-9133-5d327e80b571-319.txt#L30)
 é confirmado pela nota da própria obra
-[`Ps. CXII, 7; cf. I Rois, II, 8`](/homessddata/Projects/pdfocr/teste/PO022/text/e7b21b72-210b-441d-aa00-549b90c545de-217.txt:50):
+[`Ps. CXII, 7; cf. I Rois, II, 8`](../teste/PO022/text/e7b21b72-210b-441d-aa00-549b90c545de-217.txt#L50):
 o conteúdo corresponde a `1 Samuel 2,8`. Essa é uma regra contextual para francês editorial
 antigo, não uma licença para reinterpretar toda ocorrência de `Rois` em PO.
 
@@ -663,7 +663,7 @@ O futuro extrator de índices bíblicos deve ser validado pelo menos contra:
 
 Também convém aproveitar amostras já cobertas por:
 
-- [tests/test_scripture_ref_variants.py](/homessddata/Projects/pdfocr/tests/test_scripture_ref_variants.py:1)
+- [tests/test_scripture_ref_variants.py](../tests/test_scripture_ref_variants.py)
 
 ## 18. O que o agente pode e não pode fazer
 

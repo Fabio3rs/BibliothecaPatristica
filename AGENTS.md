@@ -56,7 +56,7 @@ work=$(mktemp -d)
 
 - Preserve os fluxos existentes em `main2.py`, `resumo_serial.py`, `kraken_pipeline.py`, `patristica_pipeline/` e `tools/`. Use Python 3.10+, quatro espaços e snake_case. Instale dependências com `pip install -r requirements.txt`.
 - Para OCR legado, use `python main2.py <arquivo.pdf> --lang lat`. Para regressões pertinentes, use `pytest test_gaps_files.py test_process_index.py test_stream_pg002_630.py`.
-- Em `web/`, mantenha Astro estático, HTML semântico, componentes pequenos e estilos em `src/styles/`. Preserve links aos textos brutos e a busca local via Pagefind. Use `npm install`, `npm run dev`, `npm run check`, `npm run build` e `npm run preview` conforme a tarefa. Ao alterar conteúdo ou busca, rode `npx pagefind --site dist` após o build e inclua o índice na publicação.
+- Em `web/`, mantenha Astro estático, HTML semântico, componentes pequenos e estilos em `src/styles/`. Preserve links aos textos brutos e a busca local via PatrologiaIndexer. Use `npm install`, `npm run dev`, `npm run check`, `npm run build` e `npm run preview` conforme a tarefa. Ao alterar conteúdo ou busca, gere os índices com `npm run build:search-indexador` e `npm run build:indices-indexador` antes de `npm run build`; na publicação, o workflow do GitHub Pages os gera novamente.
 - Para mudanças de UI, CSS, layout, componentes, templates, rotas ou comportamento visual, use `$playwright-local-browser-validation` antes de finalizar. Abra a aplicação local quando possível, confira console e rede para assets e APIs, capture desktop e também mobile quando houver impacto responsivo. Execute build, lint e testes disponíveis.
 
 ## Entrega

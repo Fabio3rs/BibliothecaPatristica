@@ -6,9 +6,10 @@ Cada relatório descreve uma execução específica. Caminhos em `data/` podem d
 
 | Assunto | Registros |
 |---|---|
-| OCR | [Sessão de abril sobre versionamento](ocr/SESSION_LOG_2026-04-14.md) e [auditorias e pilotos de setembro](ocr/) |
-| Busca e resumos | [Integração inicial do Indexador](indexador-custom-poc-handoff.md) e [avaliação de resumos](benchmark_resumos_guardrails_hints_2026-08-24.md) |
+| OCR | [Auditorias e pilotos de setembro](ocr/) |
+| Busca e resumos | [Integração inicial do Indexador](indexador-custom-poc-handoff.md), [estudos e benchmark de busca](busca/) e [avaliação de resumos](benchmark_resumos_guardrails_hints_2026-08-24.md) |
 | Índices de novembro | [Pilotos multimodais](multimodal/), [análise de formatos](parser/), [cobertura do catálogo](catalogo/) e [recuperação de destinos](recuperacao/) |
+| Pipelines e catálogo onomástico | [Revisão das pipelines de índices](review_pipelines_indices_ocr_cer.md) e [auditorias do catálogo onomástico](onomasticos/) |
 | Casos por coleção | [Patrologia Graeca](pg/), [Patrologia Latina](pl/) e [Patrologia Orientalis](po/) |
 
 ## Como interpretar os resultados

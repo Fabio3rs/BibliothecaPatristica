@@ -39,7 +39,7 @@ Sources: [Bibliothèque Interuniversitaire de la Sorbonne — PL](https://www.bi
 - `main2.py` — page-by-page multimodal OCR using multilingual Tesseract, the custom [`migne-tesseract`](https://github.com/Fabio3rs/migne-tesseract) model, VLM/LLM stages, OpenCV, and OMP-limited parallelism.
 - `resumo_serial.py` — generates per-page summaries/keywords from `.txt` (default Ollama; OpenAI optional).
 - `download/` — see `download/README.md` for fetching PDFs (`download.py`) and checking missing ones (`checkfaltantes.py`).
-- `web/` — Astro static website with Pagefind search and multilingual navigation.
+- `web/` — Astro static website with PatrologiaIndexer (WASM) search and multilingual navigation.
 - `requirements.txt` — minimal deps: numpy, opencv-python, Pillow, pytesseract, pdf2image.
 
 ## Quick start
@@ -104,7 +104,7 @@ assessments to reprocessing. See the diagram, commands, and exceptions in the
 
 ## Status / Roadmap
 - OCR stable; summaries/keywords running.
-- Astro + Pagefind website published on GitHub Pages.
+- Astro + PatrologiaIndexer website published on GitHub Pages.
 - Ongoing: OCR cleaning/normalization and gap fixes.
 - Broader editorial and alphabetical indexes and search refinements are ongoing.
 

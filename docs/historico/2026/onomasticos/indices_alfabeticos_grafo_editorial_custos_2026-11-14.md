@@ -4,10 +4,10 @@ Estado em 14 de novembro de 2026. Este documento reúne achados de leitura do ca
 
 ## 1. Fontes e escopo
 
-- Catálogo alfabético autorizado: [`search.sqlite`](../../../data/index_catalog/unified_onomastic_catalog_20261110/search.sqlite) e [`catalog_summary.json`](../../../data/index_catalog/unified_onomastic_catalog_20261110/catalog_summary.json).
-- Traduções dos índices de obras: [`patristic_indices.db`](../../../data/patristic_indices.db), [exportador](../../../tools/export_indices_from_db.py) e `web/public/indices/*.json.gz`.
-- Traduções do extrator alfabético anterior: [`alphabetical_indices.db`](../../../data/alphabetical_indices.db), [schema](../../../scripts/alphabetical_index_db.py) e [executor](../../../scripts/run_alphabetical_index_extraction.py).
-- Referências arquiteturais: [frontend dos índices](../../propostas/frontend_indices_alfabeticos.md), [contrato kg-navigation-v1](../../knowledge_graph/kg_navigation_v1.md) e [estado do grafo](../../knowledge_graph/estado_e_resultados_2026-11-01.md).
+- Catálogo alfabético autorizado: [`search.sqlite`](../../../../data/index_catalog/unified_onomastic_catalog_20261110/search.sqlite) e [`catalog_summary.json`](../../../../data/index_catalog/unified_onomastic_catalog_20261110/catalog_summary.json).
+- Traduções dos índices de obras: [`patristic_indices.db`](../../../../data/patristic_indices.db), [exportador](../../../../tools/export_indices_from_db.py) e `web/public/indices/*.json.gz`.
+- Traduções do extrator alfabético anterior: [`alphabetical_indices.db`](../../../../data/alphabetical_indices.db), [schema](../../../../scripts/alphabetical_index_db.py) e [executor](../../../../scripts/run_alphabetical_index_extraction.py).
+- Referências arquiteturais: plano de frontend dos índices (removido depois da implementação das páginas), [contrato kg-navigation-v1](../../../knowledge_graph/kg_navigation_v1.md) e [estado do grafo](../../../knowledge_graph/estado_e_resultados_2026-11-01.md).
 - Triagem semântica anterior: `Augustinus`, `Altare`, `Christus`. Os escores KNN registrados naquela triagem são exemplos exploratórios; esta leitura não repetiu nem ampliou a amostragem estratificada.
 
 ## 2. Estado medido do catálogo
@@ -92,7 +92,7 @@ Preços consultados em 14/11/2026: [GPT-5 nano](https://developers.openai.com/ap
 
 ## 7. Proposta de publicação estática
 
-Fase publicável agora: índices alfabéticos por domínio `names`, `subjects`, `scripture`, com busca lexical, categoria e seção editoriais, ocorrências agrupadas sem perda de proveniência, referência impressa e destino físico com rótulo de evidência. O [plano de frontend](../../propostas/frontend_indices_alfabeticos.md) recomenda shards técnicos balanceados e páginas públicas por faixa lexical; esse princípio continua válido para o catálogo unificado, mas os números de sharding daquele estudo foram medidos no banco alfabético anterior e precisam de nova medição.
+Fase publicável agora: índices alfabéticos por domínio `names`, `subjects`, `scripture`, com busca lexical, categoria e seção editoriais, ocorrências agrupadas sem perda de proveniência, referência impressa e destino físico com rótulo de evidência. O plano de frontend recomenda shards técnicos balanceados e páginas públicas por faixa lexical; esse princípio continua válido para o catálogo unificado, mas os números de sharding daquele estudo foram medidos no banco alfabético anterior e precisam de nova medição.
 
 Estrutura mínima **proposta**, não contrato já implementado:
 
@@ -132,7 +132,7 @@ O catálogo pode complementar `keywords` com assuntos que o editor de fato index
 
 ## 8. Compatibilidade com o trabalho de knowledge graph
 
-O [`kg-navigation-v1`](../../knowledge_graph/kg_navigation_v1.md) define **conceitos, argumentos, evidências e avisos locais à página**. Exige evidência localizável, preserva citações originais e rejeita locators inventados. Ele não fornece IDs globais para pessoas/assuntos nem arestas `AFFIRMS`/`REFUTES`. O [estado do grafo](../../knowledge_graph/estado_e_resultados_2026-11-01.md) registra explicitamente como etapa posterior a canonicalização entre páginas, resolução de homônimos, shards e publicação.
+O [`kg-navigation-v1`](../../../knowledge_graph/kg_navigation_v1.md) define **conceitos, argumentos, evidências e avisos locais à página**. Exige evidência localizável, preserva citações originais e rejeita locators inventados. Ele não fornece IDs globais para pessoas/assuntos nem arestas `AFFIRMS`/`REFUTES`. O [estado do grafo](../../../knowledge_graph/estado_e_resultados_2026-11-01.md) registra explicitamente como etapa posterior a canonicalização entre páginas, resolução de homônimos, shards e publicação.
 
 Assim, a proposta acima é uma **camada de navegação editorial separada**. Ela pode apontar para páginas e, futuramente, relacionar seus nós a conceitos locais validados. Não deve injetar rótulos do índice como hints proibidos no payload de extração `kg-navigation-v1`, nem tratar similaridade KNN como argumento comprovado. A integração exige uma relação explícita, versionada e com evidência entre ocorrência editorial, página e conceito local.
 

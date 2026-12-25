@@ -30,7 +30,7 @@ Nas folhas de rosto dos índices gerais da Patrologia Latina (ex.: PL218, pág. 
 ### Correção de Vínculos Autogerados por IA Anterior
 A pipeline agêntica anterior tentava associar números de coluna como se fossem páginas locais dentro do próprio tomo do índice (gerando auto-vínculos errôneos em PL218).
 
-Com o resolvedor mecânico [`tools/indexing/apply_mechanical_inter_volume_targets.py`](file:///homessddata/Projects/pdfocr/tools/indexing/apply_mechanical_inter_volume_targets.py):
+Com o resolvedor mecânico [`tools/indexing/apply_mechanical_inter_volume_targets.py`](../../../../tools/indexing/apply_mechanical_inter_volume_targets.py):
 - **27.327 vínculos foram reparados e redirecionados para os arquivos físicos reais dos volumes de destino**.
 - Casos emblemáticos como:
   - `Dungalus Reclusus, CV, 474`: corrigido de `PL218-...-271.txt` para `PL105-...-241.txt` (onde está o cabeçalho *Liber Adversus Claudium Taurinensem*).
