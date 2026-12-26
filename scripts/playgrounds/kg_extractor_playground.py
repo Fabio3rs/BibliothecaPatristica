@@ -67,6 +67,8 @@ def parser():
     run.add_argument('--prompts', nargs='+', default=['concepts-v1'])
     run.add_argument('--mode', nargs='+', default=['concepts_relations'], choices=['concepts_only', 'concepts_relations', 'full_multimodal'])
     run.add_argument('--facsimile', nargs='+', default=['off'], choices=['off', 'on', 'auto'])
+    run.add_argument('--structural-chunker', type=Path, metavar='EXECUTABLE',
+                     help='Annotate prepared OCR using a local cppsemanticchunker binary')
     run.add_argument('--system-prompt-file', type=Path, help='New prompt revision, preserved verbatim plus mode instructions')
     run.add_argument('--repetitions', type=int, default=1)
     run.add_argument('--concurrency', type=int, default=1)
@@ -360,6 +362,7 @@ def main(argv=None):
         exp = plan_experiment(store, cases, configs, variants=args.prompts, modes=args.mode,
                               facsimiles=args.facsimile, repetitions=args.repetitions, name=args.name,
                               evaluation=args.evaluation, bypass_cache=args.bypass_cache,
+                              structural_chunker=args.structural_chunker,
                               system_override=args.system_prompt_file.read_text(encoding='utf-8') if args.system_prompt_file else None)
         print(dumps({'experiment': exp, 'dry_run': args.dry_run, 'runs': [r['id'] for r in store.list_runs(exp)]}))
         if not args.dry_run:

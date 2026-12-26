@@ -50,7 +50,7 @@ from tools.corpus_utils import resolve_page_file
 # Constantes
 # ---------------------------------------------------------------------------
 
-JEV_BIN = Path(__file__).resolve().with_name("jev.cpp")
+JEV_BIN = Path(__file__).resolve().parent / "tools" / "ocr" / "cli" / "jev.cpp"
 DEFAULT_MODEL = "qwen3.5:9b"
 DEFAULT_BASE_URL = "http://localhost:11434"
 DEFAULT_TOP_P = 0.9

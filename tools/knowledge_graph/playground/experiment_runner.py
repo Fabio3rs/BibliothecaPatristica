@@ -19,7 +19,7 @@ from .validation_current import DEFAULT_POLICY, evaluate_response
 
 
 def prepare(case, config, *, variant='concepts-v1', mode='concepts_relations',
-            facsimile='off', system_override=None, template=None):
+            facsimile='off', system_override=None, template=None, segmentation=None):
     config = normalize_config(config)
     if facsimile not in {'off', 'on', 'auto'}:
         raise ValueError('Facsimile must be off, on or auto')
@@ -37,7 +37,8 @@ def prepare(case, config, *, variant='concepts-v1', mode='concepts_relations',
             raise ValueError('Archived facsimile changed')
         encoded, mime = encode_facsimile_for_transport(path)
         image = {'base64': encoded, 'mime': mime, 'transport_sha256': digest(base64.b64decode(encoded))}
-    prompt = render(snap, variant, mode, attached=attached, system_override=system_override, template=template)
+    prompt = render(snap, variant, mode, attached=attached, system_override=system_override,
+                    template=template, segmentation=segmentation)
     request = request_spec(config, prompt, image)
     prepared = dict(prompt, playground_version=VERSION, config=config, request=request, facsimile_policy=facsimile,
                     facsimile_selected=attached, image_transport_sha256=image['transport_sha256'] if image else None,
@@ -54,7 +55,7 @@ def prepare(case, config, *, variant='concepts-v1', mode='concepts_relations',
 
 def plan_experiment(store, cases, configs, *, variants=('concepts-v1',), modes=('concepts_relations',),
                     facsimiles=('off',), repetitions=1, name='KG experiment', evaluation=False,
-                    bypass_cache=False, system_override=None):
+                    bypass_cache=False, system_override=None, structural_chunker=None):
     if not cases or not configs or not variants or not modes or not facsimiles:
         raise ValueError('Experiment matrix must be nonempty')
     if type(repetitions) is not int or not 1 <= repetitions <= 100:
@@ -67,6 +68,10 @@ def plan_experiment(store, cases, configs, *, variants=('concepts-v1',), modes=(
     configs = [normalize_config(c) for c in configs]
     def tasks():
         for case in cases:
+            segmentation = None
+            if structural_chunker is not None:
+                from .structural_units import segment
+                segmentation = segment(case['snapshot'], structural_chunker)
             for config in configs:
                 if config['provider'] == 'fixture' and not case['snapshot']['source'].get('synthetic'):
                     raise ValueError('Fixture provider cannot be used on real corpus pages')
@@ -74,7 +79,8 @@ def plan_experiment(store, cases, configs, *, variants=('concepts-v1',), modes=(
                     for mode in modes:
                         for facsimile in facsimiles:
                             prepared = prepare(case, config, variant=variant, mode=mode,
-                                               facsimile=facsimile, system_override=system_override)
+                                               facsimile=facsimile, system_override=system_override,
+                                               segmentation=segmentation)
                             for rep in range(1, repetitions + 1):
                                 yield case, prepared, rep
     plan = {'case_ids': [c['id'] for c in cases], 'configs': [normalize_config(c) for c in configs],

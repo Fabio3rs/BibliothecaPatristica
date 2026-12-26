@@ -58,7 +58,7 @@ def freeze_template(variant_id, mode, *, system_override=None):
             'schema_hash': digest(schema), 'system_hash': digest(system)}
 
 
-def render(snapshot, variant_id, mode, *, attached=False, system_override=None, template=None):
+def render(snapshot, variant_id, mode, *, attached=False, system_override=None, template=None, segmentation=None):
     frozen = deepcopy(template) if template is not None else freeze_template(variant_id, mode, system_override=system_override)
     if frozen['variant']['id'] != variant_id or frozen['mode'] != mode:
         raise ValueError('Frozen prompt does not match the requested variant/mode')
@@ -67,6 +67,11 @@ def render(snapshot, variant_id, mode, *, attached=False, system_override=None, 
     # Include every current segment and block, but not the redundant generation/raw XML snapshots.
     payload = {k: deepcopy(snapshot[k]) for k in ('source', 'v2')}
     payload['ocr'], ocr_preparation = prepare_model_ocr(snapshot['ocr'])
+    if segmentation is not None:
+        from .structural_units import INSTRUCTIONS
+        payload['ocr']['structure'], ocr_preparation['structure'] = segmentation
+        frozen['system_prompt'] += '\n\n' + INSTRUCTIONS
+        frozen['system_hash'] = digest(frozen['system_prompt'])
     payload['facsimile'] = {'attached': attached, 'available': snapshot['facsimile'].get('available', False),
                             'sha256': snapshot['facsimile'].get('sha256') if attached else None}
     input_preparation = {}
