@@ -9,6 +9,10 @@ import pdfocr.ocr.language_prompt;
 
 namespace pdfocr::ocr {
 
+export struct ClassificationMissing : std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
+
 export struct RegionClassification {
     openai::Json ranges;
     std::string key;
@@ -35,7 +39,7 @@ export RegionClassification cached_classification(const std::filesystem::path &p
     while (true) {
         const int rc = sqlite3_step(q);
         if (rc == SQLITE_DONE) {
-            throw std::runtime_error("Sem classificação compatível com o PNG e o layout");
+            throw ClassificationMissing("Sem classificação compatível com o PNG e o layout");
         }
         if (rc != SQLITE_ROW) {
             throw sqlite3_error(rc, db.get());

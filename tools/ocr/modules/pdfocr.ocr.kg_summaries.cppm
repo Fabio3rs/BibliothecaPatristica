@@ -7,7 +7,7 @@ namespace pdfocr::ocr::kg {
 namespace summaries {
 using J = nlohmann::json;
 using S = std::string;
-class Reader {
+export class Reader {
     sqlite3_db_ptr db;
     void check(int rc) {
         if (rc != SQLITE_OK) {

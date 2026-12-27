@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "anchors", "unresolved"],
+  "properties": {
+    "schema_version": {"type":"string","const":"kg-anchors-v1"},
+    "anchors": {
+      "type": "array", "minItems": 0, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "locator", "text"],
+        "properties": {
+          "id": {"type":"string","pattern":"\\S"},
+          "locator": {"type":"string","pattern":"\\S"},
+          "text": {"type":"string","pattern":"\\S"}
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array", "minItems": 0, "uniqueItems": true,
+      "items": {"type":"string","pattern":"\\S"}
+    }
+  }
+}

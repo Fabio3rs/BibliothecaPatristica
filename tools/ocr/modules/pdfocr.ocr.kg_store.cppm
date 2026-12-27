@@ -143,6 +143,23 @@ export class RunStore {
     }
 
   public:
+    // Inspect a live request without reserving it or modifying the history.
+    std::optional<Json> lookup_execution(const Json &out) {
+        auto s = query(
+            "SELECT id,status,result FROM kg_runs_v1 WHERE cache_key=? "
+            "AND (status='running' OR result IS NOT NULL) ORDER BY id DESC LIMIT 1",
+            {cache_key(out, "")});
+        if (!row(s)) {
+            return std::nullopt;
+        }
+        Json found = {{"run_id", sqlite3_column_int64(s, 0)},
+                      {"status", sqlite3_column_string(s.get(), 1)}};
+        if (found.at("status") != "running") {
+            found["result"] = Json::parse(sqlite3_column_string(s.get(), 2));
+        }
+        return found;
+    }
+
     bool reserve(Json &out, const Str &replay_hash, bool force,
                  std::int64_t resume) {
         const auto key = cache_key(out, replay_hash);

@@ -322,55 +322,79 @@ void cross_references(nlohmann::json &report, ReferenceSources &sources,
         }
     }
 }
-export nlohmann::json
-boundary_report(SummarySources &sources, const std::string &volume,
-                const std::string &key, const std::string &root,
-                std::int64_t run = 0, ReferenceSources *refs = nullptr,
-                const std::string &version = "VulgClementine") {
-    using namespace boundaries;
-    if (!std::regex_match(volume, std::regex("[A-Za-z]+[0-9]+(\\.[0-9]+)?")) ||
-        key.empty() || run < 0) {
-        throw std::invalid_argument("Informe volume, obra e run válidos");
+export struct BoundaryVolume {
+    std::string volume;
+    nlohmann::json works;
+    std::map<int, std::filesystem::path> files;
+    std::map<std::string, int> numbers;
+
+    BoundaryVolume(SummarySources &sources, const std::string &id,
+                   const std::string &root)
+        : volume(id) {
+        using namespace boundaries;
+        if (!std::regex_match(volume,
+                              std::regex("[A-Za-z]+[0-9]+(\\.[0-9]+)?"))) {
+            throw std::invalid_argument("Volume inválido");
+        }
+        works = sources.works(volume);
+        const std::regex pattern(R"(^.*-([0-9]+)\.txt$)");
+        for (const auto &entry :
+             fs::directory_iterator(fs::path(root) / volume / "text")) {
+            const auto name = entry.path().filename().string();
+            std::smatch match;
+            if (std::regex_match(name, match, pattern)) {
+                int n = std::stoi(match[1]);
+                if (n <= 0 || !files.emplace(n, entry.path()).second) {
+                    throw std::invalid_argument("Página duplicada ou inválida");
+                }
+                numbers.emplace(name, n);
+            }
+        }
     }
-    const auto works = sources.works(volume);
+    int physical(const nlohmann::json &path) const {
+        if (!path.is_string()) {
+            return 0;
+        }
+        auto name =
+            std::filesystem::path(path.get<std::string>()).filename().string();
+        return numbers.contains(name) ? numbers.at(name) : 0;
+    }
+    std::string read(int n) const {
+        std::ifstream in(files.at(n), std::ios::binary);
+        if (!in) {
+            throw std::runtime_error("Falha na leitura do OCR");
+        }
+        return std::string(std::istreambuf_iterator<char>(in), {});
+    }
+};
+
+export nlohmann::json boundary_report(
+    SummarySources &sources, const BoundaryVolume &input,
+    const std::string &key, std::int64_t run = 0,
+    ReferenceSources *refs = nullptr,
+    const std::string &version = "VulgClementine",
+    const std::function<void(int, const nlohmann::json &)> &on_page = {}) {
+    using namespace boundaries;
+    const auto &[volume, works, files, numbers] = input;
+    if (key.empty() || run < 0) {
+        throw std::invalid_argument("Informe obra e run válidos");
+    }
     const auto work = std::ranges::find_if(
         works, [&](const J &w) { return w.at("work_key") == key; });
     if (work == works.end()) {
         throw std::invalid_argument("Obra ausente neste volume");
     }
-    std::map<int, fs::path> files;
-    std::map<S, int> numbers;
-    const std::regex pattern(R"(^.*-([0-9]+)\.txt$)");
-    for (const auto &entry :
-         fs::directory_iterator(fs::path(root) / volume / "text")) {
-        const auto name = entry.path().filename().string();
-        std::smatch match;
-        if (std::regex_match(name, match, pattern)) {
-            int n = std::stoi(match[1]);
-            if (n <= 0 || !files.emplace(n, entry.path()).second) {
-                throw std::invalid_argument("Página duplicada ou inválida");
-            }
-            numbers.emplace(name, n);
-        }
-    }
-    auto physical = [&](const J &path) {
-        if (!path.is_string()) {
-            return 0;
-        }
-        auto name = fs::path(path.get<S>()).filename().string();
-        return numbers.contains(name) ? numbers.at(name) : 0;
-    };
-    const int first = physical(work->at("start_file"));
+    const int first = input.physical(work->at("start_file"));
     if (!first) {
         throw std::invalid_argument("Início físico não localizado");
     }
-    int last = physical(work->at("end_file"));
+    int last = input.physical(work->at("end_file"));
     S method = "explicit";
     if (last < first) {
         last = files.rbegin()->first;
         method = "volume_end";
         for (const auto &w : works) {
-            auto next = physical(w.at("start_file"));
+            auto next = input.physical(w.at("start_file"));
             if (next > first && next <= last) {
                 last = next - 1;
                 method = "next_start";
@@ -380,13 +404,7 @@ boundary_report(SummarySources &sources, const std::string &volume,
     Draft draft(work->at("title").get<S>());
     J pages = J::array();
     std::set<std::int64_t> runs;
-    auto read = [&](int n) {
-        std::ifstream in(files.at(n), std::ios::binary);
-        if (!in) {
-            throw std::runtime_error("Falha na leitura do OCR");
-        }
-        return S(std::istreambuf_iterator<char>(in), {});
-    };
+    auto read = [&](int n) { return input.read(n); };
     auto it = files.find(first);
     if (it != files.begin()) {
         --it;
@@ -409,9 +427,16 @@ boundary_report(SummarySources &sources, const std::string &volume,
             runs.insert(summary.at("run").get<std::int64_t>());
         }
         try {
-            draft.page(n, key, summary,
-                       inside ? work_blocks(xml, true) : J::array(), inside,
-                       signals);
+            bool recovered = false;
+            auto blocks =
+                inside ? work_blocks(xml, true, &recovered) : J::array();
+            if (recovered) {
+                signals.push_back("html_verified");
+            }
+            if (inside && on_page) {
+                on_page(n, blocks);
+            }
+            draft.page(n, key, summary, blocks, inside, signals);
         } catch (const std::invalid_argument &err) {
             draft.blockers.push_back(std::format("ocr:{}:{}", n, err.what()));
         }
@@ -463,5 +488,13 @@ boundary_report(SummarySources &sources, const std::string &volume,
         cross_references(report, *refs, version, J::parse(names), read);
     }
     return report;
+}
+export nlohmann::json
+boundary_report(SummarySources &sources, const std::string &volume,
+                const std::string &key, const std::string &root,
+                std::int64_t run = 0, ReferenceSources *refs = nullptr,
+                const std::string &version = "VulgClementine") {
+    return boundary_report(sources, BoundaryVolume(sources, volume, root),
+                           key, run, refs, version);
 }
 } // namespace pdfocr::ocr::kg

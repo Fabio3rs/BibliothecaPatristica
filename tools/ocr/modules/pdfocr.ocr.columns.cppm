@@ -13,6 +13,13 @@ export struct EditorialLine {
     int source_line;
     std::vector<int> source_words;
     std::string text;
+    std::optional<double> alignment = std::nullopt;
+    int candidate_block = 0;
+    std::string candidate_type = {};
+    std::optional<double> candidate_proximity = std::nullopt;
+    bool aligned = false;
+    bool contextual = false;
+    std::optional<std::pair<std::size_t, std::size_t>> reference_span = std::nullopt;
 };
 
 export struct EditorialBlock {
@@ -21,6 +28,13 @@ export struct EditorialBlock {
     Box box;
     std::vector<EditorialLine> lines;
     std::string script = "desconhecido";
+    std::string tipo = "outro";
+    std::string editorial_status = "disabled";
+    bool editorial_continuation = false;
+    bool line_alignment = false;
+    int editorial_source = 0;
+    double text_support = 0;
+    std::optional<double> proximity = std::nullopt;
 };
 
 export struct ColumnLayout {

@@ -24,7 +24,8 @@ export String read_kg_input(const String &path) {
 export int run_single(Json &out, const ProviderConfig &config, const String &db,
                       const String &replay_path, bool force,
                       std::int64_t resume, const ChatDecoder &decode,
-                      decltype(&send_chat) send = send_chat) {
+                      decltype(&send_chat) send = send_chat,
+                      const std::function<void(Json &)> &annotate = {}) {
     const bool replay = out.at("mode") == "replay";
     const auto &request = out.at("request");
     int code = 0;
@@ -52,6 +53,9 @@ export int run_single(Json &out, const ProviderConfig &config, const String &db,
         if (!db.empty()) {
             store.emplace(db, true);
             if (!store->reserve(out, replay_hash, force, resume)) {
+                if (annotate) {
+                    annotate(out.at("result"));
+                }
                 std::println("{}", out.dump());
                 return out.at("result").at("valid").get<bool>() ? 0 : 1;
             }
@@ -78,6 +82,10 @@ export int run_single(Json &out, const ProviderConfig &config, const String &db,
         code = result.at("valid").get<bool>() ? 0 : 1;
         if (store) {
             store->finish(out.at("run_id").get<std::int64_t>(), result);
+        }
+        // Local annotations depend on the current machine, not the provider.
+        if (annotate) {
+            annotate(result);
         }
         out["result"] = std::move(result);
     }

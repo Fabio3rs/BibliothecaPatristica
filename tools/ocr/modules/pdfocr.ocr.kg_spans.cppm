@@ -36,7 +36,7 @@ S prepare(const S &text) {
     return out.append(text, start);
 }
 
-void collect(xmlNode *node, Json &blocks, bool types) {
+void collect(xmlNode *node, Json &blocks, bool types, bool attributes) {
     if (node->type != XML_ELEMENT_NODE && node->type != XML_TEXT_NODE &&
         node->type != XML_CDATA_SECTION_NODE) {
         return;
@@ -54,7 +54,7 @@ void collect(xmlNode *node, Json &blocks, bool types) {
     }
     if (container) {
         for (auto *child = node->children; child; child = child->next) {
-            collect(child, blocks, types);
+            collect(child, blocks, types, attributes);
         }
         return;
     }
@@ -78,6 +78,17 @@ void collect(xmlNode *node, Json &blocks, bool types) {
             blocks.back()["type"] =
                 reinterpret_cast<const char *>(type ? type.get() : node->name);
         }
+        if (attributes && node->type == XML_ELEMENT_NODE) {
+            for (auto key : {"script", "idioma", "lang"}) {
+                std::unique_ptr<xmlChar, decltype(xmlFree)> value(
+                    xmlGetProp(node, reinterpret_cast<const xmlChar *>(key)),
+                    xmlFree);
+                if (value) {
+                    blocks.back()[key] =
+                        reinterpret_cast<const char *>(value.get());
+                }
+            }
+        }
     }
 }
 
@@ -89,24 +100,69 @@ std::size_t number(const Json &item, const char *field) {
     }
     return n.get<std::size_t>();
 }
-} // namespace spans
-
-export nlohmann::json work_blocks(const std::string &xml, bool types = false) {
-    if (!std::in_range<int>(xml.size()) || xml.contains("<!DOCTYPE") ||
-        xml.contains('\0')) {
-        throw std::invalid_argument("XML inválido ou DTD não permitida");
+using Document = std::unique_ptr<xmlDoc, decltype(&xmlFreeDoc)>;
+Document strict(const S &xml) {
+    if (!std::in_range<int>(xml.size())) {
+        throw std::invalid_argument("Página OCR muito grande");
     }
-    std::unique_ptr<xmlDoc, decltype(&xmlFreeDoc)> doc(
-        xmlReadMemory(xml.data(), static_cast<int>(xml.size()), nullptr,
-                      "UTF-8", XML_PARSE_NONET),
-        xmlFreeDoc);
+    return Document(xmlReadMemory(xml.data(), static_cast<int>(xml.size()),
+                                  nullptr, "UTF-8",
+                                  XML_PARSE_NONET | XML_PARSE_NOERROR |
+                                      XML_PARSE_NOWARNING),
+                    xmlFreeDoc);
+}
+Json extract(const Document &doc, bool types, bool attributes) {
     auto *root = doc ? xmlDocGetRootElement(doc.get()) : nullptr;
     if (!root ||
         !xmlStrEqual(root->name, reinterpret_cast<const xmlChar *>("pagina"))) {
         throw std::invalid_argument("Esperado XML OCR com raiz pagina");
     }
     auto blocks = nlohmann::json::array();
-    spans::collect(root, blocks, types);
+    spans::collect(root, blocks, types, attributes);
+    return blocks;
+}
+} // namespace spans
+
+export nlohmann::json work_blocks(const std::string &xml, bool types = false,
+                                  bool *recovered = nullptr,
+                                  bool attributes = false) {
+    using namespace spans;
+    if (recovered) {
+        *recovered = false;
+    }
+    if (xml.contains("<!DOCTYPE") || xml.contains('\0')) {
+        throw std::invalid_argument("XML inválido ou DTD não permitida");
+    }
+    auto doc = strict(xml);
+    if (doc) {
+        return extract(doc, types, attributes);
+    }
+    // Accept literal ampersands only when two independent parses agree.
+    // Never let HTML repair missing closing tags or reinterpret named entities.
+    static const std::regex bare(R"(&(?![a-zA-Z_:][a-zA-Z0-9_.:-]*;|#))");
+    const auto escaped = std::regex_replace(xml, bare, "&amp;");
+    if (escaped == xml) {
+        throw std::invalid_argument("XML OCR inválido");
+    }
+    auto blocks = extract(strict(escaped), true, attributes);
+    Document html(
+        htmlReadMemory(xml.data(), static_cast<int>(xml.size()), nullptr,
+                       "UTF-8",
+                       HTML_PARSE_NONET | HTML_PARSE_NOERROR |
+                           HTML_PARSE_NOWARNING | HTML_PARSE_NOIMPLIED |
+                           HTML_PARSE_NODEFDTD | HTML_PARSE_IGNORE_ENC),
+        xmlFreeDoc);
+    if (blocks != extract(html, true, attributes)) {
+        throw std::invalid_argument("Blocos OCR divergentes entre XML e HTML");
+    }
+    if (!types) {
+        for (auto &block : blocks) {
+            block.erase("type");
+        }
+    }
+    if (recovered) {
+        *recovered = true;
+    }
     return blocks;
 }
 

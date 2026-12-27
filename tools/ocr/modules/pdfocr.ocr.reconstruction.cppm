@@ -45,9 +45,13 @@ export struct ReconstructedPage {
     ColumnLayout geometry;
     std::vector<LineReading> readings;
     std::string image, png_sha256, classification_key, engine_version;
+    bool editorial_greek_fold = false;
     bool needs_review() const {
         return readings.empty() || geometry.multiple_gutters ||
                !geometry.review_lines.empty() ||
+               std::ranges::any_of(geometry.blocks, [](const auto &b) {
+                   return b.editorial_status == "mixed" || b.editorial_status == "unresolved";
+               }) ||
                std::ranges::any_of(
                    readings, [](const auto &r) { return r.status != "ok"; });
     }
@@ -135,6 +139,20 @@ std::string clean(std::string text) {
 }
 } // namespace
 
+export void refresh_scripts(ReconstructedPage &result) {
+    std::vector<ScriptEvidence> evidence(result.geometry.blocks.size());
+    for (const auto &reading : result.readings) {
+        if (reading.status == "ok") {
+            for (const auto &word : reading.words) {
+                evidence[reading.target.block].add(word);
+            }
+        }
+    }
+    for (std::size_t i = 0; i < evidence.size(); ++i) {
+        result.geometry.blocks[i].script = evidence[i].label();
+    }
+}
+
 // The OCR callback makes the same pipeline usable with recorded observations.
 export using RegionReader =
     std::function<std::string(Box, const std::string &, bool, std::string *)>;
@@ -163,6 +181,13 @@ export ReconstructedPage reconstruct_page(PagePlan plan,
                 r.ocr_box = box;
                 r.words.clear();
                 r.status = "empty";
+            }
+            if (too_small_for_ocr(box)) {
+                for (auto &r : rows) {
+                    r.status = "too_small";
+                    r.error = "Recorte menor que três pixels em um dos eixos";
+                }
+                return;
             }
             try {
                 std::string tsv;
@@ -251,17 +276,7 @@ export ReconstructedPage reconstruct_page(PagePlan plan,
             }
         }
     }
-    std::vector<ScriptEvidence> evidence(result.geometry.blocks.size());
-    for (const auto &reading : result.readings) {
-        if (reading.status == "ok") {
-            for (const auto &word : reading.words) {
-                evidence[reading.target.block].add(word);
-            }
-        }
-    }
-    for (std::size_t i = 0; i < evidence.size(); ++i) {
-        result.geometry.blocks[i].script = evidence[i].label();
-    }
+    refresh_scripts(result);
     return result;
 }
 
@@ -276,7 +291,7 @@ export ReconstructedPage reconstruct_page(PagePlan plan, TesseractPage &page) {
 export std::string page_text(const ReconstructedPage &page) {
     std::string text;
     for (const auto &block : page.geometry.blocks) {
-        if (!text.empty()) {
+        if (!text.empty() && !block.editorial_continuation) {
             text += '\n';
         }
         for (const auto &line : block.lines) {

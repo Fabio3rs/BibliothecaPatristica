@@ -106,6 +106,68 @@ export nlohmann::json validate_work(const nlohmann::json &payload,
     return result;
 }
 
+// Shared by the offline planner and the request builder. Hints are scoped to
+// visible sections and never added to the set of citable blocks.
+export struct WorkContent {
+    std::string system, user;
+    nlohmann::json contract;
+};
+
+export WorkContent work_content(const nlohmann::json &manifest,
+                                nlohmann::json blocks,
+                                const std::string &target) {
+    using namespace work;
+    auto system = read_kg_input(
+        "tools/knowledge_graph/prompts/extract_work_v1.system.txt");
+    auto contract = schema();
+    J payload = {{"response_schema", contract}, {"target", target}};
+    if (manifest.contains("reading_context")) {
+        auto context = manifest.at("reading_context");
+        if (context.at("work_key") != manifest.at("work_key") ||
+            !context.at("sections").is_object()) {
+            throw std::invalid_argument("Contexto incompatível com a obra");
+        }
+        J visible = J::object();
+        for (const auto &b : blocks) {
+            const auto section = b.at("section").get<S>();
+            if (visible.contains(section)) {
+                continue;
+            }
+            const auto &hints = context.at("sections").at(section);
+            if (!hints.is_array()) {
+                throw std::invalid_argument("Pistas inválidas");
+            }
+            for (const auto &hint : hints) {
+                const auto quote = hint.at("quote").get<S>();
+                const auto &role = hint.at("role");
+                if ((role != "who" && role != "where" && role != "when") ||
+                    blank(quote) ||
+                    std::ranges::none_of(blocks, [&](const J &src) {
+                        if (src.at("section") != section ||
+                            src.at("id") != hint.at("locator")) {
+                            return false;
+                        }
+                        const auto &text = src.at("text").get_ref<const S &>();
+                        auto at = text.find(quote);
+                        return at != S::npos &&
+                               text.find(quote, at + 1) == S::npos;
+                    })) {
+                    throw std::invalid_argument(
+                        "Pista sem apoio literal único na seção " + section);
+                }
+            }
+            visible[section] = hints;
+        }
+        context["sections"] = std::move(visible);
+        payload["reading_context"] = std::move(context);
+        system +=
+            "\n" +
+            read_kg_input("tools/knowledge_graph/prompts/work_context_v1.txt");
+    }
+    payload["blocks"] = std::move(blocks);
+    return {std::move(system), payload.dump(), std::move(contract)};
+}
+
 export nlohmann::json
 prepare_work(const ProviderConfig &config, const nlohmann::json &manifest,
              const std::function<std::string(std::size_t)> &read_page,
@@ -125,13 +187,8 @@ prepare_work(const ProviderConfig &config, const nlohmann::json &manifest,
         std::erase_if(items,
                       [&](const J &b) { return b.at("section") != target; });
     }
-    const auto system = read_kg_input(
-        "tools/knowledge_graph/prompts/extract_work_v1.system.txt");
-    const auto contract = schema();
-    const J payload = {{"blocks", std::move(blocks)},
-                       {"response_schema", contract},
-                       {"target", target}};
-    const auto user = payload.dump();
+    auto [system, user, contract] =
+        work_content(manifest, std::move(blocks), target);
     auto request = chat_request(config, system, user, contract, "kg_work_v1");
     J meta = {{"kind", "kg-work-v1"},
               {"manifest", manifest},

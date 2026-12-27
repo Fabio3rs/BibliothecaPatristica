@@ -1,0 +1,126 @@
+{
+  "schema_version": "kg-work-index-v1",
+  "entities": [
+    {
+      "id": "P1",
+      "kind": "PERSON",
+      "label": "Auxêncio",
+      "forms": [
+        "Auxentius"
+      ],
+      "evidence_ids": [
+        "X1"
+      ]
+    },
+    {
+      "id": "P2",
+      "kind": "PERSON",
+      "label": "Hilário",
+      "forms": [
+        "Hilarius"
+      ],
+      "evidence_ids": [
+        "X2"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "Q1",
+      "label": "Unicidade divina",
+      "question": "Como se justifica falar de um só Deus ao distinguir o Pai e o Filho?",
+      "scope": "Alcance do argumento sobre a existência de um só Pai.",
+      "source_terms": [
+        "duos deos",
+        "unam deitatem",
+        "unius Dei confessionem"
+      ],
+      "evidence_ids": [
+        "X3",
+        "X4"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "argument_id": "A30",
+      "issue_ids": [
+        "Q1"
+      ],
+      "holder_ids": [
+        "P1"
+      ],
+      "presenter_id": "P1",
+      "presentation": "quotation",
+      "discussed_entity_ids": [],
+      "attribution_evidence_ids": [
+        "X1",
+        "X3"
+      ],
+      "references": [
+        {
+          "reference_id": "R8",
+          "usage": "cites",
+          "evidence_ids": [
+            "X3"
+          ]
+        }
+      ]
+    },
+    {
+      "argument_id": "A31",
+      "issue_ids": [
+        "Q1"
+      ],
+      "holder_ids": [
+        "P2"
+      ],
+      "presenter_id": "P2",
+      "presentation": "direct",
+      "discussed_entity_ids": [],
+      "attribution_evidence_ids": [
+        "X2",
+        "X4"
+      ],
+      "references": []
+    }
+  ],
+  "links": [
+    {
+      "source": "A31",
+      "target": "A30",
+      "predicate": "OBJECTS_TO",
+      "scope": "Hilário questiona o alcance da justificativa baseada em um só Pai.",
+      "grounding": "inferred",
+      "evidence_ids": [
+        "X4",
+        "X3"
+      ]
+    }
+  ],
+  "extra_evidence": [
+    {
+      "id": "X1",
+      "locator": "PL010:p313:b4@263",
+      "quote": "Auxentius episcopus\n    ecclesiæ (c) catholicæ Mediolanensium."
+    },
+    {
+      "id": "X2",
+      "locator": "PL010:p309:b8@0",
+      "quote": "Hilarius conservus vester (a) in\n    Domino æternam salutem."
+    },
+    {
+      "id": "X3",
+      "locator": "PL010:p313:b6@0",
+      "quote": "Duos autem deos\n    numquam prædicavi : nec enim sunt duo patres, ut\n    duo dii dicantur, nec duo filii; sed unus filius ex uno\n    patre, solus a solo, Deus ex Deo, sicut scriptum est :\n    Unus Pater Deus ex quo omnia, et unus Dominus\n    Jesus Christus per quem omnia (I Cor. vIII, 6) : propter\n    quod et unam deitatem prædicamus."
+    },
+    {
+      "id": "X4",
+      "locator": "PL010:p312:b11@0",
+      "quote": "Negat se duos deos prædicare, quia non duo patres sunt. Quis secundum hæc non videt, unius Dei confessionem idcirco tantum Patri propriam esse, quia solus esset ?"
+    }
+  ],
+  "warnings": [
+    "Exemplo construído para o teste. A correspondência entre a crítica e o anexo requer revisão."
+  ]
+}
