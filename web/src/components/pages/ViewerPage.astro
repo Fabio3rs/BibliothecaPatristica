@@ -31,10 +31,12 @@ const viewerDescription = uiLocale === 'en'
 
   <script type="module" define:vars={{ assetBase: baseWithSlash, localeBase, uiStrings, uiLocale }}>
     const { parseOcrDocument, repairLineBreakHyphens } = await import(`${assetBase}scripts/ocr-text.mjs`);
+    const citation = await import(`${assetBase}scripts/viewer-citation.mjs`);
     const viewerRoot = document.getElementById('viewer-root');
     let loadGeneration = 0;
     let rawOcrController = null;
     let viewerKeydownHandler = null;
+    let removeSelectionTools = null;
     const dataCache = window.pdfocrDataCache;
     const localePath = localeBase.endsWith('/') ? localeBase.slice(0, -1) : localeBase;
 
@@ -113,8 +115,6 @@ const viewerDescription = uiLocale === 'en'
       viewerOpenNewTab: isEn ? 'opens in a new tab' : isIt ? 'si apre in una nuova scheda' : isFr ? 's’ouvre dans un nouvel onglet' : 'abre em nova aba',
       viewerPageSummaryDetails: isEn ? 'Page summary' : isIt ? 'Riassunto della pagina' : isFr ? 'Résumé de la page' : 'Resumo da página',
       viewerGlobalSummaryDetails: isEn ? 'Context up to this page' : isIt ? 'Contesto fino a questa pagina' : isFr ? 'Contexte jusqu’à cette page' : 'Contexto da obra até aqui',
-      viewerCopySummary: isEn ? 'Copy summary' : isIt ? 'Copia il riassunto' : isFr ? 'Copier le résumé' : 'Copiar resumo',
-      viewerCiteSummary: isEn ? 'Copy summary with citation' : isIt ? 'Copia il riassunto con citazione' : isFr ? 'Copier le résumé avec la citation' : 'Copiar resumo com citação',
       viewerReportTranscription: isEn ? 'Report a transcription/page error' : isIt ? 'Segnala un errore di trascrizione/pagina' : isFr ? 'Signaler une erreur de transcription/page' : 'Reportar erro de transcrição/página',
       viewerEditorialNote: isEn ? 'Editorial note' : isIt ? 'Nota editoriale' : isFr ? 'Note éditoriale' : 'Nota editorial',
       viewerContinueReading: isEn ? 'Continue reading' : isIt ? 'Continua la lettura' : isFr ? 'Continuer la lecture' : 'Continuar lendo',
@@ -132,18 +132,6 @@ const viewerDescription = uiLocale === 'en'
         : (doc, title, page) => `${doc}${title ? ' — ' + title : ''} · pág. ${page}`,
       viewerError: isEn ? (msg) => `Error loading viewer: ${msg}` : isIt ? (msg) => `Errore nel caricamento del visualizzatore: ${msg}` : isFr ? (msg) => `Erreur lors du chargement du lecteur : ${msg}` : (msg) => `Erro ao carregar viewer: ${msg}`,
       viewerVolumeLabel: (id, title) => `${isEn ? 'Volume' : 'Volume'} ${id}${title ? ' — ' + title : ''}`,
-      viewerCitationVolumePage: isEn
-        ? (volume, page) => `Volume ${volume}, p. ${page}`
-        : isIt
-          ? (volume, page) => `Volume ${volume}, p. ${page}`
-          : (volume, page) => `Volume ${volume}, p. ${page}`,
-      viewerCitationAccessed: isEn
-        ? (date) => `Accessed ${date}`
-        : isIt
-          ? (date) => `Consultato il ${date}`
-          : isFr
-            ? (date) => `Consulté le ${date}`
-          : (date) => `Acesso em ${date}`,
     };
 
     function normalizeWhitespace(value) {
@@ -163,37 +151,12 @@ const viewerDescription = uiLocale === 'en'
         .sort((a, b) => b.length - a.length)[0] || '';
     }
 
-    function isUsefulLocator(value) {
-      const text = normalizeWhitespace(value);
-      return !!text && !/^\d+$/.test(text);
-    }
-
     function formatAccessDate(date = new Date()) {
       return new Intl.DateTimeFormat(localeTag, {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
       }).format(date);
-    }
-
-    function joinSentence(parts) {
-      return parts
-        .map((part) => normalizeWhitespace(part))
-        .filter(Boolean)
-        .map((part) => part.endsWith('.') ? part : `${part}.`)
-        .join(' ');
-    }
-
-    function buildCitationSubject(meta) {
-      return [meta.work, meta.locator].filter(Boolean).join('. ');
-    }
-
-    function buildCitationAuthor(meta) {
-      return normalizeWhitespace(meta.author || meta.source);
-    }
-
-    function buildCitationCorporateAuthor(meta) {
-      return normalizeWhitespace(meta.source || meta.author);
     }
 
     function buildViewerIssueUrl({ page, volume, volumeAuthor, volumeWork }) {
@@ -216,11 +179,6 @@ const viewerDescription = uiLocale === 'en'
       return `https://github.com/Fabio3rs/BibliothecaPatristica/issues/new?${params.toString()}`;
     }
 
-    function buildShortReference({ page, volume, volumeAuthor, volumeWork }) {
-      const descriptor = pickBestDescriptor(page.title, page.work, volumeWork, page.author, volumeAuthor, volume.title);
-      return `${volume.id} p. ${page.page}${descriptor ? ` — ${descriptor}` : ''}`;
-    }
-
     function buildViewerDocumentTitle({ page, volume, volumeAuthor, volumeWork }) {
       const primary = pickBestDescriptor(page.author, volumeAuthor);
       const secondary = pickBestDescriptor(page.work, page.title, volumeWork, volume.title);
@@ -229,76 +187,159 @@ const viewerDescription = uiLocale === 'en'
       return `${baseLabel} · ${s.viewerPage(page.page)} | Bibliotheca Patristica`;
     }
 
-    function buildCitationMetadata({ page, volume, volumeAuthor, volumeWork, summaryGlobal }) {
-      const excerpt = normalizeWhitespace(page.excerpt || localizedPageSummary(page) || summaryGlobal || page.summary_global || '');
-      const author = pickBestDescriptor(page.author, volumeAuthor);
-      const work = pickBestDescriptor(page.work, volumeWork);
-      const locator = isUsefulLocator(page.title) ? normalizeWhitespace(page.title) : '';
-      const source = normalizeWhitespace(s.viewerCitationSource || 'Bibliotheca Patristica Digital');
-      const volumePage = s.viewerCitationVolumePage(volume.id, page.page);
-      return {
-        excerpt,
-        author,
-        work,
-        locator,
-        source,
+    function getStoredCitationStyle() {
+      try {
+        const stored = localStorage.getItem('viewerCitationStyle');
+        if (citation.CITATION_STYLES.includes(stored)) return stored;
+      } catch (_) {}
+      return 'short';
+    }
+
+    function persistCitationStyle(style) {
+      try {
+        localStorage.setItem('viewerCitationStyle', style);
+      } catch (_) {}
+    }
+
+    // Autor e obra vêm só da própria página: os do volume atribuiriam a um
+    // autor textos de outro nos tomos coletivos.
+    function buildReference(style, { page, volume, printed }) {
+      return citation.formatReference(style, {
         volumeId: volume.id,
-        volumePage,
-        url: window.location.href,
+        pdfPage: page.page,
+        printed,
+        author: page.author,
+        work: page.work,
+        url: citation.canonicalPageUrl(window.location.href, volume.id, page.page),
         accessDate: formatAccessDate(),
+        strings: {
+          pdfPage: s.viewerCitationPdfPage,
+          source: s.viewerCitationSource,
+          availableAt: s.viewerCitationAvailableAt,
+          accessedOn: s.viewerCitationAccessedOn,
+        },
+      });
+    }
+
+    function printedNote(printed) {
+      if (!printed) return s.viewerPrintedMissing;
+      return printed.inferred ? s.viewerPrintedInferred : '';
+    }
+
+    /** Barra flutuante que cita o trecho selecionado no texto da página. */
+    function installSelectionTools(root, ocrData, { page, volume, printed, getStyle }) {
+      removeSelectionTools?.();
+      const bar = document.createElement('div');
+      bar.className = 'viewer-selection-tools';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', s.viewerSelectionTools);
+      bar.hidden = true;
+      const label = document.createElement('strong');
+      const quoteBtn = document.createElement('button');
+      quoteBtn.type = 'button';
+      quoteBtn.className = 'button';
+      const refBtn = document.createElement('button');
+      refBtn.type = 'button';
+      refBtn.className = 'button secondary';
+      const note = document.createElement('p');
+      const status = document.createElement('span');
+      status.className = 'sr-only';
+      status.dataset.role = 'viewer-copy-status';
+      status.setAttribute('role', 'status');
+      bar.append(label, quoteBtn, refBtn, note, status);
+      root.after(bar);
+
+      let current = null;
+      let timer = 0;
+
+      function hide() {
+        bar.hidden = true;
+        current = null;
+      }
+
+      function update() {
+        const picked = citation.readSelection(document.getSelection(), root);
+        if (!picked) {
+          hide();
+          return;
+        }
+        const sides = picked.blocks.map((index) => citation.blockSide(ocrData.blocos[index]?.bbox, ocrData.width));
+        current = { text: picked.text, printed: citation.narrowToSides(printed, sides) };
+        label.textContent = buildReference('short', { page, volume, printed: current.printed });
+        quoteBtn.textContent = s.viewerSelectionCopyQuote;
+        refBtn.textContent = s.viewerSelectionCopyReference;
+        note.textContent = printedNote(current.printed);
+        note.hidden = !note.textContent;
+        bar.hidden = false;
+        // Em telas de toque a barra fica fixa embaixo, longe do menu do sistema.
+        if (window.matchMedia('(pointer: coarse), (max-width: 720px)').matches) {
+          bar.style.removeProperty('top');
+          bar.style.removeProperty('left');
+          return;
+        }
+        const { top, bottom, left } = picked.rect;
+        const stickyHeight = viewerRoot.classList.contains('viewer-reading-mode') ? 136 : 72;
+        // Fora da área visível a barra taparia o cabeçalho; ela volta ao rolar.
+        if (bottom < stickyHeight || top > window.innerHeight) {
+          bar.hidden = true;
+          return;
+        }
+        const { width, height } = bar.getBoundingClientRect();
+        const above = top - height - 8;
+        const wanted = above > stickyHeight ? above : bottom + 8;
+        bar.style.top = `${Math.max(8, Math.min(wanted, window.innerHeight - height - 8))}px`;
+        bar.style.left = `${Math.max(8, Math.min(left, window.innerWidth - width - 8))}px`;
+      }
+
+      function schedule() {
+        clearTimeout(timer);
+        timer = setTimeout(update, 150);
+      }
+
+      function onKeydown(event) {
+        if (event.key === 'Escape' && !bar.hidden) {
+          document.getSelection()?.removeAllRanges();
+          hide();
+        }
+      }
+
+      // Clicar na barra não pode desfazer a seleção.
+      bar.addEventListener('pointerdown', (event) => event.preventDefault());
+      bar.addEventListener('mousedown', (event) => event.preventDefault());
+      quoteBtn.addEventListener('click', () => {
+        const picked = current;
+        if (!picked) return;
+        void writeClipboardWithFeedback(quoteBtn, () => {
+          const style = getStyle();
+          return citation.formatQuote(picked.text, buildReference(style, { page, volume, printed: picked.printed }), style);
+        }, s.viewerSelectionCopyQuote);
+      });
+      refBtn.addEventListener('click', () => {
+        const picked = current;
+        if (!picked) return;
+        void writeClipboardWithFeedback(
+          refBtn,
+          () => buildReference(getStyle(), { page, volume, printed: picked.printed }),
+          s.viewerSelectionCopyReference,
+        );
+      });
+      document.addEventListener('selectionchange', schedule);
+      document.addEventListener('keydown', onKeydown);
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      removeSelectionTools = () => {
+        clearTimeout(timer);
+        document.removeEventListener('selectionchange', schedule);
+        document.removeEventListener('keydown', onKeydown);
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+        bar.remove();
+        removeSelectionTools = null;
       };
     }
 
-    function formatCitation(style, meta) {
-      const author = buildCitationAuthor(meta);
-      const corporateAuthor = buildCitationCorporateAuthor(meta);
-      const subject = buildCitationSubject(meta) || meta.work || s.viewerVolumeLabel(meta.volumeId || '', '');
-      const locator = meta.locator ? `${s.viewerCitationLocatorLabel} ${meta.locator}` : '';
-      const volumePage = meta.volumePage;
-      if (style === 'apa') {
-        const authorPart = author || corporateAuthor;
-        const workPart = subject || meta.source;
-        const parenthetical = [locator, volumePage].filter(Boolean).join(', ');
-        const sourcePart = meta.author ? meta.source : '';
-        return joinSentence([
-          authorPart,
-          '(n.d.)',
-          `${workPart}${parenthetical ? ` (${parenthetical})` : ''}`,
-          sourcePart,
-          meta.url,
-        ]);
-      }
-      if (style === 'chicago') {
-        return joinSentence([
-          author || corporateAuthor,
-          subject,
-          locator,
-          volumePage,
-          s.viewerCitationAccessed(meta.accessDate),
-          meta.url,
-        ]);
-      }
-      if (style === 'abnt') {
-        return joinSentence([
-          (author || corporateAuthor).toLocaleUpperCase(localeTag),
-          subject,
-          volumePage,
-          `${s.viewerCitationAvailableAt}: ${meta.url}`,
-          `${s.viewerCitationAccessedOn}: ${meta.accessDate}`,
-        ]);
-      }
-      return joinSentence([
-        author || corporateAuthor,
-        subject,
-        locator,
-        volumePage,
-        `${s.viewerCitationAvailableAt}: ${meta.url}`,
-        `${s.viewerCitationAccessedOn}: ${meta.accessDate}`,
-      ]);
-    }
-
     async function writeClipboardWithFeedback(button, buildText, idleLabel) {
-      const status = button.closest('.viewer-action-bar')?.querySelector('[data-role="viewer-copy-status"]');
+      const status = button.closest('.viewer-action-bar, .viewer-selection-tools')?.querySelector('[data-role="viewer-copy-status"]');
       try {
         const text = buildText();
         if (!text) return;
@@ -727,12 +768,13 @@ const viewerDescription = uiLocale === 'en'
         wrap.appendChild(legend);
       }
 
-      ocrData.blocos.forEach((bloco) => {
+      ocrData.blocos.forEach((bloco, index) => {
         const el = document.createElement('div');
         const tipoNorm = (bloco.tipo || 'outro').toLowerCase().replace(/[^a-z0-9]/g, '_');
         const scriptNorm = (bloco.script || '').toLowerCase().replace(/[^a-z0-9]/g, '_');
         el.className = `ocr-block type-${tipoNorm} script-${scriptNorm}`;
         el.setAttribute('data-block-type', tipoNorm);
+        el.dataset.ocrBlock = String(index);
 
         // No modo Leitura contínua, os rótulos técnicos (CABEÇALHO, Texto, RODAPÉ) ficam ocultos
         const isLatin = ['latino', 'latin', 'desconhecido'].includes((bloco.script || '').toLowerCase());
@@ -772,6 +814,7 @@ const viewerDescription = uiLocale === 'en'
 
         const text = document.createElement('div');
         text.className = 'ocr-block-text';
+        text.dataset.ocrText = '';
         applyScriptLanguage(text, bloco.script);
 
         let copyText = '';
@@ -838,6 +881,8 @@ const viewerDescription = uiLocale === 'en'
         const tipoNorm = bloco.tipo.toLowerCase().replace(/[^a-z0-9]/g, '_');
         const scriptNorm = (bloco.script || '').toLowerCase().replace(/[^a-z0-9]/g, '_');
         el.className = `ocr-block type-${tipoNorm} script-${scriptNorm}`;
+        el.dataset.blockType = tipoNorm;
+        el.dataset.ocrBlock = String(idx);
         el.style.position = 'absolute';
         el.style.left = (x1 / width * 100) + '%';
         el.style.top = (y1 / height * 100) + '%';
@@ -850,6 +895,7 @@ const viewerDescription = uiLocale === 'en'
         el.style.zIndex = String(idx);
         const repairedText = repairLineBreakHyphens(bloco.text);
         const text = document.createElement('span');
+        text.dataset.ocrText = '';
         text.textContent = repairedText;
         applyScriptLanguage(text, bloco.script);
         text.style.wordBreak = 'break-word';
@@ -866,6 +912,7 @@ const viewerDescription = uiLocale === 'en'
         document.removeEventListener('keydown', viewerKeydownHandler);
         viewerKeydownHandler = null;
       }
+      removeSelectionTools?.();
       try {
         const generation = ++loadGeneration;
         if (rawOcrController) rawOcrController.abort();
@@ -886,6 +933,11 @@ const viewerDescription = uiLocale === 'en'
           ? Math.min(Math.max(requestedPage, volume.page_first || 1), volume.page_last || requestedPage)
           : (volume.page_first || 1);
 
+        const printedMapPromise = optionalData(
+          getJSON(`${assetBase}printed-pages/v1/${encodeURIComponent(volume.id)}.json.gz`),
+          null,
+          'numeração impressa',
+        );
         const metaPromise = getJSON(`${assetBase}${volume.meta_url.replace(/^\//, '')}`);
         let blockData = null;
         let page = null;
@@ -937,6 +989,7 @@ const viewerDescription = uiLocale === 'en'
             ? optionalData(getJSON(`${assetBase}${snapshotFile.replace(/^\//, '')}`), { snapshots: [] }, 'snapshots')
             : Promise.resolve({ snapshots: [] }),
         ]);
+        const printed = citation.printedPage(await printedMapPromise, page.page);
         const segments = Array.isArray(segmentData?.segments) ? segmentData.segments : [];
         const snapshots = Array.isArray(snapshotData?.snapshots) ? snapshotData.snapshots : [];
         const entityItems = Array.isArray(entities?.items) ? entities.items : [];
@@ -990,6 +1043,11 @@ const viewerDescription = uiLocale === 'en'
             .viewer-header-nav input[type="number"] { width: 4.5rem; padding: 0.35rem 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-s); background: var(--color-surface); color: var(--color-ink); font-size: 0.9rem; text-align: center; }
             .viewer-header-nav input[type="number"]:focus { outline: 2px solid var(--color-accent); outline-offset: 2px; }
             .viewer-header-nav .button { padding: 0.35rem 0.65rem; font-size: 0.85rem; }
+            .viewer-selection-tools { position: fixed; z-index: 1050; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); max-width: min(30rem, calc(100vw - 16px)); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-m); background: var(--color-surface); box-shadow: var(--shadow-soft); font-size: 0.85rem; }
+            .viewer-selection-tools[hidden] { display: none; }
+            .viewer-selection-tools .button { font-size: 0.8rem; }
+            .viewer-selection-tools p { flex-basis: 100%; margin: 0; color: var(--color-muted); font-size: 0.78rem; }
+            @media (pointer: coarse), (max-width: 720px) { .viewer-selection-tools { left: 8px; right: 8px; bottom: 5rem; max-width: none; } }
             .viewer-action-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
             @media (max-width: 720px) {
               .viewer-header-nav .button { padding: 0.3rem 0.5rem; font-size: 0.8rem; }
@@ -1578,15 +1636,17 @@ const viewerDescription = uiLocale === 'en'
         const badgePage = document.createElement('span');
         badgePage.className = 'identity-badge identity-badge-split';
         const digitalPrefix = isEn ? 'Digital' : isIt ? 'Digitale' : isFr ? 'Numérique' : 'Digital';
-        const editorialPrefix = isEn ? 'Edição' : isIt ? 'Edizione' : isFr ? 'Édition' : 'Edição';
-        const editorialLabel = page.label || page.page_label || pageNumber;
         const digitalPart = document.createElement('span');
         digitalPart.className = 'badge-part-digital';
         digitalPart.textContent = `${digitalPrefix}: ${pageNumber}/${lastPage}`;
-        const editorialPart = document.createElement('span');
-        editorialPart.className = 'badge-part-editorial';
-        editorialPart.textContent = `${editorialPrefix}: ${editorialLabel}`;
-        badgePage.append(digitalPart, editorialPart);
+        badgePage.append(digitalPart);
+        if (printed) {
+          const editorialPart = document.createElement('span');
+          editorialPart.className = 'badge-part-editorial';
+          editorialPart.textContent = `${s.viewerPrintedEdition}: ${citation.formatLocator(printed, page.page, '')}`;
+          if (printed.inferred) editorialPart.title = s.viewerPrintedInferred;
+          badgePage.append(editorialPart);
+        }
         identityMetaWrap.appendChild(badgePage);
 
         const seoLink = document.createElement('a');
@@ -1762,11 +1822,6 @@ const viewerDescription = uiLocale === 'en'
 
         const actionBar = document.createElement('div');
         actionBar.className = 'viewer-action-bar';
-        const copyExcerptBtn = document.createElement('button');
-        copyExcerptBtn.type = 'button';
-        copyExcerptBtn.className = 'button secondary';
-        copyExcerptBtn.style.fontSize = '0.8rem';
-        copyExcerptBtn.textContent = viewerMode === 'reading' ? s.viewerCopySummary : s.viewerCopyExcerpt;
         const copyRefBtn = document.createElement('button');
         copyRefBtn.type = 'button';
         copyRefBtn.className = 'button secondary';
@@ -1781,6 +1836,7 @@ const viewerDescription = uiLocale === 'en'
         citationStyleSelect.className = 'viewer-citation-select';
         citationStyleSelect.setAttribute('aria-label', s.viewerCitationStyleLabel);
         [
+          ['short', s.viewerCitationStyleShort],
           ['abnt', s.viewerCitationStyleAbnt],
           ['apa', s.viewerCitationStyleApa],
           ['chicago', s.viewerCitationStyleChicago],
@@ -1790,12 +1846,14 @@ const viewerDescription = uiLocale === 'en'
           option.textContent = label;
           citationStyleSelect.appendChild(option);
         });
+        citationStyleSelect.value = getStoredCitationStyle();
+        citationStyleSelect.addEventListener('change', () => persistCitationStyle(citationStyleSelect.value));
         citationStyleLabel.appendChild(citationStyleSelect);
-        const citeExcerptBtn = document.createElement('button');
-        citeExcerptBtn.type = 'button';
-        citeExcerptBtn.className = 'button secondary';
-        citeExcerptBtn.style.fontSize = '0.8rem';
-        citeExcerptBtn.textContent = viewerMode === 'reading' ? s.viewerCiteSummary : s.viewerCitationAction;
+        const copySummaryBtn = document.createElement('button');
+        copySummaryBtn.type = 'button';
+        copySummaryBtn.className = 'button secondary';
+        copySummaryBtn.style.fontSize = '0.8rem';
+        copySummaryBtn.textContent = s.viewerCopyAutoSummary;
         const reportBtn = document.createElement('a');
         reportBtn.className = 'button secondary';
         reportBtn.style.fontSize = '0.8rem';
@@ -1803,10 +1861,9 @@ const viewerDescription = uiLocale === 'en'
         reportBtn.rel = 'noreferrer';
         reportBtn.textContent = viewerMode === 'reading' ? s.viewerReportTranscription : s.viewerReportIssue;
         reportBtn.setAttribute('aria-label', `${reportBtn.textContent} (${s.viewerOpenNewTab})`);
-        actionBar.appendChild(copyExcerptBtn);
         actionBar.appendChild(copyRefBtn);
         actionBar.appendChild(citationStyleLabel);
-        actionBar.appendChild(citeExcerptBtn);
+        actionBar.appendChild(copySummaryBtn);
         actionBar.appendChild(reportBtn);
         const copyStatus = document.createElement('span');
         copyStatus.className = 'sr-only';
@@ -1937,29 +1994,22 @@ const viewerDescription = uiLocale === 'en'
         header.appendChild(navGroup);
 
         reportBtn.href = buildViewerIssueUrl({ page, volume, volumeAuthor, volumeWork });
-        copyExcerptBtn.addEventListener('click', async () => {
-          await writeClipboardWithFeedback(
-            copyExcerptBtn,
-            () => normalizeWhitespace(page.excerpt || localizedPageSummary(page) || summaryGlobal || ''),
-            viewerMode === 'reading' ? s.viewerCopySummary : s.viewerCopyExcerpt,
-          );
-        });
         copyRefBtn.addEventListener('click', async () => {
           await writeClipboardWithFeedback(
             copyRefBtn,
-            () => buildShortReference({ page, volume, volumeAuthor, volumeWork }),
+            () => buildReference(citationStyleSelect.value, { page, volume, printed }),
             s.viewerCopyReference,
           );
         });
-        citeExcerptBtn.addEventListener('click', async () => {
+        copySummaryBtn.addEventListener('click', async () => {
           await writeClipboardWithFeedback(
-            citeExcerptBtn,
+            copySummaryBtn,
             () => {
-              const meta = buildCitationMetadata({ page, volume, volumeAuthor, volumeWork, summaryGlobal });
-              const reference = formatCitation(citationStyleSelect.value, meta);
-              return meta.excerpt ? `${meta.excerpt}\n\n${reference}` : reference;
+              const summary = normalizeWhitespace(localizedPageSummary(page) || summaryGlobal);
+              const reference = buildReference('short', { page, volume, printed });
+              return summary && `${s.viewerAutoSummaryPrefix.replace('{reference}', reference)}\n\n${summary}`;
             },
-            viewerMode === 'reading' ? s.viewerCiteSummary : s.viewerCitationAction,
+            s.viewerCopyAutoSummary,
           );
         });
 
@@ -2484,6 +2534,12 @@ const viewerDescription = uiLocale === 'en'
                   bodyWrap.insertBefore(toggleWrap, pre);
                   bodyWrap.appendChild(structContainer);
                   bodyWrap.appendChild(visualContainer);
+                  installSelectionTools(bodyWrap, ocrData, {
+                    page,
+                    volume,
+                    printed,
+                    getStyle: () => citationStyleSelect.value,
+                  });
                   const savedOcrMode = getStoredOcrMode();
                   if (savedOcrMode === 'plain') showPlain();
                   else if (savedOcrMode === 'visual') showVisual();
