@@ -4,6 +4,8 @@ import std;
 import argparse;
 import openai;
 import pdfocr.ocr.volume;
+import pdfocr.ocr.osd;
+import pdfocr.ocr.volume_retry;
 import pdfocr.ocr.page;
 import pdfocr.ocr.region_store;
 
@@ -19,6 +21,10 @@ struct Options {
     argparse::option<fs::path> out{.value = ".work/ocr-blocos", .help = "Raiz dos resultados"};
     argparse::option<int> first{.value = 0, .help = "Primeira página inclusiva"};
     argparse::option<int> last{.value = std::numeric_limits<int>::max(), .help = "Última página inclusiva"};
+    argparse::flag reclassify{.help = "Reavaliar perfis de baixa confiança em saída separada"};
+    argparse::option<fs::path> rescan_osd{.value = "", .help = "Diretório com osd.traineddata para revisar grupos após --reclassify"};
+    argparse::flag editorial_split{.help = "Separar cabeçalho latino e corpo siríaco (inclui --reclassify)"};
+    argparse::option<fs::path> versions{.value = "data/ocr_versions.db", .help = "Histórico para --reclassify (somente leitura)"};
     argparse::flag execute{.help = "Executar Tesseract regional, sem rede"};
     argparse::option<std::string> fallback{.value = "off", .help = "off, script, osd ou osd-migne"};
 };
@@ -34,11 +40,14 @@ int main(int argc, char **argv) try {
     auto images = volume::discover(root / "images", ".png");
     auto texts = fs::is_directory(root / "text") ? volume::discover(root / "text", ".txt") : volume::Files{};
     volume::Models models;
+    std::optional<osd::Engine> detector;
+    if (!(*opts.rescan_osd).empty()) {
+        detector.emplace(*opts.rescan_osd, 10);
+    }
     int count = 0, errors = 0;
-    for (const auto &[number, paths] : images) {
-        if (number < *opts.first || number > *opts.last) {
-            continue;
-        }
+    const auto selected = std::ranges::subrange(images.lower_bound(*opts.first),
+                                                images.upper_bound(*opts.last));
+    for (const auto &[number, paths] : selected) {
         ++count;
         Json row{{"volume", name}, {"page", number}};
         try {
@@ -50,8 +59,20 @@ int main(int argc, char **argv) try {
             const auto source = volume::select_file(texts[number], name, number);
             const auto output = *opts.execute ? *opts.out / name / image.stem() : fs::path{};
             auto input = prepare_page(image, *opts.db, {}, true, volume::uses_osd(policy));
-            row.update(volume::process(std::move(input), source,
-                                       source.empty() && !texts[number].empty(), models, output, policy));
+            const bool ambiguous = source.empty() && !texts[number].empty();
+            if (detector || *opts.reclassify || *opts.editorial_split) {
+                auto base = volume::process(input, source, ambiguous, models, output, policy);
+                auto draft = volume::reclassify(input, source, models, output, *opts.versions, std::move(base));
+                if (detector) {
+                    draft = volume::rescan(input, source, *detector, output, std::move(draft));
+                }
+                if (*opts.editorial_split) {
+                    draft = volume::editorial_split(input, source, models, output, std::move(draft));
+                }
+                row.update(draft);
+            } else {
+                row.update(volume::process(std::move(input), source, ambiguous, models, output, policy));
+            }
         } catch (const LayoutMissing &) {
             row["status"] = "missing_layout";
         } catch (const ClassificationMissing &) {

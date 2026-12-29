@@ -114,11 +114,64 @@ o lote registra erro. Use outro `OUT` para uma execução independente.
 - `page.json` guarda texto, palavras, vínculos, geometria, perfis, falhas e
   proveniência. O TSV é interno. Nenhum desses dados é enviado pela rede.
 
+### Segunda passagem opcional por grupo
+
+```bash
+dir=$(mktemp -d)
+./tools/ocr/cli/ocr-volume.cpp teste/PO025 --first 35 --last 40 \
+    --fallback osd-migne --reclassify --execute > "$dir/pages.jsonl"
+jq -c '{page,status,base_json,json,xml,reclassification}' "$dir/pages.jsonl"
+```
+
+Sem `--execute`, o comando faz somente a pré-verificação. Com `--reclassify`,
+o gerador obtém o resultado regional original e usa o histórico de
+`--versions data/ocr_versions.db` em modo somente leitura. Se o banco ou
+uma referência útil estiver ausente, tenta OSD. O parâmetro `--fallback`
+continua controlando a primeira passagem. Sem `--reclassify`, o fluxo usual
+permanece inalterado. O adaptador regional do `main2.py` ativa essa opção para PO.
+
+A segunda passagem usa os critérios do [experimento regional](../../docs/ocr/RECLASSIFICACAO_REGIONAL.md).
+A decisão `accept` exige confiança final de pelo menos 70 e apoio de trigramas
+de pelo menos 50% no bloco editorial. Essa decisão tem prioridade.
+
+Para `syr`, a decisão auxiliar `accept_script` aplica a política B quando a
+referência ICU indica siríaco e a escrita predominante original diverge.
+Exige confiança de pelo menos 50, ganho de 15 pontos, pelo menos 90% das
+letras em siríaco, aumento estrito do apoio textual, cobertura geométrica
+de pelo menos 80% e preservação de ao menos 75% do número de letras.
+A página continua em `review` mesmo que nenhum outro grupo esteja pendente.
+
+Ambas as decisões exigem redistribuição completa das palavras nas linhas
+originais. Sugestões baseadas somente no OSD, evidência insuficiente ou
+distribuição ambígua conservam a leitura original. A versão 3 da segunda
+passagem cria outra variante do cache e reaproveita a base compatível.
+
+O campo `base_json` identifica o resultado inicial. Os campos `json` e
+`xml` apontam para a variante em `reclassified/<hash>/`. O hash considera
+a página original, os modelos, os critérios e a referência do histórico.
+O campo `profiles` indica os perfis planejados na primeira passagem e
+`reclassification.line_profiles` conta as linhas por perfil final.
+No JSON detalhado, `reclassification.groups` registra textos, confiança,
+origem e decisões `accept`, `accept_script`, `review` ou `keep` dos grupos triados.
+O resumo inclui `accepted`, `review`, `kept`, `tested` e `errors`. O total
+`accepted` já inclui o subconjunto `accepted_script`.
+A decisão `review` conserva o texto inicial. Os tipos editoriais e a escrita
+são recalculados após as trocas. Os arquivos em `text/` permanecem intactos.
+
 ### Integração com main2.py
 
 Nos volumes `PO` seguidos de dígitos, a verificação, o reprocessamento
 comparativo e `--tesseract-cache-only` chamam `ocr-volume.cpp` com
-`--first N --last N --fallback osd-migne --execute`. É um comando local.
+`--first N --last N --fallback osd-migne --reclassify --rescan-osd DIR --editorial-split --execute`.
+O adaptador identifica o rascunho como `regional-xml-v3`. Se a média de confiança
+por palavra cair na divisão editorial, usa o XML da revisão OSD imediatamente
+anterior. Em caso de empate mantém a divisão editorial. O log mostra ambas
+as médias e a origem escolhida. O campo `tesseract_source` registra esse JSON.
+O diretório padrão é `.work/benchmark-osd/models/real`. Sem o modelo local
+padrão, o adaptador avisa e usa apenas a reclassificação (`regional-xml-v2`).
+Defina `PDFOCR_REGIONAL_OSD` com o diretório contendo `osd.traineddata`
+para exigir o modelo. Um caminho explícito inválido causa erro. A decisão e as
+métricas ficam no JSON de auditoria, fora do XML enviado ao modelo.
 O gerador confere os insumos antes de reutilizar o cache, inclusive a
 transcrição anterior. Use `PDFOCR_REGIONAL_DB` e `PDFOCR_REGIONAL_OUT` para
 mudar os padrões `pdfocr-idiomas.sqlite3` e `.work/ocr-blocos`. Caminhos
@@ -434,3 +487,131 @@ ORDER BY b.first_line;
 Regiões com `und` ficam como `uncertain`. Falhas do Tesseract ficam como
 `error` e causam saída 1 mesmo quando a transação foi gravada. Verifique
 também `empty` antes de considerar o texto completo.
+
+### Benchmark offline da reclassificação
+
+Execute da raiz com o manifesto de uma execução de `ocr-volume.cpp --reclassify --execute`.
+Preserve os caminhos dos JSON originais, das variantes e dos PNG. Escolha um destino novo.
+
+```bash
+./tools/ocr/cli/ocr-reclassify-benchmark.cpp "$OUT/pages.jsonl" \
+    --versions data/ocr_versions.db --out .work/benchmark-reclassify-novo
+```
+
+O comando consulta o histórico somente para leitura, sem OCR ou inferência.
+O resumo sai em stdout e em `summary.json` ao concluir. Uma execução interrompida pode deixar
+arquivos parciais. O manifesto aceita uma linha por volume e página. Falta de layout entra na contagem,
+e erros de página, hashes divergentes das referências necessárias e duplicatas interrompem a execução.
+
+- `candidates.jsonl` registra os pares testados, a decisão original, as políticas elegíveis,
+  a caixa em pixels do PNG original e os blocos históricos correspondentes.
+  O identificador combina volume, página e ordem do teste dentro da página.
+- `policies.tsv` agrega decisões e simulações por perfil. As políticas cumulativas consideram
+  grupos em revisão ou aceitos por escrita com referência ICU e sem falha conhecida de atribuição de linhas.
+  A exige escrita original divergente, pelo menos 90% das letras na escrita esperada,
+  ganho de 15 pontos, confiança de 50 e aumento estrito do apoio textual.
+  B exige também cobertura geométrica de 80% e preservação de 75% do número de letras.
+  C acrescenta confiança de 60 e apoio de 20%. D eleva esses mínimos para 65 e 30%.
+  Os grupos ainda precisam passar pela reconstrução antes de qualquer substituição.
+- `similarity.tsv` compara original e candidato com o bloco de referência ICU inteiro.
+  A primeira medida reproduz os trigramas do cache. As demais usam NFKD, case folding e
+  letras em ordem lógica, com espaços apenas para palavras e trigramas espaçados.
+  Sobreposições consideram multiplicidade e usam o recorte como denominador.
+  Levenshtein global usa 1 − distância / comprimento máximo. Smith-Waterman local
+  usa +2, −1 e −2 para acerto, troca e lacuna, dividido por duas vezes a extensão do recorte.
+  LCS usa a extensão do recorte. Os três últimos campos recebem NA se uma sequência estiver
+  vazia ou se o produto dos comprimentos superar oito milhões. Grupos OSD sem referência
+  original ficam fora desta tabela.
+- `confidence-by-model.tsv` e `confidence-by-volume.tsv` usam linhas originais alinhadas,
+  com oito ou mais letras, confiança disponível, escrita predominante compatível e o mesmo
+  hash da referência editorial. Essa seleção favorece boas leituras. PSM 0 e faixa −1
+  indicam agregados. Faixas de confiança têm largura 10, com 100 incluído na última.
+- `consensus.tsv` usa o mesmo volume, página e SHA-256 do PNG. Inclui a referência do cache
+  e as versões OpenAI e Ollama disponíveis. Elimina XML repetido por hash e blocos repetidos
+  pelo texto normalizado. Conta provedores identificados entre os representantes restantes.
+  Versões diferentes podem derivar da mesma leitura. A concordância considera a escrita esperada.
+- Abra `samples/index.html` mantendo os arquivos vizinhos. A seleção determinística usa os
+  menores hashes dos IDs por estrato, até 100 siríacos flexíveis e 50 em cada uma das outras
+  quatro categorias. Confiança alta tem prioridade sobre o estrato flexível.
+  As escolhas ficam em memória. Exporte o JSON antes de recarregar ou fechar.
+  O visualizador funciona offline. O diretório contém textos e imagens do corpus.
+
+Testes locais com `./tools/ocr/tests/retry_benchmark.cpp`, `./tools/ocr/tests/reclassify.cpp`
+e `./tools/ocr/tests/volume_retry.cpp`.
+
+### Diagnóstico de leitura RTL
+
+A [investigação de ordem, alinhamento e modelos](../../docs/ocr/RTL_REGIONAL.md)
+usa `ocr-rtl-benchmark.cpp` e o arquivo `candidates.jsonl` do benchmark de reclassificação.
+A execução padrão consulta o cache. Apenas `--rerun` faz reconhecimento local.
+
+### Divisão editorial opcional no ocr-volume.cpp
+
+A opção `--editorial-split` inclui `--reclassify` e testa a separação de um
+cabeçalho latino sobre corpo siríaco. Use a mesma opção na pré-verificação
+e na execução. Sem `--execute` não há OCR nem publicação de rascunhos.
+
+```bash
+dir=$(mktemp -d)
+./tools/ocr/cli/ocr-volume.cpp teste/PO025 --first 35 --last 54 \
+    --fallback osd-migne --editorial-split --execute > "$dir/pages.jsonl"
+jq -r '.editorial_split.status // .status' "$dir/pages.jsonl" | sort | uniq -c
+jq -c 'select(.editorial_split.status == "split") | {page,xml,editorial_split}' "$dir/pages.jsonl"
+```
+
+O lote `patristicaoriental-blocos.sh` repassa a opção. O adaptador de `main2.py`
+continua usando somente a reclassificação. As variantes editoriais ficam
+em `editorial-split/<hash>/`. A chave inclui a SHA-256 do JSON reclassificado,
+a versão da etapa e os modelos fra, migne e syr. Os caminhos `json` e `xml`
+sempre identificam a saída escolhida quando disponível. `base_json` identifica
+a primeira passagem e `reclassified_json` identifica a entrada da variante.
+
+- `split` publica XML e JSON correspondentes, com estado de página `review`.
+  O resumo registra a linha, o perfil e a pontuação do cabeçalho e se houve
+  troca de corpo. `unchanged` indica separação sem trocar a leitura do título.
+- `insufficient_text` mantém o XML e registra na variante as tentativas sem
+  apoio textual suficiente. O JSON detalhado contém `editorial_split.header.trials`.
+- `no_match`, `missing_reference`, `missing_model` e `no_text` preservam a saída
+  anterior sem duplicá-la. A ausência de layout permanece em `status`.
+- `reclassification.groups` conserva as decisões da segunda passagem.
+  `reclassification.line_profiles` reflete os perfis finais, inclusive após
+  a divisão. Linhas reavaliadas preservam os IDs e as caixas físicas originais.
+  A caixa efetiva do OCR, as palavras e as confianças acompanham a leitura escolhida.
+
+### Piloto de divisão editorial na PO
+
+```bash
+dir=$(mktemp -d)
+./tools/ocr/cli/ocr-volume.cpp teste/PO025 --first 35 --last 54 \
+    --fallback osd-migne --reclassify --execute > "$dir/pages.jsonl"
+./tools/ocr/cli/ocr-editorial-split.cpp "$dir/pages.jsonl" \
+    --out "$dir/drafts" > "$dir/comparison.jsonl"
+jq -c 'select(.status=="split") | [.page,.header.selected,.body.changed]' "$dir/comparison.jsonl"
+./tools/ocr/tests/editorial_split.cpp
+```
+
+O piloto procura um cabeçalho latino sobre texto principal siríaco.
+Usa o XML anterior em `row.reference` após conferir seu SHA-256 com o cache.
+A origem do arquivo pode ser legada. A primeira linha física e ao menos uma
+linha seguinte precisam pertencer ao mesmo bloco e recorte PSM 6.
+O centro vertical tolera até 25 unidades além da caixa do cabeçalho
+na escala de 0 a 1000. A cobertura horizontal mínima é de 60% da linha.
+Fragmentos contíguos de cabeçalho na mesma faixa vertical podem formar
+uma referência. A detecção de escrita ignora marcadores de ilegibilidade.
+
+O Tesseract testa PSM 7 com fra, fra+migne e migne sobre a linha física
+com margens de 0, 2, 4, 8, 12 e 16 pixels. A seleção usa similaridade
+de edição alfanumérica, sem acentos, com confiança como desempate.
+Exige pontuação mínima de 0,75 e ganho de 0,10. Se a leitura original
+atingir 0,85, pode ser mantida ao separar a linha. Pontuação 1 não garante
+igualdade de pontuação gráfica, espaços ou diacríticos.
+
+O corpo é testado separadamente com syr. Exige reconstrução completa,
+escrita dominante siríaca, confiança de pelo menos 50, apoio textual
+por trigramas de 10% ou mais, ganho superior a dois pontos percentuais
+e preservação de pelo menos 75% da extensão em letras.
+O XML usa os textos reconhecidos e as caixas físicas. Só são emitidos XML
+para páginas com divisão, no máximo uma por página. O JSONL registra
+também páginas sem divisão. Os limiares são experimentais e as medidas
+de concordância são usadas na própria seleção. Revisar os resultados
+na imagem antes de adotar essa etapa no fluxo do main2.py.

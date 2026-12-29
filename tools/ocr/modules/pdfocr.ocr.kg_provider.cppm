@@ -16,6 +16,7 @@ export struct ProviderConfig {
     Text provider = "ollama", model, base_url, key_env;
     Text format = "schema", reasoning, tier;
     int max_tokens = 8192, timeout = 180, retries = 0;
+    bool stream = false;
 };
 
 namespace {
@@ -93,9 +94,12 @@ export Json chat_request(const ProviderConfig &c, const Text &system,
     const auto url = endpoint(c);
     Json body = {
         {"model", c.model},
-        {"stream", false},
+        {"stream", c.stream},
         {"messages", Json::array({{{"role", "system"}, {"content", system}},
                                   {{"role", "user"}, {"content", user}}})}};
+    if (c.stream && c.provider == "openai") {
+        body["stream_options"] = {{"include_usage", true}};
+    }
     if (c.provider == "ollama") {
         body["options"] = {{"num_predict", c.max_tokens}};
         if (c.format != "none") {
@@ -250,10 +254,9 @@ Text credential(const ProviderConfig &c) {
     }
     return value;
 }
-} // namespace
 
-export Json send_sdk_chat(const ProviderConfig &c, const Json &req,
-                          const ChatDecoder &decode) {
+template <class Invoke>
+auto with_sdk(const ProviderConfig &c, const Json &req, Invoke invoke) {
     check_config(c);
     const auto url = endpoint(c);
     if (c.provider == "ollama" || c.retries || req.at("url") != url ||
@@ -271,19 +274,94 @@ export Json send_sdk_chat(const ProviderConfig &c, const Json &req,
     client.setToken(key);
     client.setTimeouts(std::chrono::seconds(std::min(10, c.timeout)),
                        std::chrono::seconds(c.timeout));
-    Text raw;
-    try {
-        raw = client.chat.create(req.at("body")).dump();
-    } catch (const openai::HttpError &e) {
-        throw std::runtime_error(std::format("OpenAI HTTP {}", e.status));
-    } catch (const std::exception &) {
-        throw std::runtime_error("Falha na chamada ao SDK OpenAI");
-    }
-    if (!key.empty() && raw.contains(key)) {
-        throw std::runtime_error(
-            "Credencial detectada na resposta, saída descartada");
-    }
-    return decode(req, raw);
+    return invoke(client, key);
+}
+} // namespace
+
+export Json send_sdk_chat(const ProviderConfig &c, const Json &req,
+                          const ChatDecoder &decode) {
+    return with_sdk(c, req, [&](openai::OpenAI &client, const Text &key) {
+        Text raw;
+        try {
+            raw = client.chat.create(req.at("body")).dump();
+        } catch (const openai::HttpError &e) {
+            throw std::runtime_error(std::format("OpenAI HTTP {}", e.status));
+        } catch (const std::exception &) {
+            throw std::runtime_error("Falha na chamada ao SDK OpenAI");
+        }
+        if (!key.empty() && raw.contains(key)) {
+            throw std::runtime_error(
+                "Credencial detectada na resposta, saída descartada");
+        }
+        return decode(req, raw);
+    });
+}
+
+// The SDK checks the SSE terminator. Never include HTTP bodies or headers in
+// diagnostics. Guard against credential echoes split across content deltas.
+export void
+receive_sdk_stream(const ProviderConfig &c, const Json &req,
+                   const std::function<void(const Json &)> &consume) {
+    with_sdk(c, req, [&](openai::OpenAI &client, const Text &key) {
+        if (!req.at("body").at("stream").get<bool>()) {
+            throw std::invalid_argument("Pedido sem stream");
+        }
+        bool done = false;
+        Text failure, tail;
+        std::exception_ptr callback_error;
+        openai::ChatStreamCallbacks cb;
+        cb.on_data = [&](const Json &chunk) {
+            try {
+                if (!key.empty()) {
+                    if (chunk.dump().contains(key)) {
+                        throw std::runtime_error("Credencial na resposta");
+                    }
+                    for (const auto &choice : chunk.at("choices")) {
+                        const auto &delta = choice.at("delta");
+                        if (delta.contains("content") &&
+                            delta.at("content").is_string()) {
+                            tail += delta.at("content").get<Text>();
+                            if (tail.contains(key)) {
+                                throw std::runtime_error(
+                                    "Credencial na resposta");
+                            }
+                            if (tail.size() >= key.size()) {
+                                tail.erase(0, tail.size() - key.size() + 1);
+                            }
+                        }
+                    }
+                }
+                consume(chunk);
+                return openai::StreamControl::Continue;
+            } catch (...) {
+                callback_error = std::current_exception();
+                return openai::StreamControl::Stop;
+            }
+        };
+        cb.on_done = [&] { done = true; };
+        cb.on_error = [&](const openai::StreamError &e) {
+            const auto code = static_cast<int>(e.transport_code);
+            if (code == 28) {
+                failure = std::format(
+                    "Tempo esgotado no stream (limite {} s, HTTP {}, curl 28)",
+                    c.timeout, e.http_code);
+            } else if (code == 0 && e.http_code == 200) {
+                failure =
+                    "Stream sem [DONE] ou erro SSE do provedor (HTTP 200)";
+            } else {
+                failure = std::format("Stream interrompido (HTTP {}, curl {})",
+                                      e.http_code, code);
+            }
+        };
+        client.chat.stream(req.at("body"), cb);
+        if (callback_error) {
+            std::rethrow_exception(callback_error);
+        }
+        if (!done) {
+            throw std::runtime_error(failure.empty() ? "Stream sem [DONE]"
+                                                     : failure);
+        }
+    });
 }
 
 export Json send_chat(const ProviderConfig &c, const Json &req,

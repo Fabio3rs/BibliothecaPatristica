@@ -21,11 +21,13 @@ export String read_kg_input(const String &path) {
     return {std::istreambuf_iterator<char>(in), {}};
 }
 
-export int run_single(Json &out, const ProviderConfig &config, const String &db,
-                      const String &replay_path, bool force,
-                      std::int64_t resume, const ChatDecoder &decode,
-                      decltype(&send_chat) send = send_chat,
-                      const std::function<void(Json &)> &annotate = {}) {
+export int
+run_single(Json &out, const ProviderConfig &config, const String &db,
+           const String &replay_path, bool force, std::int64_t resume,
+           const ChatDecoder &decode,
+           const std::function<Json(const ProviderConfig &, const Json &,
+                                    const ChatDecoder &)> &send = send_chat,
+           const std::function<void(Json &)> &annotate = {}) {
     const bool replay = out.at("mode") == "replay";
     const auto &request = out.at("request");
     int code = 0;

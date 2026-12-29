@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão de OCR · Patrologia Orientalis</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{background:#f5f4ef;color:#203637;font:16px/1.5 system-ui;margin:0 auto;padding:clamp(12px,3vw,38px);max-width:1220px}
+header,nav,footer{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #c5cdca;padding-bottom:16px}
+strong,summary{font-weight:650}
+h1{font:normal clamp(24px,4vw,36px) Georgia;margin:20px 0 8px}
+p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:19px}
+small{color:#486266}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #a3b4af;border-radius:6px;padding:8px 13px;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true],#save{background:#135952;color:white}
+figure{margin:18px 0;background:#e9e6dc;text-align:center;padding:12px}
+img{max-width:100%;vertical-align:middle}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px}
+article,details{background:white;border:1px solid #d4d9d5;border-radius:8px;padding:16px;min-width:0}
+details{margin:14px 0}summary{cursor:pointer}
+mark{background:#ffedc6;color:inherit}
+footer{margin-top:16px}#next{margin-left:auto}
+</style>
+<header><strong>Patrologia Orientalis · Revisão de OCR</strong><span id="count" aria-live="polite"></span><button id="save">Exportar JSON</button></header>
+<h1 id="title"></h1>
+<nav><select id="filter" aria-label="Grupo de amostras"><option value="">Todas as amostras</option></select>
+<button id="prev">Anterior</button><span id="number"></span><button id="next">Próxima</button></nav>
+<section id="case">
+<figure><a id="full" target="_blank" rel="noopener"><img id="crop" alt="Recorte da página digitalizada"></a></figure>
+<main></main>
+<small>O destaque marca palavras ausentes na outra leitura. Abra a imagem para ampliar.</small>
+<details><summary id="history"></summary><div id="refs"></div></details>
+<strong>Qual leitura acompanha melhor a imagem?</strong>
+<footer></footer>
+</section>
+<script src="data.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const categories={accepted:'Aceitos',control:'Controle',flexible:'Siríaco · critérios flexíveis',high_confidence:'Siríaco · confiança alta',other:'Outras escritas'}
+const labels={original:'Original',candidate:'Candidata',neither:'Ambas inadequadas',unsure:'Incerto'}
+let rows=samples, index=0
+const decisions=new Map()
+for(const [key,text] of Object.entries(categories)){
+    if(samples.some(s=>s.category===key)) el('filter').add(new Option(text,key))
+}
+function add(parent,tag,text){
+    const node=document.createElement(tag)
+    node.textContent=text
+    parent.append(node)
+    return node
+}
+function render(){
+    const s=rows[index]
+    if(!s){el('case').hidden=true;el('title').textContent='Sem amostras';return}
+    el('title').textContent=s.id+' · '+categories[s.category]
+    el('count').textContent=decisions.size+' de '+samples.length+' avaliadas nesta sessão'
+    el('number').textContent=(index+1)+' / '+rows.length
+    el('crop').src=el('full').href=s.crop
+    const main=document.querySelector('main')
+    main.replaceChildren()
+    for(const side of ['original','candidate']){
+        const data=s[side], other=s[side==='original'?'candidate':'original']
+        const words=new Set(other.text.split(/\s+/u))
+        const card=add(main,'article','')
+        add(card,'strong',labels[side]+' · '+data.profile)
+        add(card,'br','')
+        add(card,'small','Confiança '+(data.confidence?.toFixed(1)??'—')+' · Trigramas '+(data.support==null?'—':Math.round(data.support*100)+'%'))
+        const p=add(card,'p','')
+        p.dir='auto'
+        for(const word of data.text.split(/(\s+)/u)){
+            if(!word.trim()||words.has(word)) p.append(word)
+            else add(p,'mark',word)
+        }
+    }
+    el('refs').replaceChildren()
+    el('history').textContent='Referências do histórico ('+s.versions.length+')'
+    for(const ref of s.versions){
+        add(el('refs'),'strong',ref.engine+' · '+ref.id+' · '+ref.script)
+        add(el('refs'),'p',ref.text).dir='auto'
+    }
+    const footer=document.querySelector('footer')
+    footer.replaceChildren()
+    for(const [key,text] of Object.entries(labels)){
+        const btn=add(footer,'button',text)
+        btn.setAttribute('aria-pressed',decisions.get(s)===key)
+        btn.onclick=()=>{decisions.set(s,key);render()}
+    }
+}
+el('filter').onchange=e=>{rows=samples.filter(s=>!e.target.value||s.category===e.target.value);index=0;render()}
+el('prev').onclick=()=>{index=(index+rows.length-1)%rows.length;render()}
+el('next').onclick=()=>{index=(index+1)%rows.length;render()}
+el('save').onclick=()=>{
+    const a=document.createElement('a')
+    const records=Array.from(decisions,([s,choice])=>({id:s.id,png_sha256:s.png_sha256,bbox_xywh:s.bbox_xywh,original:s.original.profile,candidate:s.candidate.profile,choice}))
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}))
+    a.download='revisao-ocr.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+render()
+</script>
+</html>

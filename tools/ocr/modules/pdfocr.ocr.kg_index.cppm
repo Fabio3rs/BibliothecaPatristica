@@ -428,6 +428,12 @@ class Audit {
 };
 } // namespace indexing
 
+// Closed KG schemas with the same restricted vocabulary as the work index.
+export void check_kg_shape(const nlohmann::json &value,
+                           const nlohmann::json &schema) {
+    indexing::shape(value, schema, "$");
+}
+
 export nlohmann::json prepare_index(const ProviderConfig &config,
                                     const nlohmann::json &record,
                                     const nlohmann::json &bounds,

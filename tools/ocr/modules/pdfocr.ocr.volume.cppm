@@ -122,24 +122,28 @@ export bool uses_osd(Fallback policy) {
     return policy == Fallback::osd || policy == Fallback::osd_migne;
 }
 
-export std::string osd_profile(const ScriptDetection &hit, Fallback policy,
-                              std::size_t lines = 1) {
-    if (!uses_osd(policy)) {
-        return {};
-    }
+export std::string script_profile(const std::string &script) {
     static const std::map<std::string, std::string> profiles{
         {"Latin", "migne"}, {"Greek", "migne"}, {"Cyrillic", "Cyrillic"},
         {"Arabic", "ara"}, {"Armenian", "hye-calfa-n"}, {"Hebrew", "heb"},
         {"Syriac", "syr"}, {"Georgian", "kat"}, {"Ethiopic", "Ethiopic"},
         {"Coptic", "cop"}};
+    auto it = profiles.find(script);
+    return it == profiles.end() ? std::string{} : it->second;
+}
+
+export std::string osd_profile(const ScriptDetection &hit, Fallback policy,
+                              std::size_t lines = 1) {
+    if (!uses_osd(policy)) {
+        return {};
+    }
     // Experimental score thresholds, not probabilities. Latin and Greek
     // share a trained model, so confusion between them is less costly.
     const bool grecolatin = hit.script == "Greek" || hit.script == "Latin";
     const auto threshold = grecolatin && lines >= 3 ? 1.25F : 2.0F;
     if (hit.confidence >= threshold && !hit.script.empty() && hit.script != "Common" &&
         hit.script != "Unknown") {
-        auto it = profiles.find(hit.script);
-        return it == profiles.end() ? std::string{} : it->second;
+        return script_profile(hit.script);
     }
     return policy == Fallback::osd_migne ? "migne" : "";
 }
@@ -222,6 +226,96 @@ Json resolve(PreparedPage &input, Models &models, Fallback policy) {
 }
 }
 
+export bool cached_result(const fs::path &dest, const Json &fingerprint, Json &result) {
+    const auto data = dest / "page.json";
+    const auto draft = dest / "draft.xml";
+    result["json"] = data.string();
+    if (fs::exists(dest)) {
+        const auto cached = Json::parse(read(data));
+        if (cached.at("inputs") != fingerprint || !cached.at("blocks").is_array() ||
+            (!cached.at("draft_sha256").is_null() &&
+             cached.at("draft_sha256") != sha256_hex(read(draft)))) {
+            throw std::runtime_error("Resultado inconsistente: " + dest.string());
+        }
+        result.update(cached.at("summary"));
+        if (!cached.at("draft_sha256").is_null()) {
+            result["xml"] = draft.string();
+        }
+        result["reused"] = true;
+        return true;
+    }
+
+    return false;
+}
+
+export Json publish_page(const fs::path &dest, Json result, const Json &fingerprint,
+                         ReconstructedPage &page, const std::string &xml,
+                         const Json &audit = nullptr, const Json &split_audit = nullptr,
+                         const Json &rescan = nullptr) {
+    const auto output = dest.parent_path();
+    const auto draft = dest / "draft.xml";
+    const bool available = result.at("editorial") == "available";
+    if (available && split_audit.is_null()) {
+        apply_editorial_lines(page, xml, true, true);
+    }
+    std::map<std::string, int> statuses;
+    for (const auto &r : page.readings) {
+        ++statuses[r.status];
+    }
+    const bool has_text = statuses.contains("ok");
+    const bool review = !rescan.is_null() || !split_audit.is_null() || !has_text || page.needs_review() || !available ||
+                        result.contains("fallback") || (!audit.is_null() &&
+                        (audit.at("review") != 0 || audit.value("accepted_script", 0) != 0));
+    Json summary{{"status", !has_text ? "no_text" : review ? "review" : "ok"},
+                 {"line_status", statuses}, {"blocks", page.geometry.blocks.size()},
+                 {"typed", std::ranges::count_if(page.geometry.blocks, [](const auto &b) {
+                      return b.tipo != "outro";
+                  })}};
+    const auto text = has_text ? write_page_xml(page.geometry) : std::string{};
+    if (has_text) {
+        result["xml"] = draft.string();
+    }
+    auto payload = Json::parse(page_json(page));
+    if (!audit.is_null()) {
+        payload["reclassification"] = audit;
+        summary["reclassification"] = audit;
+        summary["reclassification"].erase("groups");
+    }
+    if (!split_audit.is_null()) {
+        payload["editorial_split"] = split_audit;
+        auto &compact = summary["editorial_split"];
+        compact = {{"status", split_audit.at("status")}, {"source_id", split_audit.at("source_id")}};
+        if (split_audit.at("status") == "split") {
+            const auto &selected = split_audit.at("header").at("selected");
+            compact["header_profile"] = selected.at("profile");
+            compact["header_score"] = selected.at("score");
+            compact["body_changed"] = split_audit.at("body").at("changed");
+        }
+    }
+    if (!rescan.is_null()) {
+        payload["osd_rescan"] = rescan;
+        summary["osd_rescan"] = rescan;
+        summary["osd_rescan"].erase("groups");
+    }
+    payload["needs_review"] = review;
+    payload["inputs"] = fingerprint;
+    payload["summary"] = summary;
+    payload["draft_sha256"] = has_text ? Json(sha256_hex(text)) : Json(nullptr);
+    fs::create_directories(output);
+    const auto temp = output / std::format(".partial-{}", std::random_device{}());
+    if (!fs::create_directory(temp)) {
+        throw std::runtime_error("Falha criando saída temporária");
+    }
+    if (has_text) {
+        write(temp / "draft.xml", text);
+    }
+    write(temp / "page.json", payload.dump());
+    fs::rename(temp, dest);
+    result.update(summary);
+    result["reused"] = false;
+    return result;
+}
+
 export Json process(PreparedPage input, const fs::path &reference, bool ambiguous,
                     Models &models, const fs::path &output, Fallback policy = Fallback::off) {
     const auto decisions = resolve(input, models, policy);
@@ -283,60 +377,10 @@ export Json process(PreparedPage input, const fs::path &reference, bool ambiguou
     }
 
     const auto dest = output / sha256_hex(fingerprint.dump());
-    const auto data = dest / "page.json";
-    const auto draft = dest / "draft.xml";
-    result["json"] = data.string();
-    if (fs::exists(dest)) {
-        const auto cached = Json::parse(read(data));
-        if (cached.at("inputs") != fingerprint || !cached.at("blocks").is_array() ||
-            (!cached.at("draft_sha256").is_null() &&
-             cached.at("draft_sha256") != sha256_hex(read(draft)))) {
-            throw std::runtime_error("Resultado inconsistente: " + dest.string());
-        }
-        result.update(cached.at("summary"));
-        if (!cached.at("draft_sha256").is_null()) {
-            result["xml"] = draft.string();
-        }
-        result["reused"] = true;
+    if (cached_result(dest, fingerprint, result)) {
         return result;
     }
-
     auto page = recognize_prepared(std::move(input));
-    if (editorial == "available") {
-        apply_editorial_lines(page, xml, true, true);
-    }
-    std::map<std::string, int> statuses;
-    for (const auto &r : page.readings) {
-        ++statuses[r.status];
-    }
-    const bool has_text = statuses.contains("ok");
-    const bool review = !has_text || page.needs_review() || editorial != "available" || !decisions.empty();
-    Json summary{{"status", !has_text ? "no_text" : review ? "review" : "ok"},
-                 {"line_status", statuses}, {"blocks", page.geometry.blocks.size()},
-                 {"typed", std::ranges::count_if(page.geometry.blocks, [](const auto &b) {
-                      return b.tipo != "outro";
-                  })}};
-    const auto text = has_text ? write_page_xml(page.geometry) : std::string{};
-    if (has_text) {
-        result["xml"] = draft.string();
-    }
-    auto payload = Json::parse(page_json(page));
-    payload["needs_review"] = review;
-    payload["inputs"] = fingerprint;
-    payload["summary"] = summary;
-    payload["draft_sha256"] = has_text ? Json(sha256_hex(text)) : Json(nullptr);
-    fs::create_directories(output);
-    const auto temp = output / std::format(".partial-{}", std::random_device{}());
-    if (!fs::create_directory(temp)) {
-        throw std::runtime_error("Falha criando saída temporária");
-    }
-    if (has_text) {
-        write(temp / "draft.xml", text);
-    }
-    write(temp / "page.json", payload.dump());
-    fs::rename(temp, dest);
-    result.update(summary);
-    result["reused"] = false;
-    return result;
+    return publish_page(dest, std::move(result), fingerprint, page, xml);
 }
 }

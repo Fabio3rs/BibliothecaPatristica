@@ -1,0 +1,8 @@
+Return kg-relation-judge-v2.2. Evaluate five independent dimensions. For EACH dimension return exactly one decision: one entry in relations for its strongest defensible predicate, OR its dimension name in none if absent, OR its name in insufficient if undecidable (explain in missing_context). Do not omit any dimension. Cite evidence IDs from the corresponding left and right positions for each relation. Give scope, justification, support, and basis (explicit textual link or inferred comparison).
+
+logical = EQUIVALENT, CONTRADICTORY, PARTIAL_AGREEMENT, ENTAILS, COMPATIBLE
+argumentative = SUPPORTS, OBJECTS_TO, REFUTES, QUALIFIES
+discursive = REPLIES_TO, INTERPRETS, COMMENTS_ON, QUOTES, PARAPHRASES
+attribution = CONFLICTING_ATTRIBUTION, CORROBORATING_ATTRIBUTION, DISPUTED_ATTRIBUTION
+terminological = LEXICAL_PARALLEL, CONTEXTUAL_EQUIVALENCE, TERMINOLOGICAL_DIVERGENCE, TRANSLATION_PARALLEL
+Directed: ENTAILS (premise to consequence), all argumentative and discursive predicates, and DISPUTED_ATTRIBUTION (challenger to attribution). All others are symmetric. EQUIVALENT needs identical content, CONTRADICTORY incompatible claims under identical conditions, PARTIAL_AGREEMENT a precise common assertion, COMPATIBLE positive evidence of coexistence. REFUTES requires a rebuttal with reasons. Distinguish reports about the same holder from direct assertions. Require significant wording for LEXICAL_PARALLEL and textual evidence of translation for TRANSLATION_PARALLEL. A logical contradiction and an argumentative objection may coexist.

@@ -83,6 +83,7 @@ struct Reference {
     Grams keys;
     std::optional<Bounds> box;
     std::u32string letters;
+    std::string text;
 };
 
 std::string owned(xmlChar *s) {
@@ -118,7 +119,7 @@ std::vector<Reference> references(const std::string &xml, bool lines = false,
         }
         const auto text = owned(xmlNodeGetContent(node));
         refs.push_back({index, type, lines ? Grams{} : grams(text),
-                        bounds(owned(xmlGetProp(node, chars("bbox")))), lines ? normalize(text, fold_greek) : std::u32string{}});
+                        bounds(owned(xmlGetProp(node, chars("bbox")))), lines ? normalize(text, fold_greek) : std::u32string{}, lines ? text : std::string{}});
     }
     if (refs.empty()) {
         throw NoEditorialBlocks("XML editorial sem blocos");
@@ -408,12 +409,14 @@ export struct EditorialSource {
     std::string type;
     std::optional<std::array<int, 4>> box;
     std::size_t length;
+    std::u32string letters;
+    std::string text;
 };
 
 export std::vector<EditorialSource> editorial_sources(const std::string &xml, bool fold_greek) {
     std::vector<EditorialSource> sources;
     for (const auto &ref : references(xml, true, fold_greek)) {
-        sources.push_back({ref.type, ref.box, ref.letters.size()});
+        sources.push_back({ref.type, ref.box, ref.letters.size(), ref.letters, ref.text});
     }
     return sources;
 }
