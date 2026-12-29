@@ -25,6 +25,7 @@ struct Options {
     argparse::option<S> variant{
         .help = "e3-c.1 para descoberta ou j2.4 com --judge"};
     argparse::flag pilot{.help = "Piloto PL010 com 17 pares"};
+    argparse::flag affected{.help = "Pares afetados pela revisão E2-R"};
     argparse::option<S> issue{.help = "Restringir a uma questão"};
     argparse::flag reverse{.help = "Trocar os lados dos pares"};
     argparse::option<int> batch{.value = 0,
@@ -109,6 +110,7 @@ int main(int argc, char **argv) try {
                                  .reverse = *o.reverse,
                                  .judge = judge,
                                  .enhanced = enhanced,
+                                 .affected = *o.affected,
                                  .budget = std::size_t(*o.budget),
                                  .max_pairs = std::size_t(*o.pairs),
                                  .margin = std::size_t(*o.margin),

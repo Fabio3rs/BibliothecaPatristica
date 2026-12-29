@@ -184,11 +184,12 @@ export J evaluate(const J &request, const S &raw) {
 
 export struct Options {
     bool pilot = false, reverse = false, judge = false, enhanced = false;
+    bool affected = false;
     N budget = 16000, max_pairs = 12, margin = 500;
     S issue, follow;
 };
 
-struct Source {
+export struct Source {
     J data, positions = J::object(), entities = J::object();
     std::map<S, std::vector<S>> members;
     std::map<Pair, J> prior;
@@ -215,6 +216,12 @@ struct Source {
                     "Consolidação divergente do envelope salvo");
         }
         digest = sha256_hex(answer.dump());
+        if (record.contains("revision")) {
+            require(record.at("schema_version") == "kg-position-revision-v1" &&
+                        str(record.at("revision").at("consolidation_sha256")) ==
+                            digest,
+                    "Hash da revisão E2-R divergente");
+        }
         request_digest = str(record.at("request_sha256"));
         for (const auto &entity : answer.at("entities")) {
             entities[str(entity.at("id"))] = {{"label", entity.at("label")},
@@ -388,6 +395,20 @@ export J plan(const ProviderConfig &cfg, const J &record,
             "Etapa inválida");
     Source src(record);
     Selection selection(history, src, opt);
+    std::set<S> affected;
+    if (opt.affected) {
+        require(record.contains("revision") && opt.follow.empty() &&
+                    !opt.pilot && opt.issue.empty(),
+                "--affected requer uma revisão E2-R sem outro recorte");
+        for (const auto &patch : record.at("revision").at("changes")) {
+            const auto id = str(patch.at("position_id"));
+            require(str(patch.at("position_sha256")) ==
+                            sha256_hex(src.positions.at(id).dump()) &&
+                        affected.insert(id).second,
+                    "Posição revisada divergente ou repetida");
+        }
+        require(!affected.empty(), "Revisão sem mudanças");
+    }
     J pilot = nullptr;
     if (opt.pilot) {
         auto spec = parse_json(read_kg_input(
@@ -479,6 +500,8 @@ export J plan(const ProviderConfig &cfg, const J &record,
             for (N j = i + 1; j < members.size(); ++j) {
                 const auto &b = members[j];
                 if (!include(b) ||
+                    (opt.affected && !affected.contains(a) &&
+                     !affected.contains(b)) ||
                     section(src.positions.at(a)) ==
                         section(src.positions.at(b)) ||
                     (!opt.follow.empty() &&
