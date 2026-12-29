@@ -38,21 +38,29 @@ Map by_id(const J &items) {
     return ids;
 }
 
-// The fixed v1 contract uses closed objects, unique arrays, nonblank
-// strings, enums, one constant and a nullable presenter ID.
+// Closed KG contracts, including nullable IDs and alternative evidence forms.
 void shape(const J &value, const J &schema, const S &path) {
     if (schema.contains("const")) {
         require(value == schema.at("const"), path + ": contrato incompatível");
         return;
     }
     if (schema.contains("anyOf")) {
-        if (!value.is_null()) {
-            shape(value, schema.at("anyOf").at(0), path);
+        for (const auto &option : schema.at("anyOf")) {
+            try {
+                shape(value, option, path);
+                return;
+            } catch (const std::invalid_argument &) {
+                // A different branch can still match.
+            }
         }
-        return;
+        throw std::invalid_argument(path + ": nenhuma alternativa válida");
     }
     const auto &type = schema.at("type");
-    if (type == "object") {
+    if (type == "null") {
+        require(value.is_null(), path + ": esperado null");
+    } else if (type == "integer") {
+        require(value.is_number_integer(), path + ": esperado inteiro");
+    } else if (type == "object") {
         const auto &properties = schema.at("properties");
         require(value.is_object(), path + ": esperado objeto");
         for (auto it = properties.begin(); it != properties.end(); ++it) {

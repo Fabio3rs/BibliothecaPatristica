@@ -330,13 +330,16 @@ export struct BoundaryVolume {
 
     BoundaryVolume(SummarySources &sources, const std::string &id,
                    const std::string &root)
+        : BoundaryVolume(id, root) {
+        works = sources.works(volume);
+    }
+    BoundaryVolume(const std::string &id, const std::string &root)
         : volume(id) {
         using namespace boundaries;
         if (!std::regex_match(volume,
                               std::regex("[A-Za-z]+[0-9]+(\\.[0-9]+)?"))) {
             throw std::invalid_argument("Volume inválido");
         }
-        works = sources.works(volume);
         const std::regex pattern(R"(^.*-([0-9]+)\.txt$)");
         for (const auto &entry :
              fs::directory_iterator(fs::path(root) / volume / "text")) {

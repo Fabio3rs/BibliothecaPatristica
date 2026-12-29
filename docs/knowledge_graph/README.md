@@ -2,6 +2,7 @@
 
 **[Pesquisa manual e agêntica, diagrama da q16 e proposta E2-R](pesquisa_e_grafo.md)**
 **[E2-R · revisão contextual e reavaliação incremental](PL010-E2R.md)**
+**[E4 · extração integrada e grafo temático dos resumos v2](PL010-E4.md)**
 
 Este índice reúne o trabalho de descoberta do benchmark, o playground de extração,
 as decisões de interpretação e os resultados observados. O objetivo é um **grafo
