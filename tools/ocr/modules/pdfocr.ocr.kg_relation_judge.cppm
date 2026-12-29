@@ -8,6 +8,7 @@ import pdfocr.ocr.kg_index;
 import pdfocr.ocr.kg_single;
 import pdfocr.ocr.kg_provider;
 import pdfocr.ocr.kg_volume;
+import pdfocr.ocr.kg_spans;
 
 namespace pdfocr::ocr::kg::relation_judge {
 using J = nlohmann::json;
@@ -65,8 +66,19 @@ void citations(const J &data, const J &endpoint, const J &row, const S &id) {
     }
 }
 
-void validate_axes(const J &data, const J &pair, const J &row, const S &id) {
+export void validate_roles(const J &row) {
+    for (const auto &ids : row.at("evidence_roles")) {
+        for (const auto &id : ids) {
+            require(has(row.at("context_ids"), id),
+                    "Bloco de proveniência sem citação");
+        }
+    }
+}
+
+export void validate_axes(const J &data, const J &pair, const J &row,
+                          const S &id, bool multiple) {
     std::set<S> seen;
+    std::set<std::pair<S, S>> links;
     for (auto field : {"none", "insufficient"}) {
         for (const auto &axis : row.at(field)) {
             require(seen.insert(str(axis)).second, id + " dimensão repetida");
@@ -75,11 +87,23 @@ void validate_axes(const J &data, const J &pair, const J &row, const S &id) {
     require(row.at("insufficient").empty() ||
                 !row.at("missing_context").empty(),
             id + " contexto faltante não indicado");
+    const auto unavailable = seen;
     for (const auto &rel : row.at("relations")) {
         auto axis = str(rel.at("dimension")), pred = str(rel.at("predicate")),
              dir = str(rel.at("direction"));
-        require(seen.insert(axis).second && dimensions.at(axis).contains(pred),
+        require(!unavailable.contains(axis) &&
+                    (multiple || !seen.contains(axis)) &&
+                    dimensions.at(axis).contains(pred) &&
+                    links.emplace(pred, dir).second,
                 id + " dimensão incompatível ou repetida");
+        seen.insert(axis);
+        if (multiple) {
+            require(!(links.contains({"OBJECTS_TO", dir}) &&
+                      links.contains({"REFUTES", dir})) &&
+                        !(links.contains({"EQUIVALENT", dir}) &&
+                          links.contains({"PARTIAL_AGREEMENT", dir})),
+                    id + " relações redundantes");
+        }
         bool directed = axis == "argumentative" || axis == "discursive" ||
                         pred == "ENTAILS" || pred == "DISPUTED_ATTRIBUTION";
         require((directed ? dir == "left_to_right" || dir == "right_to_left"
@@ -106,9 +130,11 @@ export J validate(const J &request, const J &answer, bool truncated = false) {
                             .at("response_format")
                             .at("json_schema")
                             .at("name"));
-        const bool multi = name == "kg_relation_judge_v22";
+        const bool multiple = name == "kg_relation_judge_v24";
+        const bool multi = multiple || name == "kg_relation_judge_v22";
         const bool positions = multi || name == "kg_relation_judge_v21";
-        check_kg_shape(answer, schema(multi       ? "v2.2"
+        check_kg_shape(answer, schema(multiple    ? "v2.4"
+                                      : multi     ? "v2.2"
                                       : positions ? "v2.1"
                                                   : "v1"));
         const auto data = input(request);
@@ -119,6 +145,9 @@ export J validate(const J &request, const J &answer, bool truncated = false) {
                 require(remaining.contains(id),
                         "Posição desconhecida ou repetida: " + id);
                 citations(data, remaining.at(id), row, id);
+                if (multiple) {
+                    validate_roles(row);
+                }
                 for (auto field : {"holder", "presenter"}) {
                     require(row.at(field) != "not_applicable" ||
                                 remaining.at(id).at(field).is_null(),
@@ -134,7 +163,7 @@ export J validate(const J &request, const J &answer, bool truncated = false) {
             require(pending.contains(id),
                     "Par desconhecido ou repetido: " + id);
             if (multi) {
-                validate_axes(data, pending.at(id), row, id);
+                validate_axes(data, pending.at(id), row, id, multiple);
                 pending.erase(id);
                 continue;
             }
@@ -358,7 +387,38 @@ struct Pool {
     }
 };
 
-struct Context {
+export J load_blocks(const J &report, const S &work, const S &root) {
+    const auto volume = report.at("volume").get<S>();
+    if (report.at("schema_version") != "kg-boundaries-v2" ||
+        !std::regex_match(volume, std::regex("[A-Za-z0-9][A-Za-z0-9._-]*"))) {
+        throw std::invalid_argument("Relatório de fronteiras inválido");
+    }
+    const auto &works = report.at("works");
+    const auto row = std::ranges::find_if(
+        works, [&](const J &r) { return r.at("work_key").get<S>() == work; });
+    if (row == works.end() || row->at("status") != "candidate" ||
+        !row->at("blockers").empty() ||
+        row->at("manifest").at("work_key").get<S>() != work ||
+        row->at("manifest").at("volume").get<S>() != volume) {
+        throw std::invalid_argument("Obra ausente ou bloqueada");
+    }
+    std::map<std::size_t, std::filesystem::path> paths;
+    const std::regex page(R"(^.*-([0-9]+)\.txt$)");
+    for (const auto &entry :
+         std::filesystem::directory_iterator(std::filesystem::path(root) / volume / "text")) {
+        auto name = entry.path().filename().string();
+        std::smatch m;
+        if (std::regex_match(name, m, page) &&
+            !paths.emplace(std::stoull(m[1]), entry.path()).second) {
+            throw std::invalid_argument("Página duplicada");
+        }
+    }
+    return delimit_work(row->at("manifest"), [&](std::size_t n) {
+        return read_kg_input(paths.at(n).string());
+    });
+}
+
+export struct Context {
     const J &blocks;
     std::map<S, N> index;
     std::vector<N> sizes;
@@ -372,7 +432,8 @@ struct Context {
         }
         sizes = count_kg_tokens(texts);
     }
-    void add(J &data, const S &id, const J &ev) const {
+    void add(J &data, const S &id, const J &ev, bool before = true,
+             bool after = true) const {
         if (data.at("evidence").contains(id)) {
             return;
         }
@@ -385,11 +446,11 @@ struct Context {
             return blocks.at(i).at("section") ==
                    blocks.at(center).at("section");
         };
-        N remaining = margin;
+        N remaining = before ? margin : 0;
         while (left && same(left - 1) && sizes[left - 1] <= remaining) {
             remaining -= sizes[--left];
         }
-        remaining = margin;
+        remaining = after ? margin : 0;
         while (right + 1 < blocks.size() && same(right + 1) &&
                sizes[right + 1] <= remaining) {
             remaining -= sizes[++right];
@@ -409,7 +470,8 @@ export J plan(const ProviderConfig &config, const J &old_record,
               const J &new_record, const J &manual, const J &controls,
               const J &blocks, N margin, N budget, S variant = "j2",
               bool reverse = false) {
-    require(variant == "j2" || variant == "j2.1" || variant == "j2.2",
+    require(variant == "j2" || variant == "j2.1" || variant == "j2.2" ||
+                variant == "j2.3",
             "Variante desconhecida");
     Pool pool;
     pool.precise = variant != "j2";
@@ -428,6 +490,10 @@ export J plan(const ProviderConfig &config, const J &old_record,
                                    "judge_positions.system.txt") +
                      system;
         }
+        if (variant == "j2.3" && version == "v2.2") {
+            system += read_kg_input(
+                "tools/knowledge_graph/prompts/document_voice_v1.system.txt");
+        }
         auto contract = schema(version);
         auto sample = chat_request(config, system, "", contract, name);
         auto cost = tokens(system) +
@@ -441,7 +507,7 @@ export J plan(const ProviderConfig &config, const J &old_record,
     if (pool.precise) {
         auto multi = spec("v2.2", "kg_relation_judge_v22");
         reserve = std::max(fixed, std::get<3>(multi));
-        if (variant == "j2.2") {
+        if (variant == "j2.2" || variant == "j2.3") {
             std::tie(system, contract, name, fixed) = std::move(multi);
         }
     }
@@ -589,6 +655,27 @@ S classification(const J &j, const J &pair, const J &assessments, J &ref) {
         expected = synonyms.at(expected);
     }
     J relations = multi ? j.at("relations") : J::array({j});
+    // J2.4 is a local report. Keep the historical strict verdict below.
+    J diagnostic = {
+        {"predicate_match", false},           {"direction_match", nullptr},
+        {"predicate_support", nullptr},       {"direction_support", nullptr},
+        {"sufficiency", j.at("sufficiency")}, {"endpoint_issues", J::object()}};
+    for (const auto &r : relations) {
+        if (str(r.at("predicate")) != expected) {
+            continue;
+        }
+        const auto &dir = r.at("direction");
+        diagnostic["predicate_match"] = true;
+        diagnostic["direction_match"] =
+            dir == "symmetric" ||
+            ref.at("from") ==
+                ref.at("endpoints")
+                    .at(str(
+                        pair.at(dir == "left_to_right" ? "left" : "right")));
+        diagnostic["predicate_support"] = r.at("predicate_support");
+        diagnostic["direction_support"] = r.at("direction_support");
+        break;
+    }
     bool partial = false, unknown = false, invalid = false;
     auto assess = [&](const J &v) {
         invalid |= v == "unsupported";
@@ -599,9 +686,14 @@ S classification(const J &j, const J &pair, const J &assessments, J &ref) {
         const auto &pos = assessments.at(str(pair.at(side)));
         for (auto field : {"fidelity", "holder", "presenter", "presentation",
                            "polarity", "scope", "sufficiency"}) {
-            assess(pos.at(field));
+            auto &value = pos.at(field);
+            assess(value);
+            if (value != "supported" && value != "not_applicable") {
+                diagnostic["endpoint_issues"][side][field] = value;
+            }
         }
     }
+    ref["assessment"] = std::move(diagnostic);
     ref["agreement"] = false;
     if (invalid) {
         return "INVALID_ENDPOINT";
@@ -628,7 +720,6 @@ S classification(const J &j, const J &pair, const J &assessments, J &ref) {
         if (str(r.at("predicate")) != expected) {
             continue;
         }
-        const auto &dir = r.at("direction");
         assess(r.at("predicate_support"));
         assess(r.at("direction_support"));
         if (unknown) {
@@ -637,11 +728,7 @@ S classification(const J &j, const J &pair, const J &assessments, J &ref) {
         if (invalid || r.at("predicate_support") == "not_applicable") {
             return "UNSUPPORTED";
         }
-        if (dir != "symmetric" &&
-            ref.at("from") !=
-                ref.at("endpoints")
-                    .at(str(
-                        pair.at(dir == "left_to_right" ? "left" : "right")))) {
+        if (ref.at("assessment").at("direction_match") == false) {
             return "DIRECTION_MISMATCH";
         }
         if (partial) {
@@ -671,6 +758,58 @@ S classification(const J &j, const J &pair, const J &assessments, J &ref) {
     return !supported_count || j.value("predicate", "") == "NO_RELATION"
                ? "UNSUPPORTED"
                : "RECLASSIFIED";
+}
+
+// Verify a historical batch against the reconstructed J2.2 request. For
+// J2.3 the sole permitted change is the shared document-voice instruction.
+export J previous_answer(const J &batch, const J &prior, bool voice) {
+    auto request = batch.at("request");
+    if (voice) {
+        auto &system = request.at("body").at("messages").at(0).at("content");
+        auto message = str(system);
+        auto suffix = read_kg_input(
+            "tools/knowledge_graph/prompts/document_voice_v1.system.txt");
+        require(!suffix.empty() && message.ends_with(suffix),
+                "Instruções J2.3 incompatíveis");
+        system = message.substr(0, message.size() - suffix.size());
+    }
+    require(prior.at("status") == "valid" &&
+                prior.at("validation").at("valid") == true &&
+                prior.at("batch") == batch.at("batch") &&
+                prior.at("references") == batch.at("references") &&
+                sha256_hex(request.dump()) == str(prior.at("request_sha256")),
+            "Histórico J2.2 incompatível no lote " + batch.at("batch").dump());
+    J answer = {{"schema_version", "kg-relation-judge-v2.2"},
+                {"positions", prior.at("positions")},
+                {"judgments", J::array()}};
+    for (const auto &item : prior.at("comparisons")) {
+        answer["judgments"].push_back(item.at("judgment"));
+    }
+    auto audit = validate(request, answer);
+    require(audit.at("valid") == true,
+            "Resposta histórica inválida: " + audit.at("errors").dump());
+    return answer;
+}
+
+export S cohort(const J &position) {
+    bool accepted = true;
+    for (auto key : {"holder", "presenter", "presentation", "scope", "fidelity",
+                     "polarity", "sufficiency"}) {
+        const auto &value = position.at(key);
+        if (value == "unsupported") {
+            return "rejected";
+        }
+        if (value != "supported" && value != "not_applicable") {
+            accepted = false;
+        }
+    }
+    if (position.contains("document_identity")) {
+        if (position.at("document_identity") == "unsupported") {
+            return "rejected";
+        }
+        accepted &= position.at("document_identity") == "supported";
+    }
+    return accepted ? "control" : "uncertain";
 }
 
 // Comparisons are computed locally after the judge commits its classification.

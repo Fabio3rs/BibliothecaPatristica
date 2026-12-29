@@ -73,6 +73,24 @@ void verify() {
               item.at("model") == "mock" && !item.contains("raw_response"));
     }
     check(in.peek() == std::char_traits<char>::eof());
+
+    run["prompt"] = {{"kind", "kg-discovery-judge-v1"},
+                     {"parent_sha256", "original"}, {"work", "PL010"}};
+    check(db.reserve(run, "", false, 0));
+    db.finish(7, {{"status", "valid"}, {"valid", true}});
+    run["prompt"]["parent_sha256"] = "cached";
+    check(db.reserve(run, "", false, 0));
+    db.finish(8, result);
+    run["prompt"].erase("parent_sha256");
+    auto legacy = db.lookup_legacy_discovery_judge(run);
+    check(legacy && legacy->at("run_id") == 7);
+    run["prompt"]["work"] = "PL011";
+    check(!db.lookup_legacy_discovery_judge(run));
+    run["prompt"]["work"] = "PL010";
+    run["request"]["body"]["model"] = "other";
+    rejects([&] { db.lookup_legacy_discovery_judge(run); });
+    run["request_sha256"] = sha256_hex(run["request"].dump());
+    check(!db.lookup_legacy_discovery_judge(run));
 }
 } // namespace
 int main() try {

@@ -284,8 +284,10 @@ export J evaluate(const J &request, const S &raw) {
 }
 
 export J prepare(const ProviderConfig &config, const J &graph, bool compact,
-                 const S &mode, const J &topics = nullptr,
-                 const S &issue = "") {
+                 const S &mode, const J &topics = nullptr, const S &issue = "",
+                 bool document_voice = false) {
+    require(!document_voice || (!compact && topics.is_null() && issue.empty()),
+            "Voz documental requer E2");
     require(config.format == "schema" && config.provider != "ollama",
             "Use resposta estruturada via chat/completions");
     const auto contract = schema();
@@ -303,8 +305,12 @@ export J prepare(const ProviderConfig &config, const J &graph, bool compact,
         require(!focus.is_null(), "Questão inexistente: " + issue);
     }
     const auto data = payload(graph, compact, focus);
-    const auto system = read_kg_input(
+    auto system = read_kg_input(
         "tools/knowledge_graph/prompts/consolidation_v1.system.txt");
+    if (document_voice) {
+        system += read_kg_input(
+            "tools/knowledge_graph/prompts/document_voice_v1.system.txt");
+    }
     const auto user = data.dump();
     auto request =
         chat_request(config, system, user, contract, "kg_consolidation_v1");
@@ -321,7 +327,8 @@ export J prepare(const ProviderConfig &config, const J &graph, bool compact,
     J meta = {{"kind", "kg-consolidation-v1"},
               {"work", data.at("work")},
               {"sources", sources},
-              {"variant", compact           ? "E1"
+              {"variant", document_voice    ? "E2.1"
+                          : compact         ? "E1"
                           : focus.is_null() ? "E2"
                                             : "E3"},
               {"issue", issue},

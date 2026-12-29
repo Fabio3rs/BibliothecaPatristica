@@ -143,6 +143,33 @@ export class RunStore {
     }
 
   public:
+    // Older blind judgments included the entire discovery report's digest
+    // in the key. Only reuse validated answers for the same request and
+    // remaining provenance, even if the report was regenerated from cache.
+    std::optional<Json> lookup_legacy_discovery_judge(const Json &out) {
+        const auto &prompt = out.at("prompt");
+        if (out.at("mode") != "execute" ||
+            prompt.at("kind") != "kg-discovery-judge-v1" ||
+            prompt.contains("parent_sha256")) {
+            return std::nullopt;
+        }
+        const auto digest = sha256_hex(out.at("request").dump());
+        if (digest != out.at("request_sha256").get<Str>()) {
+            throw std::invalid_argument("Identificação de execução inválida");
+        }
+        auto s = query(
+            "SELECT id,result FROM kg_runs_v1 WHERE mode='execute' "
+            "AND request_sha256=? AND status='valid' AND result IS NOT NULL "
+            "AND json_type(prompt,'$.parent_sha256')='text' "
+            "AND json_remove(prompt,'$.parent_sha256')=? ORDER BY id DESC LIMIT 1",
+            {digest, prompt.dump()});
+        if (!row(s)) {
+            return std::nullopt;
+        }
+        return Json{{"run_id", sqlite3_column_int64(s, 0)},
+                    {"result", Json::parse(sqlite3_column_string(s.get(), 1))}};
+    }
+
     // Inspect a live request without reserving it or modifying the history.
     std::optional<Json> lookup_execution(const Json &out) {
         auto s = query(

@@ -16,6 +16,8 @@ struct Options {
     static constexpr argparse::info argparse_info{
         .description = "Consolidação de uma obra, offline por padrão"};
     argparse::positional<S> graph{.help = "JSON de kg-consolidate.cpp"};
+    argparse::flag document_voice{
+        .help = "E2.1, interpretar a voz no documento local"};
     argparse::flag compact{.help = "E1, omitir citações (padrão E2)"};
     argparse::option<S> topics{.help = "E3, JSON da resposta compacta"};
     argparse::option<S> issue{.help = "E3, ID da questão"};
@@ -73,7 +75,7 @@ int main(int argc, char **argv) try {
                                       replay       ? "replay"
                                       : *o.execute ? "execute"
                                                    : "dry_run",
-                                      topics, *o.issue);
+                                      topics, *o.issue, *o.document_voice);
     if (validate) {
         const auto report = consolidation::validate(
             out.at("request"), parse_json(read_kg_input(*o.validate)));

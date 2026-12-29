@@ -108,9 +108,28 @@ int main() try {
     warning["warnings"][0]["source_ids"].push_back("u:loose");
     check(valid(warning), "Aviso com evidência avulsa visível");
     check(consolidation::validate(compact.at("request"), warning).at("valid") ==
-              false, "Evidência avulsa ausente no modo compacto");
+              false,
+          "Evidência avulsa ausente no modo compacto");
     warning["positions"][0]["evidence_ids"] = {"u:loose"};
     check(!valid(warning), "Evidência avulsa como suporte de posição");
+    auto original = consolidation::prepare(config, graph, false, "dry_run");
+    auto voice = consolidation::prepare(config, graph, false, "dry_run",
+                                        nullptr, "", true);
+    check(voice.at("prompt").at("variant") == "E2.1" &&
+              voice.at("prompt").at("user_sha256") ==
+                  original.at("prompt").at("user_sha256") &&
+              voice.at("prompt").at("schema_sha256") ==
+                  original.at("prompt").at("schema_sha256") &&
+              voice.at("request_sha256") != original.at("request_sha256"),
+          "Voz documental E2.1");
+    bool incompatible = false;
+    try {
+        consolidation::prepare(config, graph, true, "dry_run", nullptr, "",
+                               true);
+    } catch (const std::invalid_argument &) {
+        incompatible = true;
+    }
+    check(incompatible, "Voz documental em modo compacto");
     check_stream(config, graph, answer);
     auto mixed = answer;
     auto local = answer.at("relations").at(0);

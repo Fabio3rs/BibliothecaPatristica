@@ -1,0 +1,30 @@
+{
+  "schema_version": "kg-relation-discovery-v1",
+  "decisions": [
+    {
+      "pair_id": "b1",
+      "outcome": "LINKED",
+      "relations": [
+        {
+          "predicate": "PARTIAL_AGREEMENT",
+          "from_position_id": null,
+          "basis": "inferred",
+          "scope": "Recusa de comparecer à convocação de Júlio em Roma.",
+          "left_evidence_ids": ["s1:e11"],
+          "right_evidence_ids": ["s2:e7"],
+          "justification": "Ambos afirmam a recusa. A primeira posição também relata os convites em Sardica, e a segunda avalia a justiça de negar a comunhão."
+        },
+        {
+          "predicate": "SUPPORTS",
+          "from_position_id": "p21",
+          "basis": "inferred",
+          "scope": "Fundamento para manter a comunhão com os acusados.",
+          "left_evidence_ids": ["s1:e11"],
+          "right_evidence_ids": ["s2:e6", "s2:e7"],
+          "justification": "A recusa relatada em p21 enfraquece a acusação ao impedir seu exame contraditório. Em p26 ela contribui, junto ao testemunho dos bispos, para a conclusão de que negar comunhão seria injusto."
+        }
+      ],
+      "note": null
+    }
+  ]
+}

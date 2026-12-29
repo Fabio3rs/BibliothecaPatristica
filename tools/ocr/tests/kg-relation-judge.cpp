@@ -150,6 +150,39 @@ int main() try {
         "none":["discursive","attribution","terminological"],"insufficient":[],
         "justification":"teste","missing_context":[]})");
     expect(multi, "CONFIRMED_WITH_ADDITIONS");
+    auto voice = precise("j2.3");
+    auto prior = multi;
+    prior["status"] = "valid";
+    prior["validation"] = relation_judge::validate(multi.at("request"), trial);
+    prior["comparisons"] = relation_judge::compare(multi, trial);
+    prior["positions"] = trial.at("positions");
+    check(content(multi) == content(voice) &&
+              multi.at("request_sha256") != voice.at("request_sha256") &&
+              relation_judge::previous_answer(voice, prior, true) == trial &&
+              relation_judge::previous_answer(multi, prior, false) == trial,
+          "Reprodução J2.2 e J2.3");
+    bool incompatible = false;
+    try {
+        relation_judge::previous_answer(precise("j2.3", true), prior, true);
+    } catch (const std::invalid_argument &) {
+        incompatible = true;
+    }
+    check(incompatible, "Histórico de outra orientação");
+    auto &first = trial["positions"][0];
+    check(relation_judge::cohort(first) == "control", "Controle aceito");
+    first["presentation"] = "partially_supported";
+    check(relation_judge::cohort(first) == "uncertain", "Posição parcial");
+    first["presentation"] = "unsupported";
+    check(relation_judge::cohort(first) == "rejected", "Posição recusada");
+    auto annotated = relation_judge::compare(multi, trial)[0]["references"][0];
+    auto diagnostic = annotated.at("assessment");
+    check(annotated.at("agreement") == false &&
+              diagnostic.at("predicate_match") == true &&
+              diagnostic.at("direction_match") == true &&
+              diagnostic.at("endpoint_issues").at("left").at("presentation") ==
+                  "unsupported",
+          "Separação de modalidade e direção");
+    first["presentation"] = "supported";
     trial["positions"][0]["polarity"] = "unsupported";
     expect(multi, "INVALID_ENDPOINT");
     trial["positions"][0]["polarity"] = "supported";
