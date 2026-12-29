@@ -15,6 +15,7 @@ import difflib
 import hashlib
 import json
 import sqlite3
+import time
 from pathlib import Path
 from typing import Any
 
@@ -109,7 +110,18 @@ def connect_versions_db(path: Path) -> sqlite3.Connection:
     con = sqlite3.connect(str(path), timeout=30.0)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA busy_timeout = 30000")
-    con.execute("PRAGMA journal_mode = WAL")
+    # Na primeira abertura simultânea, a mudança para WAL pode retornar
+    # SQLITE_BUSY imediatamente, mesmo com busy_timeout configurado.
+    deadline = time.monotonic() + 30
+    while True:
+        try:
+            con.execute("PRAGMA journal_mode = WAL")
+            break
+        except sqlite3.OperationalError as exc:
+            if str(exc) != "database is locked" or time.monotonic() >= deadline:
+                con.close()
+                raise
+            time.sleep(0.05)
     con.execute("PRAGMA foreign_keys = ON")
     con.execute("PRAGMA synchronous = NORMAL")
     return con
@@ -208,12 +220,14 @@ def record_ocr_result(
     duration_ms: float | None = None,
     meta_json: str | None = None,
     image_hash: str | None = None,
+    make_current: bool = True,
 ) -> int:
     """Registra uma versão de OCR para uma página.
 
     * Idempotente: mesma ``image_hash`` + ``engine_version_id`` + ``text_hash``
       → retorna o ``id`` existente sem duplicar.
     * Atômico: usa ``BEGIN IMMEDIATE`` para ``UPDATE is_current + INSERT``.
+    * Com ``make_current=False``, insere um rascunho sem alterar a versão vigente.
     * Se ``image_hash`` não for fornecido, calcula a partir de ``image_path``.
     """
     if image_hash is None:
@@ -232,18 +246,19 @@ def record_ocr_result(
     # -- Transação atômica: desativar anteriores + inserir novo -------------
     con.execute("BEGIN IMMEDIATE")
     try:
-        con.execute(
-            """UPDATE ocr_results
-               SET is_current = 0, updated_at = datetime('now')
-               WHERE volume_id = ? AND page_num = ? AND is_current = 1""",
-            (volume_id, page_num),
-        )
+        if make_current:
+            con.execute(
+                """UPDATE ocr_results
+                   SET is_current = 0, updated_at = datetime('now')
+                   WHERE volume_id = ? AND page_num = ? AND is_current = 1""",
+                (volume_id, page_num),
+            )
         cur = con.execute(
             """INSERT INTO ocr_results
                (volume_id, page_num, image_path, image_hash, engine_version_id,
                 text_content, text_hash, is_current, reprocess_reason, meta_json,
                 duration_ms)
-               VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)""",
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
                 volume_id,
                 page_num,
@@ -252,6 +267,7 @@ def record_ocr_result(
                 engine_version_id,
                 text_content,
                 text_hash,
+                int(make_current),
                 reprocess_reason,
                 meta_json,
                 duration_ms,

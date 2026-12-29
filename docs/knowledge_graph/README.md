@@ -4,8 +4,10 @@ Este índice reúne o trabalho de descoberta do benchmark, o playground de extra
 as decisões de interpretação e os resultados observados. O objetivo é um **grafo
 navegável da Patrística**, com fontes inspecionáveis e possibilidade de revisão.
 
-**Comece pelo [balanço de 26 de dezembro de 2026](estado_e_resultados_2026-12-26.md).**
-Ele reúne os estudos de tokens e fronteiras, a extração por obra, os cruzamentos
+**[Arquitetura, estado do piloto e marcos de validação](arquitetura_e_marcos.md)** — 28/12/2026. Da página física à busca multilíngue, com os resultados de D, E2 e o planejamento de J2.
+
+**O [balanço de 26 de dezembro de 2026](estado_e_resultados_2026-12-26.md)**
+reúne os estudos de tokens e fronteiras, a extração por obra, os cruzamentos
 com índices e Bíblia, a reconciliação e os experimentos em aberto. No piloto PL010,
 a delimitação reproduziu o manifesto manual e a reconciliação localizou 112 das
 113 evidências. A avaliação semântica permanece aberta.
@@ -22,6 +24,17 @@ a delimitação reproduziu o manifesto manual e a reconciliação localizou 112 
 4. [Playground em C++23 por obra](kg_work_cpp.md) delimita trechos UTF-8 e prepara, envia ou reproduz pedidos de extração por obra e seção.
 5. [Resumos v2 e fronteiras das obras](kg_resumos_v2.md) avalia a cobertura do banco e as transições no piloto PL010.
 6. [POC de delimitação em C++23](kg_boundaries_cpp.md) gera um manifesto candidato e cruza rubricas e referências bíblicas.
+7. [Busca híbrida e candidatos a relações](kg_search_cpp.md) compara embeddings locais, busca lexical e referências no PL010.
+8. [Índice de questões por obra](kg_index_cpp.md) separa titular, voz, referências e relações entre argumentos com evidência verificável.
+9. [Índice v2 com âncoras integradas](kg_index_v2_cpp.md) reconcilia grafias, recortes de OCR e formas latinas.
+10. [Referências bíblicas e vínculos por extremidade](kg_scripture_cpp.md) documenta o inventário sem LLM e a auditoria de suporte no replay.
+11. [Inventário offline por volume](kg_volume_cpp.md) identifica obras candidatas, páginas compartilhadas e pendências de delimitação.
+12. [Fronteiras v2 e planejamento por seção](kg_boundaries_v2_cpp.md) cruza os índices, os resumos e o OCR e simula chamadas por orçamento.
+13. [Obra integral, contexto e agrupamentos](kg_mix_cpp.md) compara cinco estratégias nos mesmos trechos dos Fragmenta historica.
+14. [Recuperação no meio da janela](kg_contexto_posicao.md) reúne os resultados para GPT‑6.2 e 6.3 e propõe um teste no PL010.
+15. [Expansão do KG por tamanho do OCR](kg_expansion_cpp.md) mede a saída visível, o raciocínio informado e a densidade das extrações.
+16. [Contexto de leitura e escopo de extração](kg_contexto_escopo.md) compara as citações de cada unidade nas extrações isolada, contextualizada e integral.
+17. [Censo de tokens do OCR](kg_token_census.md) mede páginas, blocos e obras e simula os cortes de 8k a 12k.
 
 ## Leitura principal
 

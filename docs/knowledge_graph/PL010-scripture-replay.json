@@ -1,0 +1,636 @@
+{
+  "work": "PL010_contra_arianos_auxentium",
+  "request_sha256": "262da5ba165f26bdd84c9ba0992054cdc0a350eb1a790994d484f7589e590351",
+  "strict_errors": [
+    "entities[19].forms[0]:not_found",
+    "entities[20].forms[0]:not_found",
+    "entities[30].forms[0]:missing_term",
+    "links[10].source_anchor:not_found"
+  ],
+  "reconciliation": {
+    "policy": "kg-anchor-reconciliation-v2",
+    "valid": false,
+    "semantic_support": "not_evaluated",
+    "anchors": {
+      "total": 139,
+      "located": 139,
+      "by_method": {
+        "cross_block": 1,
+        "editorial_gap": 1,
+        "literal": 135,
+        "locator_recovered": 1,
+        "morphological": 1
+      }
+    },
+    "scripture": {
+      "additional_candidates": [
+        {
+          "argument_usage": "unassigned",
+          "book": "Isaiah",
+          "canonical_candidates": [
+            {
+              "book": "Isaiah",
+              "chapter": 1,
+              "text": "Audite, cæli, et auribus percipe, terra, quoniam Dominus locutus est. Filios enutrivi, et exaltavi; ipsi autem spreverunt me.",
+              "verse": 2
+            }
+          ],
+          "chapter": 1,
+          "locator": "PL010:p312:b15@0",
+          "manual_candidate_verses": [
+            {
+              "book": "Exodus",
+              "chapter": 4,
+              "text": "Dicesque ad eum: Hæc dicit Dominus: Filius meus primogenitus Israël.",
+              "verse": 22
+            }
+          ],
+          "manual_reading": {
+            "column": 616,
+            "facsimile": "teste/PL010/images/PL010-312.png",
+            "locator": "PL010:p312:b15@0",
+            "ocr_reference": "Esai. I, 2",
+            "printed_reference": "Esai. I, 2",
+            "review_candidate": {
+              "basis": "thematic_parallel",
+              "book": "Exodus",
+              "chapter": 4,
+              "verse": 22
+            },
+            "span_sha256": "1d182004d3d0266110d99348277a507b5e468993562a2a4c4e2d36931f9ee5ac"
+          },
+          "mentions": [],
+          "occurrences": [],
+          "ocr_reference": "Esai. I, 2",
+          "review_required": true,
+          "span": {
+            "end_byte": 220,
+            "locator": "PL010:p312:b15",
+            "start_byte": 210
+          },
+          "verse": 2
+        }
+      ],
+      "markers": [
+        {
+          "canonical_candidates": [
+            {
+              "book": "I John",
+              "chapter": 2,
+              "text": "Filioli, novissima hora est: et sicut audistis quia antichristus venit, et nunc antichristi multi facti sunt; unde scimus, quia novissima hora est.",
+              "verse": 18
+            }
+          ],
+          "indices_agree": true,
+          "locator": "PL010:p309:b9@0",
+          "marker_evidence_id": "__marker_R1",
+          "mentions": [
+            {
+              "canonical_key": "vulgate-clementine|1 joao|2:18",
+              "mention_id": 276995,
+              "origin": "ocr"
+            }
+          ],
+          "occurrences": [
+            {
+              "book_key": "1 joao",
+              "chapter": 2,
+              "is_range": 0,
+              "occurrence_id": 228548,
+              "open_ended": 0,
+              "ref_norm": "1 João 2,18",
+              "status": "normalized",
+              "verse": 18
+            }
+          ],
+          "ocr_reference": "I Joan. II, 18",
+          "position_resolved": true,
+          "reference_id": "R1",
+          "review_required": false,
+          "span": {
+            "end_byte": 250,
+            "locator": "PL010:p309:b9",
+            "start_byte": 236
+          }
+        },
+        {
+          "canonical_candidates": [
+            {
+              "book": "John",
+              "chapter": 20,
+              "text": "Cum ergo sero esset die illo, una sabbatorum, et fores essent clausæ, ubi erant discipuli congregati propter metum Judæorum: venit Jesus, et stetit in medio, et dixit eis: Pax vobis.",
+              "verse": 19
+            }
+          ],
+          "indices_agree": true,
+          "locator": "PL010:p309:b8@0",
+          "marker_evidence_id": "__marker_R2",
+          "mentions": [
+            {
+              "canonical_key": "vulgate-clementine|joao|20:19",
+              "mention_id": 276994,
+              "origin": "ocr"
+            }
+          ],
+          "occurrences": [
+            {
+              "book_key": "joao",
+              "chapter": 20,
+              "is_range": 0,
+              "occurrence_id": 228547,
+              "open_ended": 0,
+              "ref_norm": "São João 20,19",
+              "status": "normalized",
+              "verse": 19
+            }
+          ],
+          "ocr_reference": "Joan. xx, 19",
+          "position_resolved": true,
+          "reference_id": "R2",
+          "review_required": false,
+          "span": {
+            "end_byte": 500,
+            "locator": "PL010:p309:b8",
+            "start_byte": 488
+          }
+        },
+        {
+          "canonical_candidates": [
+            {
+              "book": "II Corinthians",
+              "chapter": 11,
+              "text": "Et non mirum: ipse enim Satanas transfigurat se in angelum lucis.",
+              "verse": 14
+            }
+          ],
+          "indices_agree": true,
+          "locator": "PL010:p310:b7@0",
+          "marker_evidence_id": "__marker_R3",
+          "mentions": [
+            {
+              "canonical_key": "vulgate-clementine|2 corintios|11:14",
+              "mention_id": 276996,
+              "origin": "ocr"
+            }
+          ],
+          "occurrences": [
+            {
+              "book_key": "2 corintios",
+              "chapter": 11,
+              "is_range": 0,
+              "occurrence_id": 228549,
+              "open_ended": 0,
+              "ref_norm": "2 Coríntios 11,14",
+              "status": "normalized",
+              "verse": 14
+            }
+          ],
+          "ocr_reference": "II Cor. xi, 14",
+          "position_resolved": true,
+          "reference_id": "R3",
+          "review_required": false,
+          "span": {
+            "end_byte": 360,
+            "locator": "PL010:p310:b7",
+            "start_byte": 346
+          }
+        },
+        {
+          "canonical_candidates": [
+            {
+              "book": "John",
+              "chapter": 10,
+              "text": "Ego et Pater unum sumus.",
+              "verse": 30
+            }
+          ],
+          "indices_agree": true,
+          "locator": "PL010:p310:b13@0",
+          "marker_evidence_id": "__marker_R4",
+          "mentions": [
+            {
+              "canonical_key": "vulgate-clementine|joao|10:30",
+              "mention_id": 276997,
+              "origin": "ocr"
+            }
+          ],
+          "occurrences": [
+            {
+              "book_key": "joao",
+              "chapter": 10,
+              "is_range": 0,
+              "occurrence_id": 228550,
+              "open_ended": 0,
+              "ref_norm": "São João 10,30",
+              "status": "normalized",
+              "verse": 30
+            }
+          ],
+          "ocr_reference": "Joan. x, 30",
+          "position_resolved": true,
+          "reference_id": "R4",
+          "review_required": false,
+          "span": {
+            "end_byte": 708,
+            "locator": "PL010:p310:b13",
+            "start_byte": 697
+          }
+        },
+        {
+          "canonical_candidates": [
+            {
+              "book": "Exodus",
+              "chapter": 7,
+              "text": "Dixitque Dominus ad Moysen: Ecce constitui te Deum Pharaonis: et Aaron frater tuus erit propheta tuus.",
+              "verse": 1
+            }
+          ],
+          "indices_agree": true,
+          "locator": "PL010:p312:b15@0",
+          "marker_evidence_id": "__marker_R5",
+          "mentions": [
+            {
+              "canonical_key": "vulgate-clementine|exodo|7:1",
+              "mention_id": 276999,
+              "origin": "ocr"
+            }
+          ],
+          "occurrences": [
+            {
+              "book_key": "exodo",
+              "chapter": 7,
+              "is_range": 0,
+              "occurrence_id": 228552,
+              "open_ended": 0,
+              "ref_norm": "Êxodo 7,1",
+              "status": "normalized",
+              "verse": 1
+            }
+          ],
+          "ocr_reference": "Exod. VII, 1",
+          "position_resolved": true,
+          "reference_id": "R5",
+          "review_required": false,
+          "span": {
+            "end_byte": 118,
+            "locator": "PL010:p312:b15",
+            "start_byte": 106
+          }
+        },
+        {
+          "alternative_for_review": [
+            {
+              "book": "John",
+              "chapter": 17,
+              "text": "Hæc est autem vita æterna: ut cognoscant te, solum Deum verum, et quem misisti Jesum Christum.",
+              "verse": 3
+            }
+          ],
+          "canonical_candidates": [
+            {
+              "book": "John",
+              "chapter": 16,
+              "text": "Hæc autem vobis ab initio non dixi, quia vobiscum eram. Et nunc vado ad eum qui misit me; et nemo ex vobis interrogat me: Quo vadis?",
+              "verse": 5
+            }
+          ],
+          "indices_agree": true,
+          "locator": "PL010:p313:b6@0",
+          "manual_candidate_verses": [
+            {
+              "book": "John",
+              "chapter": 17,
+              "text": "Hæc est autem vita æterna: ut cognoscant te, solum Deum verum, et quem misisti Jesum Christum.",
+              "verse": 3
+            }
+          ],
+          "manual_reading": {
+            "column": 618,
+            "facsimile": "teste/PL010/images/PL010-313.png",
+            "locator": "PL010:p313:b6@0",
+            "ocr_reference": "Joan. xvI, 5",
+            "printed_reference": "Joan. XVII, 3",
+            "review_candidate": {
+              "basis": "facsimile",
+              "book": "John",
+              "chapter": 17,
+              "verse": 3
+            },
+            "span_sha256": "bd7f67b23a2ea8494d1ba65873f5e9c6dccaf883640a6f333c07a430b2358cca"
+          },
+          "marker_evidence_id": "__marker_R6",
+          "mentions": [
+            {
+              "canonical_key": "vulgate-clementine|joao|16:5",
+              "mention_id": 277000,
+              "origin": "ocr"
+            }
+          ],
+          "occurrences": [
+            {
+              "book_key": "joao",
+              "chapter": 16,
+              "is_range": 0,
+              "occurrence_id": 228553,
+              "open_ended": 0,
+              "ref_norm": "São João 16,5",
+              "status": "normalized",
+              "verse": 5
+            }
+          ],
+          "ocr_reference": "Joan. xvI, 5",
+          "position_resolved": true,
+          "reference_id": "R6",
+          "review_required": true,
+          "span": {
+            "end_byte": 150,
+            "locator": "PL010:p313:b6",
+            "start_byte": 138
+          }
+        },
+        {
+          "canonical_candidates": [
+            {
+              "book": "Matthew",
+              "chapter": 28,
+              "text": "euntes ergo docete omnes gentes: baptizantes eos in nomine Patris, et Filii, et Spiritus Sancti:",
+              "verse": 19
+            }
+          ],
+          "indices_agree": true,
+          "locator": "PL010:p313:b6@0",
+          "marker_evidence_id": "__marker_R7",
+          "mentions": [
+            {
+              "canonical_key": "vulgate-clementine|mateus|28:19",
+              "mention_id": 277001,
+              "origin": "ocr"
+            }
+          ],
+          "occurrences": [
+            {
+              "book_key": "mateus",
+              "chapter": 28,
+              "is_range": 0,
+              "occurrence_id": 228554,
+              "open_ended": 0,
+              "ref_norm": "São Mateus 28,19",
+              "status": "normalized",
+              "verse": 19
+            }
+          ],
+          "ocr_reference": "Matth. xxvIII,\n    19",
+          "position_resolved": true,
+          "reference_id": "R7",
+          "review_required": false,
+          "span": {
+            "end_byte": 871,
+            "locator": "PL010:p313:b6",
+            "start_byte": 850
+          }
+        },
+        {
+          "canonical_candidates": [
+            {
+              "book": "I Corinthians",
+              "chapter": 8,
+              "text": "nobis tamen unus est Deus, Pater, ex quo omnia, et nos in illum: et unus Dominus Jesus Christus, per quem omnia, et nos per ipsum.",
+              "verse": 6
+            }
+          ],
+          "indices_agree": true,
+          "locator": "PL010:p313:b6@0",
+          "marker_evidence_id": "__marker_R8",
+          "mentions": [
+            {
+              "canonical_key": "vulgate-clementine|1 corintios|8:6",
+              "mention_id": 277002,
+              "origin": "ocr"
+            }
+          ],
+          "occurrences": [
+            {
+              "book_key": "1 corintios",
+              "chapter": 8,
+              "is_range": 0,
+              "occurrence_id": 228555,
+              "open_ended": 0,
+              "ref_norm": "1 Coríntios 8,6",
+              "status": "normalized",
+              "verse": 6
+            }
+          ],
+          "ocr_reference": "I Cor. vIII, 6",
+          "position_resolved": true,
+          "reference_id": "R8",
+          "review_required": false,
+          "span": {
+            "end_byte": 1208,
+            "locator": "PL010:p313:b6",
+            "start_byte": 1194
+          }
+        }
+      ],
+      "recovered_uses": 8,
+      "semantic_support": "not_evaluated",
+      "uses": [
+        {
+          "argument_id": "A01",
+          "reference_id": "R2",
+          "same_span": true,
+          "semantic_support": "not_evaluated",
+          "status": "marker_recovered",
+          "usage": "alludes",
+          "usage_evidence_ids": [
+            "E02"
+          ]
+        },
+        {
+          "argument_id": "A03",
+          "reference_id": "R1",
+          "same_span": true,
+          "semantic_support": "not_evaluated",
+          "status": "marker_recovered",
+          "usage": "cites",
+          "usage_evidence_ids": [
+            "E05"
+          ]
+        },
+        {
+          "argument_id": "A09",
+          "reference_id": "R3",
+          "same_span": false,
+          "semantic_support": "not_evaluated",
+          "status": "marker_recovered",
+          "usage": "alludes",
+          "usage_evidence_ids": [
+            "E22"
+          ]
+        },
+        {
+          "argument_id": "A12",
+          "reference_id": "R4",
+          "same_span": true,
+          "semantic_support": "not_evaluated",
+          "status": "marker_recovered",
+          "usage": "interprets",
+          "usage_evidence_ids": [
+            "E28",
+            "E29"
+          ]
+        },
+        {
+          "argument_id": "A16",
+          "reference_id": "R5",
+          "same_span": true,
+          "semantic_support": "not_evaluated",
+          "status": "marker_recovered",
+          "usage": "cites",
+          "usage_evidence_ids": [
+            "E71"
+          ]
+        },
+        {
+          "argument_id": "A29",
+          "reference_id": "R6",
+          "same_span": true,
+          "semantic_support": "not_evaluated",
+          "status": "marker_recovered",
+          "usage": "cites",
+          "usage_evidence_ids": [
+            "E100"
+          ]
+        },
+        {
+          "argument_id": "A29",
+          "reference_id": "R7",
+          "same_span": true,
+          "semantic_support": "not_evaluated",
+          "status": "marker_recovered",
+          "usage": "cites",
+          "usage_evidence_ids": [
+            "E102",
+            "E103"
+          ]
+        },
+        {
+          "argument_id": "A30",
+          "reference_id": "R8",
+          "same_span": true,
+          "semantic_support": "not_evaluated",
+          "status": "marker_recovered",
+          "usage": "cites",
+          "usage_evidence_ids": [
+            "E106"
+          ]
+        }
+      ],
+      "version": "VulgClementine"
+    },
+    "link_support": {
+      "both_supported": 18,
+      "checked_endpoints": 50,
+      "complete": true,
+      "review_groups": [
+        {
+          "argument": "A03",
+          "evidence_ids": [
+            "__anchor_23"
+          ],
+          "members": [
+            {
+              "link": 1,
+              "side": "source"
+            },
+            {
+              "link": 2,
+              "side": "target"
+            },
+            {
+              "link": 24,
+              "side": "target"
+            }
+          ],
+          "nearest": {
+            "gap_bytes": 1,
+            "id": "E06"
+          }
+        },
+        {
+          "argument": "A05",
+          "evidence_ids": [
+            "__anchor_45"
+          ],
+          "members": [
+            {
+              "link": 3,
+              "side": "source"
+            }
+          ],
+          "nearest": {
+            "gap_bytes": 2,
+            "id": "E09"
+          }
+        },
+        {
+          "argument": "A18",
+          "evidence_ids": [
+            "__anchor_112"
+          ],
+          "members": [
+            {
+              "link": 11,
+              "side": "source"
+            }
+          ],
+          "nearest": {
+            "gap_bytes": 51,
+            "id": "E67"
+          }
+        },
+        {
+          "argument": "A27",
+          "evidence_ids": [
+            "__anchor_129"
+          ],
+          "members": [
+            {
+              "link": 19,
+              "side": "target"
+            }
+          ],
+          "nearest": {
+            "gap_bytes": 25,
+            "id": "E94"
+          }
+        },
+        {
+          "argument": "A33",
+          "evidence_ids": [
+            "__anchor_136"
+          ],
+          "members": [
+            {
+              "link": 23,
+              "side": "source"
+            }
+          ],
+          "nearest": {
+            "gap_bytes": 44,
+            "id": "E60"
+          }
+        }
+      ],
+      "supported_endpoints": 43
+    },
+    "errors": [
+      "A03 → A02 (source): Vínculo sem evidência sobreposta ao argumento: A03",
+      "A04 → A03 (target): Vínculo sem evidência sobreposta ao argumento: A03",
+      "A05 → A06 (source): Vínculo sem evidência sobreposta ao argumento: A05",
+      "A18 → A17 (source): Vínculo sem evidência sobreposta ao argumento: A18",
+      "A29 → A27 (target): Vínculo sem evidência sobreposta ao argumento: A27",
+      "A33 → A19 (source): Vínculo sem evidência sobreposta ao argumento: A33",
+      "A34 → A03 (target): Vínculo sem evidência sobreposta ao argumento: A03"
+    ]
+  }
+}

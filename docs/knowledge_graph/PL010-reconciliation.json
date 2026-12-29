@@ -1,0 +1,224 @@
+{
+  "work": "PL010_contra_arianos_auxentium",
+  "request_sha256": "262da5ba165f26bdd84c9ba0992054cdc0a350eb1a790994d484f7589e590351",
+  "model": "gpt-5.4-2026-03-05",
+  "analysis_sha256": "9ea785e561f2a705b21696fe34eefa4c71313689e2afd0bb898ef0908d7e7167",
+  "strict": {
+    "valid": false,
+    "errors": [
+      "entities[19].forms[0]:not_found",
+      "entities[20].forms[0]:not_found",
+      "entities[30].forms[0]:missing_term",
+      "links[10].source_anchor:not_found"
+    ],
+    "anchors": {
+      "total": 139,
+      "literal": 135,
+      "whitespace": 0,
+      "unresolved": 4
+    }
+  },
+  "reconciliation": {
+    "policy": "kg-anchor-reconciliation-v1",
+    "valid": false,
+    "semantic_support": "not_evaluated",
+    "projection_schema_valid": true,
+    "errors": [
+      "A01: Referência sem citação literal no trecho: R2",
+      "A03: Referência sem citação literal no trecho: R1",
+      "A09: Referência sem citação literal no trecho: R3",
+      "A12: Referência sem citação literal no trecho: R4",
+      "A16: Referência sem citação literal no trecho: R5",
+      "A29: Referência sem citação literal no trecho: R6",
+      "A30: Referência sem citação literal no trecho: R8",
+      "A03 → A02: Vínculo sem evidência sobreposta ao argumento: A03",
+      "A04 → A03: Vínculo sem evidência sobreposta ao argumento: A03",
+      "A05 → A06: Vínculo sem evidência sobreposta ao argumento: A05",
+      "A29 → A27: Vínculo sem evidência sobreposta ao argumento: A27",
+      "A33 → A19: Vínculo sem evidência sobreposta ao argumento: A33",
+      "A34 → A03: Vínculo sem evidência sobreposta ao argumento: A03"
+    ],
+    "review": [],
+    "anchors": {
+      "total": 139,
+      "located": 139,
+      "unresolved": 0,
+      "by_method": {
+        "cross_block": 1,
+        "editorial_gap": 1,
+        "literal": 135,
+        "locator_recovered": 1,
+        "morphological": 1
+      },
+      "review": [
+        "entities[20].forms[0]:check_reading_order_and_attribution",
+        "entities[30].forms[0]:check_morphology",
+        "links[1].source_anchor:outside_previous_support",
+        "links[2].target_anchor:outside_previous_support",
+        "links[3].source_anchor:outside_previous_support",
+        "links[10].source_anchor:check_omitted_note",
+        "links[11].source_anchor:outside_previous_support",
+        "links[19].target_anchor:outside_previous_support",
+        "links[23].source_anchor:outside_previous_support",
+        "links[24].target_anchor:outside_previous_support"
+      ],
+      "recovered_matches": [
+        {
+          "lexical_match": "literal",
+          "method": "locator_recovered",
+          "path": "entities[19].forms[0]",
+          "position_resolved": true,
+          "review_required": false,
+          "section": "s2",
+          "segments": [
+            {
+              "end_byte": 1632,
+              "evidence_id": "__anchor_24",
+              "locator": "PL010:p313:b4",
+              "quote": "sicut accepi de sanctis\n    Scripturis, credidi, et credo",
+              "start_byte": 1575
+            }
+          ],
+          "semantic_support": "not_evaluated",
+          "submitted_locator": "PL010:p313:b6@0"
+        },
+        {
+          "lexical_match": "literal",
+          "method": "cross_block",
+          "path": "entities[20].forms[0]",
+          "position_resolved": true,
+          "review": "check_reading_order_and_attribution",
+          "review_required": true,
+          "section": "s2",
+          "segments": [
+            {
+              "end_byte": 1904,
+              "evidence_id": "__anchor_25",
+              "locator": "PL010:p313:b4",
+              "quote": "secundum quod",
+              "start_byte": 1891
+            },
+            {
+              "end_byte": 30,
+              "evidence_id": "__anchor_25_2",
+              "locator": "PL010:p313:b6",
+              "quote": "scriptum est in Evangelio",
+              "start_byte": 5
+            }
+          ],
+          "semantic_support": "not_evaluated",
+          "submitted_locator": "PL010:p313:b6@0"
+        },
+        {
+          "lexical_match": "morphological",
+          "method": "morphological",
+          "morphology": {
+            "alternative_lexemes": [
+              {
+                "dictionary": "general",
+                "dictionary_form": "rego, regere, rexi, rectus",
+                "entry_id": 33264,
+                "part_of_speech": "verb",
+                "readings": [
+                  {
+                    "conjugation": 3,
+                    "mood": "indicative",
+                    "number": "singular",
+                    "person": 2,
+                    "tense": "present",
+                    "variant": 1,
+                    "voice": "active"
+                  }
+                ]
+              }
+            ],
+            "end_byte": 929,
+            "locator": "PL010:p311:b6",
+            "path": "entities[30].forms[0]",
+            "shared_lexemes": [
+              {
+                "dictionary": "general",
+                "dictionary_form": "rex, regis",
+                "entry_id": 33682,
+                "part_of_speech": "noun",
+                "readings": [
+                  {
+                    "case": "accusative",
+                    "declension": 3,
+                    "gender": "masculine",
+                    "number": "plural",
+                    "variant": 1
+                  },
+                  {
+                    "case": "genitive",
+                    "declension": 3,
+                    "gender": "masculine",
+                    "number": "singular",
+                    "variant": 1
+                  },
+                  {
+                    "case": "nominative",
+                    "declension": 3,
+                    "gender": "masculine",
+                    "number": "plural",
+                    "variant": 1
+                  }
+                ]
+              }
+            ],
+            "start_byte": 924,
+            "surface": "regis",
+            "term": "rex"
+          },
+          "path": "entities[30].forms[0]",
+          "position_method": "literal",
+          "position_resolved": true,
+          "review": "check_morphology",
+          "review_required": true,
+          "segments": [
+            {
+              "end_byte": 940,
+              "evidence_id": "__anchor_38",
+              "locator": "PL010:p311:b6",
+              "quote": "callidissime fidem regis\n    eludit",
+              "start_byte": 905
+            }
+          ],
+          "semantic_support": "not_evaluated",
+          "submitted_locator": "PL010:p311:b6@0"
+        },
+        {
+          "lexical_match": "literal",
+          "method": "editorial_gap",
+          "omitted": {
+            "end_byte": 386,
+            "start_byte": 356,
+            "text": "(Vid. lib. in Constant. n. 20)"
+          },
+          "path": "links[10].source_anchor",
+          "position_resolved": true,
+          "review": "check_omitted_note",
+          "review_required": true,
+          "segments": [
+            {
+              "end_byte": 355,
+              "evidence_id": "E67",
+              "locator": "PL010:p312:b14",
+              "quote": "Imago quidem Dei Christus est",
+              "start_byte": 326
+            },
+            {
+              "end_byte": 436,
+              "evidence_id": "__anchor_110_2",
+              "locator": "PL010:p312:b14",
+              "quote": ": sed et hominem imaginem Dei esse non dubium est",
+              "start_byte": 387
+            }
+          ],
+          "semantic_support": "not_evaluated",
+          "submitted_locator": "PL010:p312:b14@0"
+        }
+      ]
+    }
+  }
+}
