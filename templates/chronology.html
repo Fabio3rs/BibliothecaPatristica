@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bibliotheca · Cronologia</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f6f5f0; color:#203936; font:16px/1.5 system-ui,sans-serif }
+main { width:min(1180px,92%); margin:36px auto }
+header, nav, .line { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px }
+h1 { font:normal clamp(32px,5vw,52px) Georgia,serif; margin:6px 0 }
+small, label { font-size:13px; font-weight:600 }
+small { letter-spacing:2px; color:#426760 }
+p { margin:6px 0 }
+a, summary { color:#146253; cursor:pointer }
+section { margin:24px 0; background:white; border:1px solid #dadfd8; border-radius:12px; padding:20px }
+form { display:grid; grid-template-columns:1fr 1fr 1.4fr 1.5fr 2fr auto; gap:12px; align-items:end }
+select,input,button { background:white; color:inherit; font:15px system-ui; border:1px solid #b8c6be; border-radius:6px; padding:10px; height:44px }
+select,input { display:block; width:100%; margin-top:5px }
+label { min-width:0 }
+button { cursor:pointer }
+button:hover:not(:disabled) { background:#195847; color:white }
+button:disabled { opacity:.45; cursor:default }
+details { margin-top:16px; font-size:14px }
+#alerts { max-height:240px; overflow:auto }
+#alerts button { text-align:left; height:auto; border:none; margin:2px 0; width:100%; background:#fef2dd; color:#814312 }
+article { display:grid; grid-template-columns:150px 130px 1fr; gap:16px; padding:20px 0; border-bottom:1px solid #d6dad3 }
+article p { margin:0; font:19px/1.55 Georgia,serif; overflow-wrap:anywhere }
+article span { display:block; color:#526a64; font-size:13px }
+article strong { font-size:20px; font-weight:500 }
+mark { color:#103c32; background:#caebd9; padding:1px 3px }
+nav { padding-bottom:12px; border-bottom:2px solid #285448 }
+nav button { padding:6px 14px }
+#info { color:#87491a }
+@media(max-width:850px) {
+  main { margin:18px auto }
+  form { grid-template-columns:1fr 1fr }
+  section { padding:14px; margin:16px 0 }
+  article { grid-template-columns:1fr 1fr; gap:8px }
+  article p { grid-column:1/-1; font-size:17px }
+  nav { font-size:14px }
+}
+</style>
+<main>
+<header>
+  <div><small>BIBLIOTHECA PATRISTICA</small><h1>Marcadores cronológicos</h1><p id="stats"></p></div>
+  <a href="cronologia.json" download>Baixar JSON ↓</a>
+</header>
+<section>
+  <form id="filters">
+    <label>Coleção<select id="series"><option value="">Todas</option></select></label>
+    <label>Volume<select id="volume"></select></label>
+    <label>Expressão<select id="term"><option value="">Todas</option></select></label>
+    <label>Exibir<select id="mode">
+      <option value="">Tudo</option><option value="anchor">Datas de referência</option>
+      <option value="caps">Maiúsculas</option><option value="info">Volumes com INFO</option>
+      <option value="unknown">Sem data lida</option>
+    </select></label>
+    <label>Buscar no trecho<input id="query" type="search" placeholder="Texto ou ano"></label>
+    <button type="reset">Limpar</button>
+  </form>
+  <p id="summary"></p>
+  <details id="audit"><summary id="info"></summary>
+    <p>Em cada coleção, comparamos a mediana dos anos iniciais com a do volume anterior com datas de referência.
+    Usamos ANNO DOMINI e CIRCA ANNUM em maiúsculas no início de um bloco. Volumes sem referência ficam fora da comparação.
+    Uma queda pode refletir citações, edições ou erros de OCR. Selecione um aviso para revisar as referências do volume.</p>
+    <div id="alerts"></div>
+  </details>
+  <details><summary>Como interpretar os resultados</summary>
+    <p>O número da página é o do banco. A busca reúne palavras separadas por quebras de linha e recompõe hifens de fim de linha.
+    A grafia sem ligadura pode exigir revisão. Os números arábicos e romanos após o marcador são leituras automáticas.
+    ANTE e POST indicam limites. O traço indica uma data não reconhecida.</p>
+  </details>
+</section>
+<nav><b id="total" aria-live="polite"></b><div class="line">
+  <button id="prev" aria-label="Página anterior">←</button><span id="position"></span>
+  <button id="next" aria-label="Próxima página">→</button>
+</div></nav>
+<div id="results"></div>
+</main>
+<script type="application/json" id="data">__OCR_DATA__</script>
+<script>
+const $ = id => document.getElementById(id);
+const {terms, volumes} = JSON.parse($('data').textContent);
+const fmt = n => n.toLocaleString('pt-BR');
+const sum = fn => volumes.reduce((n,v) => n + fn(v), 0);
+const count = sum(v => v.hits.length);
+$('stats').textContent = `${fmt(count)} ocorrências em ${fmt(sum(v => v.pages))} páginas consultadas · ${volumes.length} volumes`;
+for (const s of new Set(volumes.map(v => v.series))) $('series').add(new Option(s,s));
+for (const term of terms) $('term').add(new Option(term,term));
+function options() {
+  $('volume').replaceChildren(new Option('Todos',''));
+  for (const v of volumes) {
+    if (!$('series').value || v.series === $('series').value) $('volume').add(new Option(v.id,v.id));
+  }
+}
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+const alerts = volumes.filter(v => v.info);
+function summary() {
+  const selected = volumes.filter(v => (!$('series').value || v.series === $('series').value) &&
+    (!$('volume').value || v.id === $('volume').value));
+  const dated = selected.filter(v => v.anchors);
+  $('summary').textContent = selected.length === 1
+    ? (dated.length ? `${dated[0].anchors} referência(s) · Mediana ${fmt(dated[0].median)}` : 'Sem referência para comparação') +
+      (selected[0].info ? ' · INFO · '+selected[0].info : '')
+    : `${dated.length} de ${selected.length} volumes com datas de referência`;
+}
+$('info').textContent = `INFO · ${alerts.length} possíveis inversões cronológicas`;
+for (const v of alerts) {
+  const button = element('button',v.info);
+  button.onclick = () => {
+    $('series').value = v.series;
+    options();
+    $('volume').value = v.id;
+    $('mode').value = 'anchor';
+    $('term').value = $('query').value = '';
+    $('audit').open = false;
+    filter();
+  };
+  $('alerts').append(button);
+}
+let rows = [], page = 0;
+const size = 40;
+function render() {
+  $('results').replaceChildren();
+  $('total').textContent = fmt(rows.length) + (rows.length === 1 ? ' ocorrência' : ' ocorrências');
+  $('position').textContent = rows.length ? `${page+1} / ${fmt(Math.ceil(rows.length/size))}` : '0 / 0';
+  $('prev').disabled = !page;
+  $('next').disabled = (page+1)*size >= rows.length;
+  for (const [v,h] of rows.slice(page*size,(page+1)*size)) {
+    const row = document.createElement('article');
+    const source = element('div',v.id+' · p. '+h.page);
+    source.append(element('span','OCR '+h.ocr_id));
+    const date = document.createElement('div');
+    const value = h.century ? 'séc. '+h.century : h.year ? h.year+(h.end_year?'–'+h.end_year:'') : '—';
+    date.append(element('strong',value));
+    if (h.anchor) date.append(element('span','Referência'));
+    if (h.term === 'SAECULO') date.append(element('span','Sem ligadura'));
+    const context = element('p',h.before);
+    context.lang = 'la';
+    context.append(element('mark',h.spelling),h.after);
+    row.append(source,date,context);
+    $('results').append(row);
+  }
+}
+function filter() {
+  summary();
+  const [series,volume,term,mode,q] = ['series','volume','term','mode','query'].map(id => $(id).value.trim());
+  rows = [];
+  page = 0;
+  for (const v of volumes) {
+    if ((series && v.series !== series) || (volume && v.id !== volume) || (mode === 'info' && !v.info)) continue;
+    for (const h of v.hits) {
+      if (term && h.term !== term) continue;
+      if (mode === 'anchor' && !h.anchor) continue;
+      if (mode === 'caps' && h.term !== h.spelling) continue;
+      if (mode === 'unknown' && (h.year || h.century)) continue;
+      if (q && !(h.before+h.spelling+h.after).toLowerCase().includes(q.toLowerCase()) && String(h.year ?? '') !== q) continue;
+      rows.push([v,h]);
+    }
+  }
+  render();
+}
+$('filters').oninput = e => {
+  if (e.target === $('series')) options();
+  filter();
+};
+$('filters').onreset = () => setTimeout(() => { options(); filter(); },0);
+$('filters').onsubmit = e => e.preventDefault();
+$('prev').onclick = () => { page--; render(); };
+$('next').onclick = () => { page++; render(); };
+options();
+filter();
+</script>
+</html>

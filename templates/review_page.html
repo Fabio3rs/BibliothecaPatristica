@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_id }} · OCR Review</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='review_page.css') }}">
+  <script src="{{ url_for('static', filename='review_page.js') }}" defer></script>
+</head>
+<body data-selected="{{ selected }}">
+  <header><a href="{{ url_for('page_list') }}">← Páginas</a><h1>{{ page_id }}</h1><span><b id="reviewed-count">{{ reviewed }}</b> / {{ lines|length }} revisadas</span><a href="{{ url_for('review') }}">Fila</a></header>
+  <main class="workspace">
+    <section class="facsimile" aria-label="Facsímile da página">
+      <div class="viewer-tools"><label>Zoom <input id="zoom" type="range" min="100" max="400" step="25" value="100"></label><output id="zoom-value" for="zoom">100%</output><button id="fit-page" type="button">Ajustar página</button></div>
+      <p class="hint">Passe o mouse ou toque em uma linha para localizá-la na página.</p>
+      {% if image_error %}<p class="error" role="alert">{{ image_error }}</p>{% else %}
+      <div id="page-viewport">
+        <svg id="page-canvas" viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="Facsímile de {{ page_id }} com destaque da linha" data-width="{{ width }}" data-height="{{ height }}">
+          <image href="{{ url_for('page_image', page_id=page_id) }}" width="{{ width }}" height="{{ height }}" />
+          {% for line in lines if line.box %}<rect class="bbox" data-line="{{ line.id }}" x="{{ line.box.x }}" y="{{ line.box.y }}" width="{{ line.box.w }}" height="{{ line.box.h }}" vector-effect="non-scaling-stroke" />{% endfor %}
+        </svg>
+      </div>
+      {% endif %}
+      <p id="active-line" class="hint" aria-live="polite"></p>
+    </section>
+    <section class="line-list" aria-label="Linhas para revisão">
+      {% for line in lines %}
+      <article class="line-card" id="line-{{ line.id }}" data-line="{{ line.id }}" data-status="{{ line.status }}" tabindex="0" aria-label="Linha {{ line.line_index + 1 }}">
+        <div class="line-heading"><h2>Linha {{ line.line_index + 1 }}</h2><span class="status">{{ line.status }}</span><a href="{{ url_for('line_detail', line_id=line.id) }}">Análise #{{ line.id }}</a></div>
+        {% if not line.box and not image_error %}<p class="error">BBox inválido: destaque indisponível para esta linha.</p>{% endif %}
+        <img class="crop" loading="lazy" src="{{ url_for('line_image', line_id=line.id) }}" alt="Recorte da linha {{ line.line_index + 1 }}">
+        <details><summary>Textos OCR e versões ({{ line.choices|length }})</summary>
+          {% for choice in line.choices %}<div class="version"><span>{{ choice.provider }} / {{ choice.model }}</span><p>{{ choice.text_content }}</p><button class="use-version" type="button">Usar este texto</button></div>{% endfor %}
+        </details>
+        <form class="review-form" action="{{ url_for('submit_review') }}" method="post">
+          <input type="hidden" name="line_id" value="{{ line.id }}">
+          <input type="hidden" name="return_to" value="{{ url_for('page_review', page_id=page_id, line=line.id) }}#line-{{ line.id }}">
+          <label for="text-{{ line.id }}">Texto revisado</label>
+          <textarea id="text-{{ line.id }}" name="reviewed_text" rows="2">{{ line.text }}</textarea>
+          <div class="actions"><button name="action" value="approved">Aprovar</button><button name="action" value="corrected">Salvar correção</button><button name="action" value="rejected" class="reject">Rejeitar</button></div>
+          <p class="save-message" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

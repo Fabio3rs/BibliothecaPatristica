@@ -1,5 +1,8 @@
 # Grafos da Patrística — documentação reunida
 
+**[Pesquisa manual e agêntica, diagrama da q16 e proposta E2-R](pesquisa_e_grafo.md)**
+**[E2-R · revisão contextual e reavaliação incremental](PL010-E2R.md)**
+
 Este índice reúne o trabalho de descoberta do benchmark, o playground de extração,
 as decisões de interpretação e os resultados observados. O objetivo é um **grafo
 navegável da Patrística**, com fontes inspecionáveis e possibilidade de revisão.
