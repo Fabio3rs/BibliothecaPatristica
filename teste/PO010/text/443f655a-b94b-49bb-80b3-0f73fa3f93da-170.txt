@@ -1,6 +1,9 @@
 <pagina estado="com_texto" tipo="texto">
-  <bloco tipo="cabecalho" script="latino" bbox="311,18,688,43">TABLE DES MOTS SYRIAQUES.</bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="51,54,319,962">
+  <bloco tipo="cabecalho" script="latino" bbox="309,48,728,80">TABLE DES MOTS SYRIAQUES.</bloco>
+  <bloco tipo="nota" script="latino" bbox="72,52,93,76">160</bloco>
+  <bloco tipo="nota" script="latino" bbox="868,53,912,76">[160]</bloco>
+
+  <bloco tipo="texto_principal" script="siriaco" bbox="58,90,342,948">
 ܡܥܡܕܐ 13
 ܡܕܠܡ 51
 ܡܕܠܡܗ 53, 127
@@ -10,7 +13,7 @@
 ܡܕܒܪܢܐ 116
 ܡܕܒ 99
 ܡܕܒܪܐ 117, 132
-ܡܕܒܪܢܐ 114
+ܡܕܒܪܢܘܬܐ 114
 ܡܕܒܪܝܐ 61
 ܡܕܒܪܬܐ 36
 ܡܕܒܪܢܘܬܐ 13
@@ -52,7 +55,8 @@
 ܡܕܒܪ 14, 20, 98, 109
 ܡܕܒ 117
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="335,54,636,348">
+
+  <bloco tipo="texto_principal" script="siriaco" bbox="351,90,635,948">
 ܡܪܝܡ 16
 ܡܪܝܡ 16
 ܡܪܝܡ 39, 99, 110
@@ -61,7 +65,7 @@
 ܡܪܝܡ 23
 ܡܪܝܡ 18
 ܡܪܝܡ 19
-ܕܚܪ 127
+ܕܚܪܐ 127
 ܕܚܪܐ 120
 ܕܚܪܐ 103
 ܕܚܪܐ 131
@@ -88,22 +92,11 @@
 ܕܚܪܐ 123
 ܕܚܪ 101
   </bloco>
-  <bloco tipo="nota_marginal" script="siriaco" bbox="454,365,478,388">ܓ</bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="335,392,636,763">
-ܕܚܪܐ 130, 131
-ܕܚܪ 71, 122
-ܕܚܪ 124
-ܕܚܪܐ 99, 126
-ܕܚܪ 113
-ܕܚܪܐ 105
-ܕܚܐ 41
-ܕܚܪܐ 110, 51
-ܕܚܪܐ 126
-ܓܙܪܬܐ 100
-ܓܙܪܐ 31, 51
-  </bloco>
-  <bloco tipo="nota_marginal" script="siriaco" bbox="454,775,479,798">ܦ</bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="654,54,951,962">
+
+  <bloco tipo="nota_marginal" script="siriaco" bbox="446,406,481,438">ܓ</bloco>
+  <bloco tipo="nota_marginal" script="siriaco" bbox="449,809,484,841">ܦ</bloco>
+
+  <bloco tipo="texto_principal" script="siriaco" bbox="640,90,927,948">
 ܦܐܛܪܐ ܦܛܪܝܪܟܐ ܕܐܢܛܝܘܟܝܐ 8
 ܦܐܛܪܐ 5
 ܦܐܛܪܝܪܟܐ ܩܠܢܝܩܝܐ
@@ -143,5 +136,6 @@
 ܦܛܪܘܒܐ
 ܦܛܪܘܣ ܐܒܝܪܝܐ
   </bloco>
-  <notas>Folha com três colunas em script siriaco e cabeçalho latino; numeral de página 160 no topo esquerdo e [160] no topo direito. As letras isoladas no vão central foram separadas como nota_marginal. Algumas leituras permanecem incertas por desgaste e baixa nitidez, sem normalização.</notas>
+
+  <notas>Page index in three columns, read from left to right by column. Two isolated central glyphs were separated as nota_marginal. Several readings remain approximate because of the small type and image softness; no normalization added.</notas>
 </pagina>

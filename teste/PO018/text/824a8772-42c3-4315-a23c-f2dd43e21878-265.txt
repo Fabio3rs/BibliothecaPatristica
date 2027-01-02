@@ -1,8 +1,22 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="50,30,950,60">
-    [47] LE LIVRE DE JOB LE JUSTE, XIII, 17-26. 255
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="31,23,970,42">
+    [47] LE LIVRE DE JOB LE JUSTE. XIII, 17-26. 255
   </bloco>
-  <bloco tipo="texto_principal" script="copta" bbox="50,65,900,460">
+  [notas_marginais]
+    <bloco tipo="nota_marginal" script="latino" bbox="927,61,966,404">
+      17
+      18
+      19
+      20
+      21
+      22
+      23
+      24
+      25
+      26
+    </bloco>
+  [/notas_marginais]
+  <bloco tipo="texto_principal" script="copta" bbox="28,46,968,417">
     εϩορν¹ mpecwmo. cwtem cwtem enacaji fnacaji
     gar eretenecwtem. hnppe ic fbent anok epagan.
     temi anok je fnaouwnh ebol eioi mmni. nim gar
@@ -18,32 +32,41 @@
     eros. ie akfoubni⁸ mfrnf noucim ere pnou wai
     mmou. je akcbai ngannethwor haroi nnobi de
   </bloco>
-  <bloco tipo="aparato_critico" script="misto" bbox="50,480,900,630">
-    1. P εϩοrn. — 2. P jatot. — 3. P keer. — 4. P χωππ. — 5. P hw| na. —
+  <bloco tipo="aparato_critico" script="misto" bbox="46,427,922,574">
+    1. P εβον. — 2. P χατον. — 3. P κειρ. — 4. P χωππ. — 5. P ζωϥ ιπα. —
     6. M avait d'abord écrit ntek, mais n est remplacé par e; L donne directement la
-    forme conditionnelle etekcaji. — 7. P metcaboi. — 8. P ouBnk.
-
-    a) Au lieu du grec δυεῖν.
-    b) Manque le pronom τ; Sah. : wyTrwrpr.
-    c) Cf. 14, 15.
-    d) D'après M, L, et P; T écrit efBnk.
+    forme conditionnelle ετεκcαχι. — 7. P μετcαβοι. — 8. P ουϥηκ.
   </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="50,650,900,920">
-    n'a pas ses entrées devant lui. Écoutez, écoutez mes paroles ; car je parlerai,
+  <bloco tipo="nota" script="misto" bbox="51,576,922,626">
+    a) Au lieu du grec δυεῖν.
+    b) Manque le pronom τ; Sah. : ωτρτωρπ.
+    c) Cf. 14, 15.
+    d) D'après M, L, et P; T écrit εϥβηκ.
+  </bloco>
+  <bloco tipo="rodape" script="latino" bbox="33,652,970,793">
+    n'a pas ses entrées devant lui. Écoutez, écoutez mes paroles; car je parlerai,
     et vous écouterez. Voici que je suis proche de mon jugement; je sais que
-    j'apparaîtrai juste. Qui est-ce qui contestera avec moi, pour que je me taise
+    j'apparaitrai juste. Qui est-ce qui contestera avec moi, pour que je me taise
     maintenant et que je me désiste? Tu disposeras de moi en tout; alors je ne
     me cacherai pas de ton visage; enlève ta main de dessus moi, et que ta
     crainte ne me trouble pas; alors tu appelleras et moi je t'adresserai la parole,
     ou bien tu parleras et moi je te répondrai. Combien nombreux sont mes
     péchés et mes transgressions? Apprends-moi quels ils sont. Pourquoi te
-    caches-tu de moi, et me prends-tu pour quelqu'un qui est contre toi? Crain-
-    dras-tu comme une feuille que le vent agite? ou t'opposes-tu à moi comme
+    caches-tu de moi, et me prends-tu pour quelqu'un qui est contre toi? Craindras-
+    tu comme une feuille que le vent agite? ou t'opposes-tu à moi comme
     à une herbe que le vent emporte? Tu as inscrit du mal contre moi, et tu as
   </bloco>
-  <notas>
-    Script principal: Copte (Sahidique).
-    Scripts secundários: Latino (Francês), Grego (no aparato crítico).
-    A página contém o texto de Jó 13:17-26 em copte com tradução francesa e aparato crítico.
-  </notas>
+  <bloco tipo="nota_marginal" script="latino" bbox="929,652,966,793">
+    17
+    18
+    19
+    20
+    21
+    22
+    23
+    24
+    25
+    26
+  </bloco>
+  <notas>Page à une seule colonne de texte principal avec numéros marginaux à droite; apparatus critique et notes au bas de la colonne coptique; la traduction française occupe le bas de page. La lecture du texte coptique suit l’image quand l’OCR est incertain.</notas>
 </pagina>

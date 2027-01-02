@@ -1,20 +1,19 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="200,80,800,170">
-INDEX
-—
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="490,257,582,292">INDEX</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="140,380,886,506">
+    Introduction. . . . . . . . . . . . . . . . . . . . . . . . . . 
+    The life of S. Pisentius. . . . . . . . . . . . . . . . . . . . 
+    Index of proper names. . . . . . . . . . . . . . . . . . . . . . 
+    — — — Arabic. . . . . . . . . . . . . . . . . . . . . . . . . . 
   </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="60,180,940,340">
-Pages.
-
-Introduction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 317
-The life of S. Pisentius. . . . . . . . . . . . . . . . . . . . . . . . 322
-Index of proper names (A) English. . . . . . . . . . . . . . . . . . . 484
-—  —  —  (B) Arabic. . . . . . . . . . . . . . . . . . . . . . . . . . . 486
+  <bloco tipo="nota_marginal" script="latino" bbox="398,446,420,471">(A)</bloco>
+  <bloco tipo="nota_marginal" script="latino" bbox="388,491,411,516">(B)</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="872,361,948,502">
+    Pages.
+    317
+    322
+    484
+    486
   </bloco>
-  <bloco tipo="outro" script="latino" bbox="360,420,640,480">
-—◦—
-  </bloco>
-  <notas>
-Esta página é uma página de índice (texto principal). O alfabeto usado é latino. Há uma vinheta/ornamento central abaixo dos itens do índice. Todos os blocos visíveis de texto foram transcritos; pequenas marcas e pontos de alinhamento foram preservados na medida do visível.
-  </notas>
+  <notas>Marcadores (A) e (B) transcritos em bloco próprio como nota_marginal.</notas>
 </pagina>

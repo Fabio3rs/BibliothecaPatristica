@@ -1,75 +1,80 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="450,180,470,200">
-    III
-  </bloco>
-  <bloco tipo="cabecalho" script="latino" bbox="120,220,800,250">
-    TABLE DES MOTS GRECS CITÉS DANS LES MSS.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="60,300,250,700">
-    A
-    ἀλειψόμενοι 305n.2
-    Ἀντώνιος 336n.2
-    ἀξίωμα 332₄-n.1
-    ἀποδεικτικαίς ἐφόδοις 337n.1
-    Ἀπόλλων 311n.7
-    Ἀπολλώς 363n.1
-    B
-    Βασίλειος 275n.2 276n.1 277n.2
-    Γ
-    Γρηγόριος 275n.4 278n.2
-    Δ
-    Δελφοί 311n.6
-    δεῦρο 421n.1
-    δόγματα 291n.2
-    δογματίσαι 291n.3
-    δυνάμεως 367n.1
-    Δωδώνη 311n.4
-    E
-    Ελαα 287₃-n.4
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="320,300,550,700">
-    ἐνέχυρον 310n.2
-    ἐπιθρόνιοι 433₄
-    Θ
-    θεολογία 396₈
-    θεολόγος 275n.3 278n.3
-    I
-    ἰανουα (janua) 276n.4
-    ἰανουαριος (januarius) 276n.3
-    Ἰαω 287₃.n.3
-    Ἰγνάτιος 275n.5
-    ἰωβήλ 287₂.n.2 288₂.n.2
-    ἰωβήλαιος 287₁.n.1
-    K
-    κατακαλύπτειν 396n.2
-    Λ
-    λαβύρινθος 291₁₁.n.1
-    M
-    Μαξίμινος 334n.1
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="580,300,750,700">
-    Π
-    πανδόχιον (sic) 380₄.n.2
-    προοίμιον 276₆.n.5
-    προσευχή 280n.1
-    πωϊσαι (sic) 334n.2
-    Σ
-    σκῆπτρον 347₄.n.3
-    σοφίσματα 304₃.n.1
-    στάδιον 305n.3 319n.1
-    Σωμάρ 377n.2
-    Σωμήρ 378n.1
-    T
-    τρίπους 311n.5
-    Φ
-    φλυέρως (sic) 371n.1
-    X
-    χαλκῆον (sic) 311₁₀.n.3
-    χαρακτῆρες 312₅.n.2
-    χλανίδιν 347n.2
-    χριόμενοι 305n.1
-  </bloco>
-  <notas>
-    A página é um índice alfabético ("Table des mots grecs..."). O script é misto, contendo títulos em francês (alfabeto latino) e entradas em grego (alfabeto grego), com algumas traduções ou transliterações em latim entre parênteses (ex: janua, januarius). Os números de referência frequentemente possuem subscritos indicando notas específicas (ex: 332₄). Palavras marcadas como erro no original possuem "(sic)".
-  </notas>
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="450,255,545,300">III</bloco>
+  <bloco tipo="cabecalho" script="latino" bbox="70,330,930,385">TABLE DES MOTS GRECS CITÉS DANS LES MSS.</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="180,445,205,480">A</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="55,500,310,650">ἀλειψόμενοι 305n.₂
+Ἀντώνιος 336n.₂
+ἀξίωμα 332₄-n.₁
+ἀποδεικτικαῖς ἐφόδοις 337n.₁
+Ἀπόλλων 311n.₇
+Ἀπολλώς 363n.₁</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="180,650,205,685">B</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="55,675,325,705">Βασίλειος 275n.₂ 276n.₁ 277n.₂</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="177,730,208,765">Γ</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="55,757,325,810">Γρηγόριος 275n.₄ 278n.₂</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="178,840,208,875">Δ</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="55,870,333,969">Δελφοί 311n.₆
+δεῦρο 421n.₁
+δόγματα 291n.₂
+δογματίσαι 291n.₃
+δυνάμεως 367n.₁
+Δωδώνη 311n.₄</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="178,945,208,980">Ε</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="55,985,300,1000">Ἐλαα 287₃-n.₄</bloco>
+
+  <bloco tipo="texto_principal" script="grego" bbox="330,405,500,470">ἐνέχυρον 310n.₂
+ἐπιθρόνιοι 433₄</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="470,485,505,520">Θ</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="330,520,505,580">θεολογία 396₈
+θεολόγος 275n.₃ 278n.₃</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="470,620,505,655">Ι</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="330,650,505,770">ἰανουα (Janua) 276n.₄
+ἰανουαριος (januarius) 276n.₃
+*Ἰαω 287₃-n.₃
+Ἰγνάτιος 275n.₅
+ἰωβήλ 287₂-n.₂ 288₂-n.₂
+ἰωβήλαιος 287₁-n.₁</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="470,790,505,825">Κ</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="330,820,500,860">κατακαλύπτειν 396n.₂</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="470,895,505,930">Λ</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="330,935,500,970">λαβύρινθος 291₁₁-n.₁</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="470,965,505,995">Μ</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="330,975,500,1000">Μαξίμινος 334n.₁</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="760,320,795,355">Π</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="590,350,790,430">πανδόχιον (sic) 380₄-n.₂
+προοίμιον 276₆-n.₅
+προσευχή 280n.₁
+πωῖσαι (sic) 335n.₂</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="760,535,795,570">Σ</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="590,430,790,555">σκῆπτρον 347₄-n.₃
+σοφίσματα 304₃-n.₁
+στάδιον 305n.₃ 319n.₁
+Σωμάρ 377n.₂
+Σωμήρ 378n.₁</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="760,680,795,715">Τ</bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="590,530,715,560">τρίπους 311n.₅</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="760,800,795,835">Φ</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="590,575,760,620">φλυάρως (sic) 371n.₁</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="760,915,795,950">Χ</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="590,625,790,705">χαλκῆον (sic) 311₁₀-n.₃
+χαρακτῆρες 312₅-n.₂
+χλανίδιν 347n.₂
+χριόμενοι 305n.₁</bloco>
+
+  <notas>Leitura conservadora e ordenação por colunas; bboxes aproximados em escala 0-1000. As letras-seção foram tratadas como blocos próprios de nota_marginal, sem inseri-las no texto das colunas.</notas>
 </pagina>

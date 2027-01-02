@@ -1,110 +1,112 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="misto" bbox="50,100,950,200">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="70,115,930,250">
     III
     TABLE DES MOTS GRECS CITÉS DANS LES MSS.
   </bloco>
-  <bloco tipo="texto_principal" script="grego" bbox="50,250,280,850">
-    A
-    ἀγνοεῖ 407n.2
-    ἀδόχμας 409n.1
-    ἀδελφία 119n.3
-    αἰῶνος 357n.1
-    αἰῶνας 357n.2
-    ἀκρόασιν 287n.2
-    Ἀντώνινος 406n.2
-    Ἀπόλλων 407n.3
-    ἀπολοῦν 407n.3
-    Ἀυσή 136n.2
-    αὐτό 346n.1
-    B
-    τὰ βασίλεια 328n.2
-    βήματα 413n.1
-    Γ
-    γενεσέως 223n.1
-    Γερσάμ 221n.1
-    Δ
-    Δάφνη 192n.3
-    δίκελα 174n.1
-    δίκελλα 117n.1
-    Ε
-    εἰκῇ 312n.3
-    ἐν 167n.1
-    εὗρ 213n.1
-    εἰρημένα 392n.2
-    εἷς 346n.2
-    ἔν 345n.1
-    ἐπαρχία 405n.2
-    ἐρρήθη 312n.4
-    εὖ 115n.2
-    ἐχιδναί 356n.2
-    ἔχων 346n.3
+
+  <bloco tipo="nota_marginal" script="grego" bbox="150,395,190,430">A</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="150,620,190,655">B</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="160,745,205,780">Γ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="160,898,205,933">Δ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="150,1100,190,1135">E</bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="435,410,470,445">Η</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="440,555,465,590">Ι</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="435,700,470,735">Κ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="435,890,470,925">Λ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="430,1045,470,1080">Μ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="435,1160,465,1195">Ο</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="430,1280,470,1315">Π</bloco>
+
+  <bloco tipo="texto_principal" script="grego" bbox="35,420,300,845">
+ἀγνοεῖ 407n.2
+ἁδάμας 409n.1
+ἀδελφία 119n.3
+αἰῶνος 357n.1
+αἰῶνας 357n.2
+ἀκρόασιν 287n.2
+Ἀντώνινος 406n.2
+Ἀπόλλων 407n.3
+ἀπολῶν 407n.3
+Ἀυσή 136n.2
+αὐτό 346n.1
+τὰ βασίλεια 328n.2
+βήματα 413n.1
+γενεσέως 223n.1
+Γερσαμ 221n.1
+Δάφνη 192n.3
+δίκελα 174n.1
+δίκελλα 117n.1
+εἰκῇ 312n.3
+εἰν 167n.1
+εἷρ 213n.1
+εἰρημένα 392n.2
+εἷς 346n.2
+ἔν 345n.1
+ἐπαρχία 405n.2
+ἐρρήθη 312n.4
+εὖ 115n.2
+ἐχιδναί 356n.2
+ἔχων 346n.3
   </bloco>
-  <bloco tipo="texto_principal" script="grego" bbox="300,250,520,880">
-    H
-    Πεηε 346n.5
-    ἠχῇ 312n.3
-    ἡχεῖν 288n.1
-    ἦχος 289n.2
-    I
-    ἴγνεμ (ignem) 214n.1
-    ἱπποδρόμον 200n.1
-    K
-    κατά 289n.2
-    κατὰ καινήν 199n.1
-    καταστάσις 251₄
-    κατηχεῖν 288n.2
-    κατήχησις 289n.2
-    κίδαρις 14₁₃
-    κύθος 315n.2
-    Λ
-    λαγοσί 148n.2
-    λέξις 233₈
-    λογίζεσθαι 398n.2
-    λοχεία 120n.1
-    M
-    Μαρκιανέ 404n.2
-    Μαρκιανός 396n.1
-    O
-    δρώμενα 392n.2
-    οὐδετέρως 345-346n.1
-    Π
-    Παλλάδιος 406n.1
-    πανδέκτας 415n.1
+
+  <bloco tipo="texto_principal" script="misto" bbox="310,420,595,845">
+Πεηε 346n.5
+ἠχῇ 312n.3
+ἡχεῖν 288n.1
+ἦχος 289n.2
+ἴγνεμ (ignem) 214n.1
+ἱπποδρόμον 200n.1
+κατά 289n.2
+κατὰ καινήν 199n.1
+καταστάσις 251₄
+κατηχεῖν 288n.2
+κατήχησις 289n.2
+κίδαρις 14₁₃
+κύθος 315n.2
+λαγοσι 148n.2
+λέξις 233₈
+λογίζεσθαι 398n.2
+λοχεία 120n.1
+Μαρκιανέ 404n.2
+Μαρκιανός 396n.1
+δρώμενα 392n.2
+οὐδετέρως 345-346n.1
+Παλλάδιος 406n.1
+πανδέκτας 415n.1
   </bloco>
-  <bloco tipo="texto_principal" script="grego" bbox="580,250,800,880">
-    πείσαι 124n.₁ 407n.₁ 428n.₃
-    Πεντηκοστή 335₁₂
-    περιττῶς 341n.₁
-    προῆλθεν 296n.₁
-    Προκόπιος 353n.₁
-    προσδιορισμός 323₁₃ 324₁
-    τοῦ προώρισθαι 318n.₁
-    πυλωροί 323n.₃
-    πυρός 214n.₁
-    P
-    ῥήτορες 191n.₄
-    Σ
-    σημεῖον 25₈
-    σολοίκισαι 398n.₁
-    στάδιον 349₁₃
-    συντακτικός 66₆
-    T
-    τάχα 423n.₁
-    Υ
-    ὕδωρ, ὕδατα 220n.₁
-    ὑπόθεσις 173n.₄
-    Φ
-    φιλοσοφοθῆναι 176n.₁
-    Φλαβίας 405n.₁
-    Φωκᾶς 353n.₂
-    Ω
-    Ὦ 115n.₂
-    Ὠφάζ 360n.₁
+
+  <bloco tipo="texto_principal" script="grego" bbox="600,420,945,855">
+πείσαι 124n.1, 407n.1, 428n.3
+Πεντηκοστή 335₁₂
+περιττῶς 341n.1
+προῆλθεν 296n.1
+Προκόπιος 353n.1
+προσδιορισμός 323₁₃, 324₁
+τοῦ προώρισθαι 318n.1
+πυλωροί 328n.3
+πυρσός 214n.1
+ῥήτορες 191n.4
+σημεῖον 25₈
+σολοίκισαι 348n.1
+στάδιον 349n.3
+συντακτικός 66₆
+τάχα 423n.1
+ὕδωρ, ὕδατα 220n.1
+ὑπόθεσις 173n.4
+φιλοσοφοθῆναι 176n.1
+Φλαβίας 405n.1
+Φωκᾶς 353n.2
+Ω 115n.2
+Ὠφάζ 360n.1
   </bloco>
-  <notas>
-    Script predominante: Grego com cabeçalho em Francês (Latino).
-    Observação: Números de referência frequentemente apresentam subscritos (ex: 251₄, 335₁₂).
-    A palavra "Πεηε" na coluna do meio sob a letra H é grafada desta forma no documento, possivelmente uma transliteração ou termo específico.
-    A letra "P" no início de um bloco na terceira coluna representa a letra grega Rho (Ῥ/ρ).
-  </notas>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="785,900,815,935">Ρ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="785,1070,815,1105">Σ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="785,1230,815,1265">Τ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="785,1360,815,1395">Υ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="785,1540,815,1575">Φ</bloco>
+  <bloco tipo="nota_marginal" script="grego" bbox="785,1710,815,1745">Ω</bloco>
+
+  <notas>Leitura diplomática; alguns itens permanecem incertos na imagem, especialmente ἁδάμας, Πεηε e Ὠφάζ.</notas>
 </pagina>

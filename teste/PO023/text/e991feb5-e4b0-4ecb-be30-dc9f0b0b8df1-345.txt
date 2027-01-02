@@ -1,26 +1,42 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="60,60,900,100">
-    [159] TABLE DES CITATIONS. 335
-  </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="60,110,900,210">
-    EPHÉSIENS                   COLOSSIENS                  I TIMOTHÉE
-    v, 12....................... 106   III, 25....................... 31   III, 7....................... 111
-    VI, 17...................... 32                           V, 19....................... 43
-    — 18...................... 32   II THESSALONICIENS          — 20....................... 26
-    PHILIPPIENS                 III, 14....................... 26   II TIMOTHÉE
-    I, 18....................... 7                            IV, 7-8..................... 94
-    III, 2...................... 12
-  </bloco>
-  <bloco tipo="cabecalho" script="latino" bbox="370,220,600,240">
-    AUTRES CITATIONS
-  </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="60,245,900,290">
-    SAINT ATHANASE....................... 145 | JULES DE ROME....................... 55
-    SAINT BASILE......................... 141 | RUFIN............................. 48-49
-    SAINT CYRILLE D'ALEXANDRIE........... 144 | THÉODORE DE MOPSUESTE............. 104
-    SAINT JEAN CHRYSOSTOME............... 141-142 | THÉODORET....................... 142-143
-  </bloco>
-  <notas>
-    A página é uma tabela de citações ("Table des Citations") em francês. Contém referências bíblicas (Epístolas de Paulo) e citas dos Padres da Igreja. Há linhas pontilhadas guiando para os números das páginas. Uma linha vertical separa as colunas de citações bíblicas e outra separa as colunas de "Autres Citations".
-  </notas>
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="62,112,125,145">[159]</bloco>
+  <bloco tipo="cabecalho" script="latino" bbox="331,111,668,148">TABLE DES CITATIONS.</bloco>
+  <bloco tipo="cabecalho" script="latino" bbox="836,112,879,145">335</bloco>
+
+  <bloco tipo="texto_principal" script="latino" bbox="66,159,317,297">EPHÉSIENS
+V, 12....................... 106
+VI, 17...................... 32
+— 18....................... 32
+
+PHILIPPIENS
+I, 18....................... 7
+III, 2...................... 12</bloco>
+
+  <bloco tipo="texto_principal" script="latino" bbox="354,160,631,291">COLOSSIENS
+III, 25....................... 31
+
+II THESSALONICIENS
+III, 14...................... 26</bloco>
+
+  <bloco tipo="texto_principal" script="latino" bbox="690,159,883,304">I TIMOTHÉE
+III, 7....................... 111
+V, 19....................... 43
+— 20....................... 26
+
+II TIMOTHÉE
+IV, 7-8..................... 94</bloco>
+
+  <bloco tipo="cabecalho" script="latino" bbox="381,351,618,390">AUTRES CITATIONS</bloco>
+
+  <bloco tipo="texto_principal" script="latino" bbox="68,394,493,438">SAINT ATHANASE....................... 145
+SAINT BASILE........................ 141
+SAINT CYRILLE D'ALEXANDRIE......... 144
+SAINT JEAN CHRYSOSTOME.............. 141-142</bloco>
+
+  <bloco tipo="texto_principal" script="latino" bbox="496,395,883,438">JULES DE ROME....................... 55
+RUFIN.............................. 48-49
+THÉODORE DE MOPSUESTE.............. 104
+THÉODORET.......................... 142-143</bloco>
+
+  <notas>Leitura em ordem: coluna esquerda superior, coluna central superior, coluna direita superior, depois as duas colunas inferiores. Nenhuma nota marginal central A/B/C/D visível. Pequenos vestígios de manchas/traços marginais não transcritos por não constituírem texto.</notas>
 </pagina>

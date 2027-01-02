@@ -1,13 +1,13 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="100,50,900,100">
-    724    MÉTHODE D'OLYMPE.    [XCVI]
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="115,63,941,97">
+    724    MÉTHODE D'OLYMPE.    [xcvi]
   </bloco>
-  <bloco tipo="nota" script="latino" bbox="250,110,750,160">
+  <bloco tipo="nota" script="latino" bbox="269,174,825,240">
     Manuscrit Sᵃ de la traduction slave fol. 6 verso.
-    (Voir pages 16, 17 — 18, 12).
+    (Voir pages 16,17 — 18,12).
   </bloco>
-  <bloco tipo="texto_principal" script="cirilico" bbox="250,180,780,850">
-    цⷭтⷭва въпесѫществѡ · єже ктомꙋ
+  <bloco tipo="texto_principal" script="cirilico" bbox="283,282,760,870">
+    ѿститва въпесѫщество · єже ктомꙋ
     погꙋблѧше паки · аще ѳеонилꙋка
     рекоꙋжежесꙋжетаашеврѥмапѧско
     лн · є҆гда злъ твѧдовашесѧ
@@ -15,7 +15,7 @@
     слаглниисꙋгдѧ · чюуще востѧ
     є҆стваѧва · нѣ со ожєн плата пине
     мор · пѣтмѧ желосомьымлѣтитнъ
-    чсомоугланъ быитн ѕ · С · попꙋта
+    чсомоугланъ быитн ѕ · попꙋта
     піѣьыѣтпилавєщѧсꙋемь · нѧлп:
     Пѣкоефрѡдружн · ѿпіакленєзрн
     прѣтмопрꙋдожꙋнопрсты · расцꙋ
@@ -30,18 +30,14 @@
     шѧѡлочати · такѡжєзда
     єлнıкоѥтѡлалтпогѣашєфоун
   </bloco>
-  <bloco tipo="nota_marginal" script="cirilico" bbox="550,860,800,920">
-    0 __ 1 __ 2 cm
+  <bloco tipo="nota_marginal" script="latino" bbox="557,671,590,703">
+    A
+  </bloco>
+  <bloco tipo="rodape" script="misto" bbox="637,861,852,912">
+    0 1 2 cm
     ГосПубл Библ
     Русск. д. 1 № 65
     1927 M100
   </bloco>
-  <notas>
-    Texto principal em Antigo Eslavo Eclesiástico (Cirílico). 
-    A primeira palavra da linha 1 apresenta-se visualmente como "цⷭтⷭва" (com abreviações por titlo), embora o contexto teológico sugira "существа" (essência). Mantive a transcrição paleográfica fiel ao traço visível.
-    O texto é contínuo (scriptio continua parcial), com espaços mínimos entre palavras, reproduzidos aqui conforme a separação visual aparente.
-    Há uma letra inicial decorada "П" na linha 11.
-    Nota inferior contém escala gráfica e referência de biblioteca (GosPubl Bibl = Biblioteca Pública Estatal, Russo).
-    O rascunho do Tesseract estava completamente alucinado (misturando árabe, hebraico, armênio). O LLM OCR foi muito mais preciso, servindo de base para a conferência, mas foram feitos ajustes pontuais de caracteres (ex: titlos, letras específicas como ѳ, ѧ, ѣ).
-  </notas>
+  <notas>A letra A circulada no corpo do texto foi isolada como nota marginal. A área inferior contém a escala gráfica e a referência impressa.</notas>
 </pagina>

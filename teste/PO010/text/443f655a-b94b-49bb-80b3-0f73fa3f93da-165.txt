@@ -1,6 +1,6 @@
 <pagina estado="com_texto" tipo="texto">
-  <bloco tipo="cabecalho" script="latino" bbox="330,55,830,95">[155] TABLE DES MOTS SYRIAQUES. 155</bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="45,95,340,950">
+  <bloco tipo="cabecalho" script="latino" bbox="330,55,845,95">[155] TABLE DES MOTS SYRIAQUES. 155</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="70,120,340,930">
 ܐܦܣܩܘܦܐ
 ܐܪܛܝܡܝܘܣ
 ܐܪܝܘܣ
@@ -73,11 +73,6 @@
 ܒܪܣ
 ܒܪܣܐ ܐܦܝܣܩܘܦܐ ܕܐܘܪܗܝ
 ܒܪܣܡܝܐ ܐܦܝܣܩܘܦܐ ܕܐܘܪܗܝ
-ܒܝܬܘܢܝܐ
-ܒܢܝܡܢ
-ܒܣܝܠܕܝܘܣ
-ܒܣܝܠܝܘܣ
-ܒܣܝܠܠܝܘܣ
 ܒܪܨܘܡܐ
 ܡܪܝ ܒܪܨܘܡܐ ܕܫܢܐ ܕܓܪܒܝܐ
 ܒܪܨܘܡܐ ܘܝܚܝܕܝܐ
@@ -86,8 +81,8 @@
 ܒܪ ܐܘܠܡܝ
 ܒܪܬ ܩܚܡܐ
   </bloco>
-  <nota_marginal script="siriaco" bbox="225,555,265,595">ܒ</nota_marginal>
-  <bloco tipo="texto_principal" script="siriaco" bbox="345,95,645,950">
+  <nota_marginal script="siriaco" bbox="220,585,260,625">ܒ</nota_marginal>
+  <bloco tipo="texto_principal" script="siriaco" bbox="350,120,675,930">
 ܓܐܘܪܓܝ
 ܓܐܘܪܓܝܘܣ
 ܓܐܘܪܓܝܣ ܣܗܕܐ
@@ -107,6 +102,11 @@
 ܓܘܪܝܐ
 ܓܙܘܐܬܐ
 ܚܒܝܒ
+ܓܘܪܓܝܣ ܣܗܕܐ
+ܓܘܪܕܝܥܘܣ
+ܓܘܪܝܐ ܡܕܝܢܬܐ
+ܓܘܪܓܢܝܐ
+ܚܒܝܒ
 ܓܙܘܐܬܐ ܕܡܪܢ
 ܚܒܝܒ
 ܓܘܪܓܝܣ ܣܗܕܐ
@@ -115,14 +115,8 @@
 ܓܘܪܓܢܝܐ
 ܚܒܝܒ
 ܓܙܘܐܬܐ
-ܓܘܪܓܝܣ ܣܗܕܐ
-ܓܘܪܕܝܥܘܣ
-ܓܘܪܝܐ ܡܕܝܢܬܐ
-ܓܘܪܓܢܝܐ
-ܚܒܝܒ
-ܓܙܘܐܬܐ
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="650,95,960,950">
+  <bloco tipo="texto_principal" script="siriaco" bbox="680,120,950,930">
 ܓܐܘܪܓܝܘܣ
 ܓܐܘܪܓܝܣ ܣܗܕܐ
 ܓܐܝܘܣ
@@ -155,6 +149,6 @@
 ܚܒܝܒ
 ܓܙܘܐܬܐ
   </bloco>
-  <nota_marginal script="siriaco" bbox="760,640,810,690">ܓ</nota_marginal>
-  <notas>Leitura conservadora; os índices numéricos minúsculos foram omitidos quando não eram seguros. O dagger/traço intermédio em “ܒܪܠܗܐ ܐܝܫ -- ܕܩܢܫܪܝܢ” reflete a mancha/segmentação visível na imagem. As letras centrais isoladas foram separadas como nota_marginal.</notas>
+  <nota_marginal script="siriaco" bbox="760,645,805,690">ܓ</nota_marginal>
+  <notas>Leitura conservadora a partir da imagem; a pontuação e os índices pequenos embora visíveis não foram transcritos sistematicamente quando inseguros. Os sinais isolados ܒ e ܓ foram separados como nota_marginal, fora do fluxo das colunas.</notas>
 </pagina>

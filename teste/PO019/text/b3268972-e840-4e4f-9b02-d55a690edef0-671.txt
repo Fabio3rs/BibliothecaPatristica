@@ -1,14 +1,14 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="50,50,900,90">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="55,90,932,125">
     [31] TABLE DES MATIÈRES. 655
   </bloco>
-  <bloco tipo="texto_principal" script="desconhecido" bbox="80,100,650,480">
+  <bloco tipo="texto_principal" script="misto" bbox="82,128,726,615">
     ლგ : თავი : ქება წმიდათა ორმოცთა :
-    ლვ : თავი : წამება წმიდისა ფილეკტემინისი :
-    ლზ : თავი : წამება წმიდისა მიქელ მონაზონისაი :
-    ლჱ : თავი : წამება წმიდისა ვარდანისი :
+    ლდ : თავი : წამება წმიდისა ფილექტემინისი :
+    ლვ : თავი : წამება წმიდისა მიქელ მონაზონისაი :
+    ლზ : თავი : წამება წმიდისა ვარდანისი :
     ლთ : თავი : წამება წმიდისა ატომისი :
-    მ : თავი : წამება წმიდათა მეხუტაველთა :
+    მ : თავი : წამება წმიდათა სუქაველთა :
     მა : თავი : წმიდისა სანაკ პართევისა აღსრულება
     მბ : თავი : წმიდისა შუშანიკ დედოფლისა :
     მგ : თავი : წმიდისა იზიდბოზიდისი :
@@ -19,19 +19,19 @@
     მჱ : თავი : წამება მარკოზ მახარებლისა
     მთ : თავი : წმიდისა რომანოზ ახლისა მოწამისა
     ნ : თავი : წამება სენედუხტ დედოფლისა
-    ნა : თავი : წმიდისა ფილემონ მენეტბესა
+    na : თავი : წმიდისა ფილემონ მენეტბესა
     ნბ : თავი : წმიდისა დავით და ტირიტანისი :
     ნგ : თავი : წამება თალელესი
   </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="80,500,850,950">
+  <bloco tipo="texto_principal" script="latino" bbox="82,600,905,939">
     35e — L'éloge des quarante saints.
     36e — Le martyre de saint Philectémin.
     37e — Le martyre de saint Michel le Moine.
     38e — Le martyre de saint Vardan.
     39e — Le martyre de saint Atom.
     40e — Le martyre des saints de Soucave.
-    41e — La mort de saint Isaac le Parthe (Parthève) ( « L'accomplis-
-    sement »).
+    41e — La mort de saint Isaac le Parthe (Parthève) (« L'accomplis-
+           sement »).
     42e — (Le martyre) de la sainte reine Chouchanique.
     43e — (Le martyre) d'Izidbozid.
     44e — Le martyre d'Aristaquès.
@@ -45,7 +45,5 @@
     52e — (Le martyre) des saints David et Tiritchane.
     53e — Le martyre de saint Thalélé.
   </bloco>
-  <notas>
-    A página contém uma tabela de conteúdos bilingue. A seção superior está em georgiano (script Mkhedruli, classificado como 'desconhecido' pois não está na lista permitida, embora seja georgiano) e a inferior em francês. Na linha 7 do bloco georgiano, o nome visualmente parece "სანაკ" (Sanak), embora o francês correspondente diga "Isaac". Na linha 18, o georgiano "ტირიტანისი" corresponde ao francês "Tiritchane".
-  </notas>
+  <notas>Le bloc supérieur est en géorgien; comme cette écriture n'est pas dans la liste fournie, il est encodé en script="misto". La ligne 41e du bloc français est imprimée sur deux lignes dans l'image.</notas>
 </pagina>

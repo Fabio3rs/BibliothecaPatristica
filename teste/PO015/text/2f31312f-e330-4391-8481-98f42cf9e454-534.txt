@@ -1,19 +1,11 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="100,40,800,65">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="95,45,930,95">
     522 DE UNO EX TRINITATE INCORPORATO ET PASSO. [84]
   </bloco>
-  
-  <bloco tipo="nota_marginal" script="latino" bbox="20,170,90,200">
-    * I, f. 16
-    r° c.
+  <bloco tipo="nota_marginal" script="latino" bbox="25,160,140,255">
+    * I. f. 16 r° c.
   </bloco>
-
-  <bloco tipo="nota_marginal" script="latino" bbox="20,240,90,270">
-    * V f. 15
-    r° b.
-  </bloco>
-
-  <bloco tipo="texto_principal" script="latino" bbox="100,80,500,780">
+  <bloco tipo="texto_principal" script="latino" bbox="90,105,490,835">
     qui misit me¹. Et rursus dixit : Ego
     sum, qui testimonium perhibeo de
     me ipso : et Pater meus qui misit me,
@@ -26,7 +18,7 @@
     eo, loquor in mundo⁴. Et rursus dixit :
     Qui me misit mecum est, et non reliquit
     me solum Pater meus⁵. Et rursus dixit :
-    Ego ex Deo processsi et veni; neque a
+    Ego ex Deo processi et veni; neque a
     me ipso veni, sed ipse me misit⁶. Et
     rursus dixit : Me oportet operari opera
     eius qui misit me, donec dies est⁷. Et
@@ -45,54 +37,51 @@
     rursus angelus * ad Virginem dixit :
     Virtus Altissimi obumbrabit tibi¹⁴. Et
   </bloco>
-
-  <bloco tipo="texto_principal" script="siriaco" bbox="520,80,920,780">
-    ܕܫܕܪܢܝ ܘܐܡܪ ܐܢܐ ܗܘ ܕܡܤܗܕ ܥܠ ܢܦܫܝ
-    ܘܐܒܝ ܕܫܕܪܢܝ ܗܘ ܡܤܗܕ ܥܠܝ ܘܐܡܪ
-    ܐܢܬܘܢ ܡܢ ܠܚܬ ܐܝܬܝܟܘܢ ܘܐܢܐ ܡܢ ܠܥܠ
-    ܐܢܐ ܘܐܢܘܢ ܡܢ ܗܢܐ ܥܠܡ ܐܝܬܝܟܘܢ ܘܐܢܐ
-    ܠܐ ܗܘܝ ܡܢ ܗܢܐ ܥܠܐ ܘܡܪ ܡܢ ܕܫܕܪܢܝ
-    ܫܪܝܪܐ ܗܘ ܘܗܠܝܢ ܕܫܡܥܬ ܡܢܗ ܡܡܠܠ
-    ܐܢܐ ܒܥܠܡܐ ܘܐܡܪ ܡܢ ܕܫܕܪܢܝ ܥܡܝ ܗܘ
-    ܘܠܐ ܫܒܩܢܝ ܕܚܕ ܐܗܐ ܐܒܝ ܘܐܡ
-    ܐܢܐ ܡܢ ܐܠܗܐ ܢܦܬ ܘܬܝܬ ܘܡܢ ܢܦܫܝ
-    ܠܐ ܐܬܝܬ ܐܠܐ ܗܘ ܫܕܪܢܝ ܘܐܡܪ ܕܡܨܐ
-    ܠܝ ܕܐܥܒܕ ܥܒܕܗ ܕܡܢ ܕܫܕܪܢܝ ܥܕܡܐ
-    ܕܐܝܬ ܝܘܡܐ ܘܐܡ ܐܢܐ ܐܬܝܬ ܕܚܝܐ ܢܗܘܐ
-    ܠܗܘܢ ܘܝܬܝܪܐܝܬ ܢܗܘܐ ܠܗܘܢ ܘܐܡ
-    ܐܢܐ ܢܗܘܪܐ ܠܥܠܡܐ ܐܬܝ ܘܐܡܪ ܠܐ
-    ܓܝܪ ܐܬܝܬ ܕܕܝܢ ܠܥܠܡܐ ܐܠܐ ܕܢܚܝܐ
-    ܠܥܠܡܐ ܘܐܡ ܐܒܝ ܕܫܕܪܢܝ ܗܘ ܦܩܕ
-    ܠܝ ܡܢܐ ܐܡܪ ܘܡܢܐ ܡܡܠ ܘܐܡܪ
+  <bloco tipo="texto_principal" script="siriaco" bbox="525,105,960,920">
+    ܕܫܕܪܢܝ : ܘܐܡܪ : ܐܢܐ ܗܘ ܕܡܣܗܕ ܥܠ ܢܦܫܝ.
+    ܘܐܒܝ ܕܫܕܪܢܝ ܗܘ ܡܣܗܕ ܥܠܝ.
+    ܘܐܡܪ : ܐܢܬܘܢ ܡܢ ܕܠܬܚܬ ܐܝܬܝܟܘܢ,
+    ܘܐܢܐ ܡܢ ܕܠܥܠ ܐܢܐ : ܘܐܢܬܘܢ ܡܢ
+    ܗܢܐ ܥܠܡܐ ܐܝܬܝܟܘܢ, ܘܐܢܐ ܠܐ ܗܘܝܬ
+    ܡܢ ܗܢܐ ܥܠܡܐ. ܘܐܡܪ :
+    ܡܢ ܕܫܕܪܢܝ ܫܪܝܪܐ ܗܘ, ܘܗܠܝܢ ܕܫܡܥܬ ܡܢܗ ܡܡܠܠ
+    ܐܢܐ ܒܥܠܡܐ. ܘܐܡܪ :
+    ܡܢ ܕܫܕܪܢܝ ܥܡܝ ܗܘ * ܘܠܐ ܫܒܩܢܝ
+    ܒܠܚܘܕܝ ܐܒܝ. ܘܐܡܪ :
+    ܐܢܐ ܡܢ ܐܠܗܐ ܢܦܩܬ ܘܐܬܝܬ, ܘܡܢ ܢܦܫܝ
+    ܠܐ ܐܬܝܬ ܐܠܐ ܗܘ ܫܕܪܢܝ. ܘܐܡܪ :
+    ܕܡܨܐ ܠܝ ܕܐܥܒܕ ܥܒܕܗ ܕܡܢ ܕܫܕܪܢܝ
+    ܥܕܡܐ ܕܐܝܬ ܝܘܡܐ. ܘܐܡܪ :
+    ܐܢܐ ܐܬܝܬ ܕܚܝܐ ܢܗܘܘܢ ܠܗܘܢ ܘܝܬܝܪܐܝܬ
+    ܢܗܘܘܢ ܠܗܘܢ. ܘܐܡܪ :
+    ܐܢܐ ܢܘܗܪܐ ܠܥܠܡܐ ܐܬܝ.
+    ܘܐܡܪ :
+    ܠܐ ܓܝܪ ܐܬܝܬ ܕܝܢ ܠܥܠܡܐ ܐܠܐ ܕܚܝܐ
+    ܠܥܠܡܐ. ܘܐܡܪ :
+    ܐܒܝ ܕܫܕܪܢܝ ܗܘ ܦܩܕ ܠܝ ܡܢܐ ܐܡܪ ܘܡܢܐ
+    ܡܡܠܠ. ܘܐܡܪ :
     ܙܥܘܪ ܙܒܢܐ ܥܡܟܘܢ ܐܢܐ ܘܐܙܠ
-    ܠܘ ܡܢ ܕܫܕܪܢܝ ܘܐܪ ܗܢܐ ܦܘܕܐ
-    ܕܫܡܥܬܘܢ ܠܐ ܗܘ ܕܝܠܝ ܐܠܐ ܕܐܒܝ
-    ܕܫܪܢܝ ܘܐܡܪ ܡܠܐܟܐ ܠܒܬܘܠܬܐ ܐܡ
-    ܚܝܠܐ ܕܥܠܝܐ ܢܛܠܠ ܥܠܝܟܝ ܘܐܡܪ
+    ܠܘܬ ܗܘ ܕܫܕܪܢܝ. ܘܐܡܪ :
+    ܗܢܐ ܦܬܓܡܐ ܕܫܡܥܬܘܢ, ܠܐ ܗܘ ܕܝܠܝ ܐܠܐ ܕܐܒܝ
+    ܕܫܕܪܢܝ. ܘܐܡܪ :
+    ܡܠܐܟܐ ܠܒܬܘܠܬܐ ܐܡܪ :
+    ܚܝܠܐ ܕܥܠܝܐ ܢܛܠܠ ܥܠܝܟܝ. ܘܐܡܪ
   </bloco>
-
-  <bloco tipo="nota_marginal" script="latino" bbox="20,750,90,780">
-    * L f. 16
-    v° a.
+  <bloco tipo="nota_marginal" script="latino" bbox="25,705,135,805">
+    * V f. 15 r° b.
   </bloco>
-
-  <bloco tipo="aparato_critico" script="misto" bbox="100,800,400,830">
-    1. V ܟܬܒ. — 2. V add. ܕܐܒܝ.
+  <bloco tipo="aparato_critico" script="misto" bbox="90,850,520,905">
+    1. V [ilegivel]. — 2. V add. [ilegivel].
   </bloco>
-
-  <bloco tipo="rodape" script="latino" bbox="100,850,500,920">
-    1. Joann., VIII, 16. — 2. Ibid. VIII, 18. — 3. Ibid.,
-    VIII, 23.    4. Ibid., VIII, 26. — 5. Ibid., VIII,
-    29. — 6. Ibid., VIII, 42. — 7. Ibid., IX, 4. —
-  </bloco>
-
-  <bloco tipo="rodape" script="latino" bbox="520,850,920,920">
-    8. Ibid., x, 10. — 9. Ibid., XII, 46. — 10. Ibid.,
+  <bloco tipo="rodape" script="latino" bbox="85,925,955,985">
+    1. Ioann., VIII, 16. — 2. Ibid. VIII, 18. — 3. Ibid.,
+    VIII, 23. — 4. Ibid., VIII, 26. — 5. Ibid., VIII,
+    29. — 6. Ibid., VIII, 42. — 7. Ibid., IX, 4. — 8.
+    Ibid., X, 16. — 9. Ibid., XII, 46. — 10. Ibid.,
     XII, 47. — 11. Ibid., XII, 49. — 12. Ibid., VII, 33.
     — 13. Ibid., XIV, 24. — 14. Luc., I, 35.
   </bloco>
-
   <notas>
-    A página apresenta um texto paralelo em Latim (coluna esquerda) e Siríaco (coluna direita, script Estrangelo). O conteúdo é teológico, tratando da Trindade e citações do Evangelho de João. As notas marginais à esquerda referem-se a fólios de manuscritos (ex: "I, f. 16"). O rodapé contém aparato crítico com variantes em Siríaco e referências bíblicas.
+    A imagem mostra duas colunas em paralelo; a transcrição segue a leitura da coluna esquerda seguida da direita. Os dois pequenos apontamentos marginais com asterisco foram separados em bloco próprio. O aparato inferior está muito reduzido; os itens incertos foram marcados com [ilegivel].
   </notas>
 </pagina>

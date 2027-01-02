@@ -1,8 +1,6 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="30,10,970,110">
-810 TABLE DES MOTS SYRIAQUES ÉTRANGERS OU REMARQUABLES.  [304]
-  </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="40,120,320,380">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="90,20,920,75">810 TABLE DES MOTS SYRIAQUES ÉTRANGERS OU REMARQUABLES. [304]</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="90,85,360,520">
 ܠܐ
 [ilegivel]
 — ܩܛܝܦܐ ܠܦܩܕܐ 17,11, 19,11, 19,13, 198,11
@@ -17,7 +15,7 @@
 ܩܛܝܦܐ ܕܩܛܝܦܐ 21,11-12
 ܡܠܦܢܐ 24,6
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="340,120,640,380">
+  <bloco tipo="texto_principal" script="misto" bbox="380,85,640,520">
 [ilegivel]
 — ܡܠܦܢܐ 14,2
 — ܡܠܦܢܐ 10,2
@@ -34,7 +32,7 @@
 ܡܠܦܢܐ 17,6
 ܡܠܦܢܐ 15,2
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="660,120,940,380">
+  <bloco tipo="texto_principal" script="misto" bbox="650,85,940,560">
 [ilegivel]
 — ܡܠܦܢܐ 15,1
 ܡܠܦܢܐ 28,1
@@ -42,8 +40,7 @@
 ܡܠܦܢܐ 24,3
 ܡܠܦܢܐ 17,2
 [ilegivel]
-L
-Listl 165, 198, 230,1
+[ilegivel]
 — ܩܛܝܦܐ 20,8
 ܡܠܦܢܐ 19,1, 19,2
 ܡܠܦܢܐ 13,2 26,3-11
@@ -52,7 +49,5 @@ Listl 165, 198, 230,1
 — ܡܠܦܢܐ 29,5
 ܡܠܦܢܐ 15,9 29,6,12
   </bloco>
-  <notas>
-A página contém um cabeçalho em francês (latino) e três colunas de entrada em escrita siríaca. A escrita siríaca parece ser de tipo Estrangelo/estrangeira tipográfica; muitos vocábulos estão degradados/pequenos, por isso alguns tokens foram marcados como [ilegivel] onde o traço de tinta é insuficiente para leitura segura.
-  </notas>
+  <notas>Leitura parcial devido à baixa definição da impressão; a ordenação segue as três colunas visíveis da esquerda para a direita. Trechos indecifráveis foram marcados individualmente como [ilegivel].</notas>
 </pagina>

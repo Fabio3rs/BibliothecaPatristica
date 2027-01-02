@@ -1,57 +1,75 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="50,40,900,70">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="30,22,945,44">
     [79] VERSIONS DE PAUL DE CALLINICE ET DE JACQUES D'ÉDESSE. 839
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="50,80,850,400">
-    ܘܐܡܪ ܕܒܝܬ ܐܚܪܢܝܢ ܕܐܠܗܐ ܠܡܚܪܪܐ ܠܗܢ ܡܢ ܚܛܗܘܢ ܘܠܐ ܡܢ ܚܛܗܘܢ ܕܡܫܝܚܐ ܡܗܝܡܢܝܢ 1 ܡܬܥܡܕ ܠܗܘܢ ܠܡܝܚܐ. ܡܠܦ ܒܠܚܕ ܡܢ ܗܢܘ ܒܗܠܝܢܐ. ܡܫܡܠܝ ܡܗܝܡܢܘܬܐ ܒܗܝܡܢܘܬܐ 1 ܡܬܥܡܕ ܠܗܘܢ ܠܡܝܚܐ. ܡܠܦ ܒܠܚܕ ܡܢ ܗܢܘ ܒܗܠܝܢܐ.
-    * fol. 22
-    rº b.
-    ܘܐܡܪ ܕܒܝܬ ܡܚܘܐ ܠܐܢܫܐ ܠܗܘܢ.. ܒܪܝܒ ܚܢܢܐ ܘܒܣܠܐ ܒܢܟܒ ܡܪܐ.
-    ܘܣܢܝܩܐ 2 ܕܗܦ ܒܒܣܡܐ ܐܦ ܒܦܘܪܣܐ ܕܚܝ ܣܘܝܐ ܒܐܦܠܗ ܐܡܪ 3 ܒܚܕܐ.
-    5 ܘܡܠܦ ܠܐ ܢܐܚܩ ܡܢ ܘܗܠܐ: ܚܕܐܡܐ ܒܝ ܡܥܕܠ ܠܗܘܢ: ܡ ܘܐܢ ܕܐܡܪ
-    ܚܡ ܐܡܠܠ ܒܐܦܢ.. ܒܡܝ ܚܐܙ ܣܘܐ 4 ܒܪܚܩܦ ܡܗܝܡܢ. ܠܐ ܒܗܘܩܦ ܚܪܝܡ
-    ܡܕܡܥܢܝܐ. ܡܥܕܢܝܐ ܒܝ ܡܠܐܡܐ ܕܠ ܐܡܠܠ ܒܣܬܘܒ ܡܥܝܩܦ. ܘܠܚܝܦ
-    ܠܡ ܐܝܟ ܐܢܬܝܦ ܠܠܐܡܣܬܝܗܘܒ ܘܠܥܦܝܗܘܒ. ܠܠܐܡܣܬܝܦ ܦܝ.. ܐܡܪ ܒܐܡܠܠ
-    ܒܪܚܬܐ ܡܗܝܡܢܐ ܠܐ ܐܘܡܕܝܗ. ܠܥܦܝܗܘܒ ܒܝ.. ܐܡܪ ܒܐܡܠܐ ܒܗܕܐ ܒܗܝܡܢܘܬܐ
-    10 ܚܡܘܚܡܝ: ܠܐܢܐ ܪܚܢܐ ܠܐܢ ܠܚܡܐ ܡܚܙܐ.. ܒܗܐ ܡܢܗܘ ܕܚܘ ܕܢܝܠܡܠ. ܐܡܪ
-    ܠܣܘܪܝܡܝܢ ܐܢܚܢܐ ܒܐܝܕܐ ܠܚܝܡ 5 ܕܢܩܠܐ. ܡ ܕܢܡܠܐ ܒܥܬܐ ܒܢܝܗܐ ܣܒܥܦܠ
-    * fol. 22
-    rº c.
-    ܠܐܝܣܘܦ. ܐܡܠܐ ܒܡܠܐ ܓܠܐ. ܠܠܐܡܣܬܝܦ ܐܝܟܢ. ܐ ܡܐܡܪ ܡܕܝܢܐ ܒܐܦܢ
-    ܒܡܝ ܚܐܙ ܡܡܗܐ ܕܢܝܠܡܠ ܡܕܝܢܐ ܠܗܘܢ. ܠܐ ܢ ܒܠܚܕܐ ܐܦ ܒܐܦܢ 6 ܐܦܠ.
+
+  <bloco tipo="nota_marginal" script="latino" bbox="901,108,978,150">
+    * fol. 22 rº b.
   </bloco>
-  <bloco tipo="aparato_critico" script="misto" bbox="50,410,950,460">
-    1. ܥܡܠܐ rend πολύ dans πολυπραγμονεῖν; λοιπόν n'est pas traduit. — 2. Il faudrait loo ܘܥܡܠܘܗܝ.
-    — 3. Il faudrait ܐܡܪ. — 4. Lire ce mot au pluriel. — 5. Paul n'a traduit qu'une fois ὑμῖν. — 6. Lire ܐܦܠ.
+
+  <bloco tipo="texto_principal" script="misto" bbox="33,52,946,190">
+    ܒܡܝ. ܠܘܬ [ilegivel]: [ilegivel] ܐܝܟ [ilegivel] ‹ ξι Joo
+    ܡܛܠ [ilegivel] ܡܣܬܒܨ̈ܢ [ilegivel] ܡܢ ܗܺܝ +
+    [ilegivel] ܗܕܐ -- ܘܥܠܝܡܐ [ilegivel] ܠܝ̈ܗܝܢ. [ilegivel] ܘܕܚܥܬܐ ܒܕܚܫܬܐ [ilegivel]
+    ܒܚܕ ܚܘܪܘܬܐ ܕܐܣܠܛܠܗ ܐܝܟ [ilegivel] ܕܒܥ [ilegivel].
+    ܘܡܛܠ ܕܠܐ [ilegivel] ܝܢ ܡܝܢ ܙܘܥܬܐ: ܘܠܙܝܙ ܐܝܬ ܕܝܢ [ilegivel] ܥܗܝܢ: ܟܕ ܪܟܐ [ilegivel]
+    [ilegivel] ܡܥܩܥܢܐܝܬ. ܡܒܬܪܪܐܝܬ ܕܝܢ ܝܬܝܪܐܝܬ܂ ܥܠ [ilegivel] ܕܝܙܝ , [ilegivel]
+    ܠܡ ܓܝܪ ܐܡܪ̈ܝܢ ܠܬܠܡܝܕܘܗܝ [ilegivel]
+    ܕܙܒܙ̈ܬܐ ܣܓܝ̈ܐܬܐ ܠܐ ܘܚܼܡܢܘ. [ilegivel] ܐܝܟ ܕܠܐܝܢܐ ܕܥܡܗ ܕܝܠܗ.
+    ܥܘܩܒܟܝܢ: ܬܪ̈ܬܝܢ [ilegivel] ܐܬ ܐ ܠܒܝܬ [ilegivel] ܠܟܘܢ ܠܓܠܝܐܐ. ܬܡܢ
+    ܐܝܟܙܐ ܕܐܡܪ [ilegivel] ܒܪܡܬܐ [ilegivel] ܚܕܒܫܟܝܐ
+    [ilegivel] ܐܐܬܚܙܝ. ܐܝܟܢܐ ܕܡܬܝ ܟܬܐܒ. [ilegivel] ܓܚܪ. ܠܐ ܡܬܘܡ ܡܬܚܙܐ [ilegivel]
+    ܩܝܡܬܐ [ilegivel] ܡܬܚܙܐ ܠܗܘܢ. ܐܠܐ [ilegivel] ܕܠܡܐ [ilegivel] ܐܢܫ ..
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="50,480,850,840">
-    ܐܦܠ. ܐܡܠ ܒܝ.. ܐܡܪ ܐܡܠܠ ܒܢܚܡܠܗܐ ܘܡܕܡܥܢܝܐ 1 ܠܡܐ * ܡܒܪܐ ܐܢܬ
-    * L fol. 161
-    vº b.
-    ܐܘܒ.. ܘܒܡܩܕܝ ܐܘܒ ܡܥܡܐ ܠܚܝܡܗܐ ܡܗܝܡܢܝܬܝ ܐܘܒ.. ܠܗܠܐ ܡܝ ܐܦ
-    ܒܦܠܐ. ܡܠܝܠܗܘܢ ܐܝܟܢ. ܦ ܠܠܡܗܐ ܠܐܝܣܘܦ. ܒܠܡܝܠܗܘܒ ܕܢܝܢܐܘ ܡܥܡܣ
-    ܐܘ.. ܘܠܡܕܚܕ ܕܚܝ ܒܣܠܐ.. ܡ ܡܣܢܝܩܐ ܐܘܐ ܕܡܪ ܒܣܝܡܠܗܐ ܠܓܒܝܘܣܗܐ
-    5 ܚܝܡ ܣܘܝܐ ܒܐܦܠܗ ܗܘ ܐܡܪ ܒܚܕܐ. ܘܐܡܠܐ ܒܠܐ ܢܐܚܩ ܕܒܣܢܝܩܐ. ܘܣܢܝܩ
-    ܚܕܐܡܐ ܒܝ ܡܥܕܠ ܠܗܘ: ܡ ܘܐܢ ܕܐܡܪ ܚܡ ܐܡܠ ܒܐܦܢ ܐܘܐ.
-    ܒܡܝ ܚܐܙ ܐܡܠܠ ܡܣܬܝܗ 2 ܒܗܘܐ ܕܠܗ. ܠܐ ܐܘܦ ܡܕܡܢܝܐ ܒܗܘܩܦ ܡܬܥܡܕ.
-    ܡܥܕܢܝܐ ܒܝ ܡܠܐܡܐ ܢܘܩܦ ܡܬܥܡܕ. ܕܠ ܐܡܠ ܒܣܬܘܒ. ܘܠܚܝܦ ܐܝܟ ܐܦܢ
-    ܐܢܬܝܦ ܠܠܐܡܣܬܝܦ ܒܡܠܗ ܐ ܕܥܦܝܗܘܒ: ܠܠܐܡܣܬܝܦ ܦܝ. ܐܡܪ ܒܐܡܠܠ
-    10 ܒܪܚܝܣ ܩܗܝܡܠ ܐܠܦܝܗ ܘܠܐ ܐܘܡܕܝܗ 3. ܠܥܦܝܗܘܒ ܒܝ: ܐܡܪ ܒܐܠܐ ܒܗܕܡܐ
-    ܡ ܕܢܡܠܐ ܒܡܡܥܢܝܐ ܐܘܐܡܝܢ 4 ܐܘ ܠܐܢܐ ܪܚܢܝܦ ܠܡܐ ܡܒܪܐ ܠܐܢ.. ܒܢܝܗܘ ܠܚܦܘ
-    ܕܢܝܠܡܠ. ܐܡܪ ܠܣܘܪܝܡܝܢ ܐܢܚܢܐ ܒܐܕܐ ܠܚܝܡ ܒܡܠܚܝ ܢܩܠܐ. ܡ ܕܢܡܠܐ ܐ
-    ܚܡܐ ܕܠܐܘܣܢܐ 5 ܒܥܬܐ. ܡ ܢܝܗܐ ܣܒ ܒܥܬܐ ܐܘܒ ܒܝ ܣܒ ܕܥܦܠ 6 ܠܐܝܣܘܦ. ܡܠܐ
-    * V fol. 135
-    vº a.
-    ܒܡܠܐ ܐܓܒܐ. ܠܠܐܡܣܬܝܦܐ ܐܝܟܢ. ܠܐ ܡܕܐܡܪ ܡܕܝܢܐ ܒܐܦܢ.. ܒܡܝ ܚܐܙ
+
+  <bloco tipo="nota_marginal" script="latino" bbox="17,233,28,251">
+    5
   </bloco>
-  <bloco tipo="aparato_critico" script="misto" bbox="50,850,950,950">
-    1. ܚܕܝܘܬܐ ܘܚܕܝܘܬܐ = συχνῶς. — 2. ܥܠ ܗܠܝܢ avec trois points sur l'un et l'autre mot L. —
-    3. ܐܦܠ ܕܠܐ ܚܛܗܝܢ = ἀπιστηκόσι. — 4. Il faudrait ܥܒܕܝܢ. — 5. |ܘܥܡܠ ܕܥ ܘ| + Θ. — 6. ܥܡ ܗܠܝܢ
-    ܕܚܛܐ + Θ.
+
+  <bloco tipo="aparato_critico" script="misto" bbox="39,200,956,257">
+    1. [ilegivel] rend πολν dans πολυπραγμονεῖν; λοιπό n'est pas traduit. — 2. Il faudrait [ilegivel].
+    — 3. Il faudrait [ilegivel]. — 4. Lire ce mot au pluriel. — 5. Paul n'a traduit qu'une fois [ilegivel].
+    — 6. Lire [ilegivel].
   </bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="901,399,978,430">
+    * fol. 22 rº c.
+  </bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="17,386,28,404">
+    10
+  </bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="901,541,978,589">
+    * L fol. 161 vº b.
+  </bloco>
+
+  <bloco tipo="texto_principal" script="misto" bbox="34,274,946,471">
+    ܒܡܝ. ܠܘܬ [ilegivel] ܐܡܪ [ilegivel] ܐܬܝܢ
+    ܘܕܡܥܩ̈ܒܝܢ ܗܘܝ ܡܟܝܠ [ilegivel] ܠܗܠ ܡܢ [ilegivel]
+    ܓܝܪ. ܐܦ ܥܠܝܡܐ [ilegivel] ܕܠܡܒܬܡܗܘ ܒܪܒܬܘܬܐ ܡܫܟܝܚ
+    ܗܘܐ.. ܒܗܝܢ ܕܚܠܬܐ.. ܘܟܕ ܡܚܠ ܗܘܐ ܥܡ ܕܚܕܝܠܘܬܐ'
+    ܒܚܕ ܚܘܪܘܬܐ ܕܐܣܬܛܨܠܗ݀ .[ilegivel] ܘܐܝܟܢܐ ܕܠܐ [ilegivel] ܒܕܚܨܠܝܬܐ܂ ܘܝܬܝܪܼ [ilegivel]
+    ܥܙܝܙܐܝܬ [ilegivel] ܡܡܿܠܠ ܠܗܝܢ: ܟܕ [ilegivel] ܗܘܐ [ilegivel] ܒܚܕ ܗܠܚܝܢ [ilegivel] ܗܘܐ..
+    ܒܡܥܩܒܢܐܝܬ ܕܗܘܝܝܢ ܣܝ̈ܕܼܡܝܢ..
+    ܡܫܪܪܐܝܬܐ ܕܝܢ ܡܐܥܩܘܢ ܢܗܘ̈ܝܢ [ilegivel]. ܥܠ [ilegivel] ܕܚܚ̈ܙܝ. ܓܝܪ
+    ܕܝܠܝܪܗ݀ ܐܦ ܠܦܛܪܘܣ: ܠܬܠܡܝ̈ܕܐ ܡܶܢ݀ ܐܝܟ ܕܠܐܝܠܝܝܢ
+    ܕܙܒ̈ܢܝܢ [ilegivel] ܘܠܐ ܗܝܬܡܢܘ'.. ܠܦܛܪܘܣ ܕܝܢ: ܐܝܟ [ilegivel]
+    ܟܕ ܥܡܗ̇ ܕܡܥܩܒܢܘܬܐ ܐܟܘܬܗܝܢ' [ilegivel] ܠܟܘܢ
+    ܠܓܠܝܐܠܐ. ܬܚܙܘܢܝܗܝ܂ ܐܝܟܢܐ [ilegivel] ܐܐ ܟܕ ܒܪܡܬܐ [ilegivel]
+    ܟܝܬ ܒܬܘܚܪܬܐ [ilegivel] ܟܕ [ilegivel] ܚܕ ܕܫܒ̈ܐ ܗܢܘ ܕܝܢ ܚܕ [ilegivel]
+    ܐܟܼܬܒ. ܠܬܠܡܝ̈ܕܐ. ܡܬܘܡ ܡܬܚܝܼܙܐ [ilegivel] ܒܝܬܪܬܐ
+  </bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="901,920,978,972">
+    * V fol. 135 vº a.
+  </bloco>
+
+  <bloco tipo="aparato_critico" script="misto" bbox="39,934,956,993">
+    1. [ilegivel] = συχνῶς. — 2. [ilegivel] avec trois points sur l'un et l'autre mot L. — 3. [ilegivel] = ἠπιστηκόστι. — 4. Il faudrait [ilegivel]. — 5. [ilegivel] + Θ. — 6. [ilegivel] + Θ.
+  </bloco>
+
   <notas>
-    Documento contendo texto em Siriaco (provavelmente Estrangelo/Serto) com aparato crítico em Francês e citações em Grego.
-    As margens laterais contêm referências a fólios (ex: fol. 22, L fol. 161, V fol. 135).
-    A numeração das linhas (5, 10) aparece na margem esquerda do texto siríaco.
+    Transcrição diplomática com prioridade à imagem. Vários trechos estão parcialmente ilegíveis e foram marcados individualmente com [ilegivel]. Os blocos marginais incluem foliações, numeração lateral e sinais editoriais visíveis na página.
   </notas>
 </pagina>

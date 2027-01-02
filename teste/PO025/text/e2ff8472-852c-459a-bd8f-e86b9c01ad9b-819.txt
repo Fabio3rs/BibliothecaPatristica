@@ -1,10 +1,10 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="100,40,900,170">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="160,120,840,280">
 II
 TABLE DES MOTS SYRIAQUES ÉTRANGERS
 OU REMARQUABLES
-</bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="30,180,320,960">
+  </bloco>
+  <bloco tipo="texto_principal" script="siriaco" bbox="35,320,320,955">
 ܐܘܟܪܝܢ 239,1
 ܒܝܬܐ/ 124,4 197,3 278,13
 — ܫܡܫܐ 280,11
@@ -21,7 +21,7 @@ OU REMARQUABLES
 24,11 287,2
 — ܐܒܝܛܐ, ܐܒܝܛܐ 285, 287,
 — ܐܒܝܠܐ 148,7
-(ܐܡ) 
+(ܐܡ)
 — ܐܡܪ 153, 163-13-14, 263,11
 — ܐܡܪ 131,13
 — ܐܡܪܐ 172,9
@@ -35,8 +35,9 @@ OU REMARQUABLES
 ܐܩܣܝܕ 252,13 254,1
 ܐܪܒܔ 150, 133, 183, 235, n.2, 252,10 269,3
 ܐܬܝܐ 290,25
-</bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="340,180,660,960">
+  </bloco>
+  <bloco tipo="nota_marginal" script="siriaco" bbox="155,360,245,520">ܟ</bloco>
+  <bloco tipo="texto_principal" script="siriaco" bbox="325,320,650,955">
 ܒܪܝ 274,13 291,6
 ܒܝܬܗ 191,12
 — ܒܝܬܗ 110,2
@@ -68,8 +69,9 @@ OU REMARQUABLES
 ܒܝܬܐ 179, 170, 1
 ܒܝܬܐ 175, 210, 213, 230, 233
 ܒܝܬܐ 199? 12? 197, 210, 205, 7
-</bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="680,180,970,960">
+  </bloco>
+  <bloco tipo="nota_marginal" script="siriaco" bbox="430,585,520,750">ܒ</bloco>
+  <bloco tipo="texto_principal" script="siriaco" bbox="650,320,965,955">
 ܕܘܟܬܐ 111,9 192,10
 — ܕܘܟܬܐ 170,10 182,9
 ܕܝܢܐ 124,1 162,1 167, 172, 176, 173,2
@@ -95,8 +97,7 @@ OU REMARQUABLES
 ܘܪܕܐ 128? 129?
 ܘܪܕܐ 123? 127? 112-12
 ܘܪܕܐ 100? 254,4
-</bloco>
-  <notas>
-Página contendo cabeçalho em francês (latim) e três colunas principais em siriaco. O estilo siriaco aparenta ser Estrangelo/estrangela; há numerosos números de referência impressos. Várias palavras são de leitura difícil devido a contraste e manchas; foram mantidos sinais de interrogação onde a leitura é incerta.
-  </notas>
+  </bloco>
+  <bloco tipo="nota_marginal" script="siriaco" bbox="760,670,850,820">ܕ</bloco>
+  <notas>Página impressa em três colunas. As grandes letras/sinais centrais foram separados como nota_marginal. Leituras duvidosas foram mantidas sem normalização e preservando a referência numérica visível.</notas>
 </pagina>

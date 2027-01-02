@@ -1,44 +1,45 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="misto" bbox="150,200,900,280">
-    III
-    TABLE DES MOTS GRECS CITÉS DANS LES MSS.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="100,350,300,600">
-    A
-    ἀνάθεμα cf. 45₁₃
-    ἀξίωμα 9 n. 1.
-    ἀρχιεπίσκοπος 20₂
-    Δ
-    Δροσίς 30 n. 1.
-    Θ
-    θρόνος cf. 47₁₁
-    K
-    καινός 67 n. 3.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="380,350,580,600">
-    καπηλεῦσαι 80 n. 1.
-    κανών 46₉
-    κεφάλαιον 58₁₅
-    N
-    ναύκληρος 14₃
-    ναῦται 14₃
-    νέος 67 n. 3.
-    Π
-    πατριάρχης 20₂
-    πρύρα 14₄
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="650,350,900,600">
-    Σ
-    σέβας cf. 46₁₁
-    σκῆπτρα 31₄
-    σχολάστης 18 n. 1.
-    T
-    τόμος 66 n. 3; 73 n. 1.
-    τύμπανον 41 n. 1.
-    Y
-    ὑπόστασις 89₅
-  </bloco>
-  <notas>
-    A página contém um índice alfabético de palavras gregas ("Table des mots grecs..."). O texto é misto (Francês no título, Grego nas entradas). Os números de referência frequentemente possuem subscritos (ex: 45₁₃, 20₂). As letras gregas maiúsculas (A, Δ, Θ, K, N, Π, Σ, T, Y) servem como cabeçalhos de seção dentro das colunas.
-  </notas>
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="521,209,552,223">III</bloco>
+  <bloco tipo="cabecalho" script="latino" bbox="173,240,899,263">TABLE DES MOTS GRECS CITÉS DANS LES MSS.</bloco>
+
+  <bloco tipo="nota_marginal" script="misto" bbox="250,363,265,375">A</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="125,385,246,400">ἀνάθεμα cf. 45₁₃</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,401,255,431">ἀξίωμα 9 n. 1.
+ἀρχιεπίσκοπος 20₂</bloco>
+
+  <bloco tipo="nota_marginal" script="misto" bbox="250,441,264,452">Δ</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,462,240,477">Δροσίς 30 n. 1.</bloco>
+
+  <bloco tipo="nota_marginal" script="misto" bbox="250,486,265,541">Θ</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,486,265,541">θρόνος cf. 47₁₁</bloco>
+
+  <bloco tipo="nota_marginal" script="misto" bbox="250,551,236,563">K</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="123,551,236,563">καινός 67 n. 3.</bloco>
+
+  <bloco tipo="texto_principal" script="misto" bbox="398,362,553,374">καπηλεῦσαι 80 n. 1.</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="398,379,470,392">κανών 46₉</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="398,394,503,408">κεφάλαιον 58₁₅</bloco>
+
+  <bloco tipo="nota_marginal" script="misto" bbox="525,421,541,433">N</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="399,449,499,463">ναύκληρος 14₃</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="399,465,493,493">ναῦται 14₃
+νέος 67 n. 3.</bloco>
+
+  <bloco tipo="nota_marginal" script="misto" bbox="524,509,541,520">Π</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="400,536,512,550">πατριάρχης 20₂</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="400,551,472,566">πρύρα 14₄</bloco>
+
+  <bloco tipo="nota_marginal" script="misto" bbox="679,391,700,405">Σ</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="679,391,778,405">σέβας cf. 46₁₁</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="679,408,768,427">σκῆπτρα 31₄</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="679,423,823,437">σχολάστης 18 n. 1.</bloco>
+
+  <bloco tipo="nota_marginal" script="misto" bbox="803,453,820,464">T</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="679,481,858,494">τόμος 66 n. 3; 73 n. 1.</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="678,497,815,511">τύμπανον 41 n. 1.</bloco>
+
+  <bloco tipo="nota_marginal" script="misto" bbox="803,525,818,535">Y</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="678,552,779,566">ὑπόστασις 89₅</bloco>
+
+  <notas>Leitura diplomática baseada na imagem; letras de seção separadas em blocos de nota_marginal.</notas>
 </pagina>

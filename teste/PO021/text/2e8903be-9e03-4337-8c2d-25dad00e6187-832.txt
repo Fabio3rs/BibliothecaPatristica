@@ -1,36 +1,42 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="misto" bbox="60,20,940,70">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="95,35,920,90">
 820   LE SYNAXAIRE ARMÉNIEN.   [1864]
   </bloco>
-  <bloco tipo="nota_marginal" script="latino" bbox="70,210,180,260">
+  <bloco tipo="texto_principal" script="armenio" bbox="95,100,945,395">
+կինն եւ աղախինն, եւ երթեալք անուշահոտութեամբ եւ մաքուր կտաւօք թաղեցին
+զմարմին սրբոյ քահանային եւ վկայի Քրիստոսի, եւ ապա մկրտեցան։
+Եւ սարկաւագն Արեստիոս առաւ պատուական գլուխն սրբոյ Կինդայոսի, եւ որպէս
+երբեմն Աբաքուք, վերացաւ յօդից. գնաց անտի ի Մանդուս ի գաւառն իւր,
+եւ այլովք քահանայօք պատուով ի մարմարոնեայ տուփի։
+[ Եւ յաւուր միում հանգեաւ ի Քրիստոս մանուկն Ալինախ որդի Օշին թագաւորին,
+եւ եղեւ պարակից վերին զուարթնոցն :]
+  </bloco>
+  <bloco tipo="nota_marginal" script="latino" bbox="58,430,170,510">
 * B
 p. 56 b.
   </bloco>
-  <bloco tipo="texto_principal" script="armenio" bbox="100,95,940,250">
-կինն եւ ծառայինն, եւ երթեալք անուշահոտութեամբք եւ մաքուր քօղօք թաղեցին
-զմարմին սրբոյ քահանային եւ վկայի Քրիստոսի, եւ ապա մկրտեցան։
-Եւ սարկաւագն Արեստիոս առաւ պատուական գլուխն սրբոյ Կինդայոսի, եւ որպէս
-երբեմն Աբակուք, վերացաւ յօդից. գնաց անդ ի Մանդուս ի գաւառն իւր,
-եւ քահանայօք այլոց զնա դրեց պատուով ի մարմարոնեալ տուփ։
+  <bloco tipo="aparato_critico" script="armenio" bbox="120,520,945,625">
+1 անուշահոտութեամբ՝ անուշահոտ խնկօք B։ || 3 որպէս... յօդ om. B։ || 4 Մանդուս՝
+Մանգունս B։ || 8 Վկայաբանութիւն սրբոյ Դաղմատիոսի՝ Վարք երանելւոյն B։
   </bloco>
-  <bloco tipo="aparato_critico" script="armenio" bbox="120,255,940,315">
-1 անուշահոտութեամբք՝ անուշահոտ քօղօք B։ || 3 որպէս... յօդ om. B։ || 4 Մանդուս՝
-Մանդուս B։ || 8 Վկայաբանութիւն սրբոյ Դաղմատիոսի՝ Վարք երջանիկոյն B։
+  <bloco tipo="nota_marginal" script="latino" bbox="58,640,175,710">
+* A fol. 330
+r° a.
   </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="110,330,940,770">
+  <bloco tipo="texto_principal" script="latino" bbox="95,730,945,910">
 femme et sa servante, puis ils allèrent enterrer avec des parfums suaves et
 des linges propres le corps du saint prêtre et martyr du Christ; enfin, ils
 se firent baptiser.
 
 Le diacre Arestius prit la vénérable tête de saint Kindaios, et comme
-jadis Habacuc, il fut enlevé dans les airs; il partit de là pour Mandous 1,
+jadis Habacuc, il fut enlevé dans les airs; il partit de là pour Mandous',
 sa province, où, accompagné d'autres prêtres, il la déposa avec honneur
 dans une cassette de marbre.
 
 [B* En ce jour l'enfant Alinach, fils du roi Ochin, reposa dans le Christ
 et fit partie du choeur des veilleurs célestes.]
 
-* 28 BROUTIS, 3 Août.
+* 28 BROTITS, 3 Août.
 
 Confession 2 de saint Dalmatius.
 
@@ -41,20 +47,9 @@ fille.
 
 Un jour, ayant appris qu'un grand et vertueux serviteur de Dieu, ana-
   </bloco>
-  <bloco tipo="nota_marginal" script="latino" bbox="70,560,230,600">
-* A fol. 330
-r° a.
-  </bloco>
-  <bloco tipo="rodape" script="misto" bbox="110,865,940,935">
+  <bloco tipo="rodape" script="misto" bbox="95,935,945,995">
 1. Correspond aux formes Οὐμανάδεύς, Umanadensis de Acta SS. Jul., t. III, p. 186.
 2. Au lieu de « passion », traduction habituelle de վկայաբանութիւն, car S. Dalmatius
 n'est pas martyr.
   </bloco>
-  <notas>
-- Página com texto denso em arménio e em francês; há também palavras gregas e arménias nas notas de rodapé, por isso marquei alguns blocos como "misto".
-- Corrigido o OCR francês (ex.: «suaves et», «se firent baptiser», «Mandous 1,»; «BROUTIS»). 
-- No bloco arménio inicial normalizei leituras evidentes e mantive grafia clássica; onde a leitura não era plenamente segura nos variantes do aparato, mantive a estrutura e pontuação vistas.
-- Os marcadores marginais “* B p. 56 b.” e “* A fol. 330 r° a” foram mapeados como notas marginais.
-- Empreguei [ilegivel] apenas onde necessário; nesta página não foi indispensável no texto francês; no arménio principal, a leitura era suficientemente clara para transcrição contínua.
-  </notas>
 </pagina>

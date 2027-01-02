@@ -1,74 +1,64 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="60,50,110,70">
-    [17]
-  </bloco>
-  <bloco tipo="cabecalho" script="latino" bbox="330,50,600,70">
-    CONSPECTUS SIGLORUM.
-  </bloco>
-  <bloco tipo="cabecalho" script="latino" bbox="830,50,870,70">
-    347
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="60,80,880,145">
-    RT = رسالة في الصداقة والصديق لابى حيان التوحيدي
-    Epistola de amicitia atque de amico sincero : Abū Ḥayyān al-Tawḥīdī auctore.
-    Editum Constantinopoli, anno 1301 hegirae. — Auctor vixit saec. X a Chr. nat.
-    Silet Brock.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="60,150,880,225">
-    S = سراج الملوك للامام ابى بكر الطرطوشى
-    Lampas principum : Abū Bakr al-Ṭarṭūshī auctore.
-    Editum Cahirae, anno 1289. — Auctor vixit saec. XI-XII a Chr. nat.
-    Brock., I, 459.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="60,230,880,335">
-    T = مختصر تذكرة الامام القرطبى للشعرانى
-    Epitome libri memorialis [futurae vitae] a Doctore Cordubensi scriptum et per
-    al-Shaʿrānī compendiatum.
-    Editum Cahirae, anno 1308 hegirae. -- Auctor compendii saec. XVI vixit, auctor
-    vero operis saec. XIII a Chr. nat.
-    Brock., I, 415; II, 337₁₀.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="60,340,880,415">
-    TA = كتاب تهذيب الاسرار لابى سعد الخركوشى
-    Catecheses arcanorum : Abū Saʿīd al-Kharkūshī auctore.
-    Ms. Regiae Bibliothecae Berolinensis 2819. — Auctor vixit saec. XI a Chr. nat.
-    Brock., I. 200.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="60,420,880,510">
-    TM = كتاب الدر المسبوك في نصيحة الملوك للامام ابى حامد الغزالى
-    Aurum nativum liquefactum, sive liber de monitione principum : Algazele
-    auctore.
-    Editum Cahirae, anno 1317 hegirae. — Auctor vixit saec. XI-XII a Chr. nat.
-    Brock., I, 423.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="60,515,880,585">
-    TS = كتاب تنبيه الغافلين للسمرقندى
-    Expergefactio negligentium : Samarqandī auctore.
-    Editum Cahirae, anno 1326 hegirae. — Auctor vixit saec. X a Chr. nat.
-    Brock., I, 196.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="60,590,880,685">
-    TSS = كتاب الطبقات الكبرى للشيخ عبد الوهاب الشعرانى
-    Liber classium majorum ascetarum sive mysticorum] : Al-Shaʿrānī auctore.
-    Editum Cahirae, anno 1315 hegirae, in duobus voluminibus. — Auctor vixit
-    saec. XVI a Chr. nat.
-    Brock., II, 338₁₀.
-  </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="60,690,880,795">
-    Y = كتاب اليواقيت والجواهر في بيان عقائد الاكابر للشيخ عبد الوهاب الشعرانى
-    Liber hyacinthorum gemmarumque de expositione dogmatum doctorum maxi-
-    morum : Al-Shaʿrānī auctore.
-    Editum Cahirae, anno 1321 hegirae, in duobus voluminibus. — Auctor vixit
-    saec. XVI a Chr. nat.
-    Brock., II, 336₂.
-  </bloco>
-  <bloco tipo="rodape" script="latino" bbox="130,860,360,875">
-    PATR. OR. — T. XIII. — F. 3.
-  </bloco>
-  <bloco tipo="rodape" script="latino" bbox="790,860,810,875">
-    23
-  </bloco>
-  <notas>
-    Página contendo um "Conspectus Siglorum" (Índice de Siglas). O texto é misto, contendo títulos em caligrafia árabe (Naskh) seguidos de descrições bibliográficas em latim. Há uso de subscritos numéricos nas referências a Brock (ex: 337₁₀).
-  </notas>
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="62,65,98,88">[17]</bloco>
+  <bloco tipo="cabecalho" script="latino" bbox="330,65,622,89">CONSPECTUS SIGLORUM.</bloco>
+  <bloco tipo="cabecalho" script="latino" bbox="835,64,868,88">347</bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="62,108,96,137">RT</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,110,931,213">رسالة في الصداقة والصديق لأبي حيان التوحيدي
+Epistola de amicitia atque de amico sincero : Abū Ḥayyān al-Tawḥīdī auctore.
+Editum Constantinopoli, anno 1301 hegirae. — Auctor vixit saec. X a Chr. nat.
+Silet Brock.</bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="63,221,93,250">S</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,224,931,326">سراج الملوك لأبي بكر الطرطوشي
+Lampas principum : Abū Bakr al-Turṭūshī auctore.
+Editum Cahirae, anno 1289. — Auctor vixit saec. XI-XII a Chr. nat.
+Brock., I, 459.</bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="63,334,94,363">T</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,337,931,466">مختصر تذكرة الامام القرطبي للشعراني
+Epitomum libri memorialis [futurae vitae] a Doctore Cordubensi scriptum et per
+al-Shaʿrānī compendiatum.
+Editum Cahirae, anno 1308 hegirae. — Auctor compendii saec. XVI vixit, auctor
+vero operis saec. XIII a Chr. nat.
+Brock., I, 415; II, 337¹⁰.</bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="63,448,94,478">TA</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,452,931,559">كتاب تهذيب الاسرار لأبي سعد الخركوشي
+Catecheses arcanorum : Abū Saʿīd al-Kharkūshī auctore.
+Ms. Regiae Bibliothecae Berolinensis 2819. — Auctor vixit saec. XI a Chr. nat.
+Brock., I, 200.</bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="63,565,94,595">TM</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,569,931,682">كتاب الدر المسبوك في نصيحة الملوك لأبي حامد الغزالي
+Aurum nativum liquefactum, sive liber de monitione principum : Algazele
+auctore.
+Editum Cahirae, anno 1317 hegirae. — Auctor vixit saec. XI-XII a Chr. nat.
+Brock., I, 423.</bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="63,678,94,707">TS</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,681,931,780">كتاب تنبيه الغافلين للسمرقندي
+Expergefactio negligentium : Samarqandī auctore.
+Editum Cahirae, anno 1326 hegirae. — Auctor vixit saec. X a Chr. nat.
+Brock., I, 196.</bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="63,789,100,821">TSS</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,793,931,914">كتاب الطبقات الكبرى للشيخ عبد الوهاب الشعراني
+Liber classium majorum ascetarum sive mysticorum : Al-Shaʿrānī auctore.
+Editum Cahirae, anno 1315 hegirae, in duobus voluminibus. — Auctor vixit
+saec. XVI a Chr. nat.
+Brock., II, 338₂.</bloco>
+
+  <bloco tipo="nota_marginal" script="latino" bbox="63,903,88,937">Y</bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="124,905,931,1007">كتاب اليواقيت والجواهر في بيان عقائد الاكابر للشيخ عبد الوهاب الشعراني
+Liber hyacinthorum gemmarumque de expositione dogmatum doctorum maxi-
+morum : Al-Shaʿrānī auctore.
+Editum Cahirae, anno 1321 hegirae, in duobus voluminibus. — Auctor vixit
+saec. XVI a Chr. nat.
+Brock., II, 336₂.</bloco>
+
+  <bloco tipo="rodape" script="latino" bbox="123,941,357,963">PATR. OR. — T. XIII. — P. 3.</bloco>
+  <bloco tipo="rodape" script="latino" bbox="830,940,861,963">23</bloco>
+
+  <notas>BBOXs aproximados em escala 0-1000. Leitura prioritariamente da imagem; siglas marginais separadas em bloco próprio. Mantidas as quebras de linha visíveis no impresso.</notas>
 </pagina>
