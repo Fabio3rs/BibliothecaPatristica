@@ -1,29 +1,39 @@
 <pagina estado="com_texto" tipo="texto">
-  <bloco tipo="cabecalho" script="latino" bbox="235,115,770,315">
+  <bloco tipo="cabecalho" script="latino" bbox="225,120,775,310">
     II
     TABLE ÉTHIOPIENNE DES NOMS PROPRES
-    PARTICULIERS A SARGIS D'ABERGA ¹
+    PARTICULIERS A SARGIS D'ABERGA¹
   </bloco>
-  <bloco tipo="nota" script="latino" bbox="270,325,735,405">
+
+  <bloco tipo="nota" script="latino" bbox="248,325,770,405">
     Les chiffres renvoient à la page et à la ligne correspondantes.
   </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="85,560,335,950">
+
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="235,565,285,620">
     ሀ
+  </bloco>
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="235,700,285,755">
+    ለ
+  </bloco>
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="235,820,285,875">
+    መ
+  </bloco>
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="235,925,285,975">
+    ሰ
+  </bloco>
+
+  <bloco tipo="texto_principal" script="misto" bbox="95,545,360,970">
     ሀምለ 9, 2
     ሀራጣ 113, 4
-
-    ለ
-    ለ[ilegivel] 149, 11
+    [ilegivel] 149, 11
     ለምኒኤል 162, 5
 
-    መ
     መልአ 65, 2-12
     ጥሪት 151, 4
     መስቀ 191, 11
-    ምድረይሁ 149, 13
+    መድረይሁ 149, 13
     ማርያም 94, 1-3; 97, 2-4-5; 10; 12-13
 
-    ሠ
     ሰሎሞን 7, 2
     ሰላም 149, 12
     ሰላም + ጉሠነገሥት 191, 11
@@ -31,28 +41,36 @@
     ሰባ 1-4, 1
     ሰገል 41, 5
 
-    ረ
     ረድኤ 2, 1-6
   </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="350,560,640,950">
-    ፈ
+
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="485,560,535,620">
+    ፊ
+  </bloco>
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="485,690,535,745">
+    ብ
+  </bloco>
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="485,815,535,870">
+    ተ
+  </bloco>
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="485,925,535,975">
+    አ
+  </bloco>
+
+  <bloco tipo="texto_principal" script="misto" bbox="395,545,650,970">
     ፊልጦስ 94, 15; 95, 10-11
     ፊደላት 49, 12
 
-    በ
     ብልግና 149, 13
     በርሃኑ 149, 10-11
     በርሃነ 149, 10
     ቤትላሔም 149, 12
     ቤተልሔም 134, 5
 
-    ተ
     ተስፋዬ 9, 5
 
-    ኀ
     ኂሩት 94, 13
 
-    አ
     አቡ 94, 1; 7-9-13
     አግቢሶ 1-4
     ኤርምያስ 164, 8; 166, 8; 171, 1; 172, 7; 174, 15
@@ -61,8 +79,21 @@
     ኤልያስ 149, 11
     ኤርምያስ 1-12
   </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="655,560,965,950">
+
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="790,560,845,620">
     ኀ
+  </bloco>
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="790,690,845,745">
+    ሀ
+  </bloco>
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="790,815,845,870">
+    ወ
+  </bloco>
+  <bloco tipo="nota_marginal" script="ethiopico" bbox="790,925,845,975">
+    ዘ
+  </bloco>
+
+  <bloco tipo="texto_principal" script="misto" bbox="655,545,975,975">
     ኀገሊቦስ 149, 12
     ክብት 149, 1
     ኢየሱስ 149, 13
@@ -71,27 +102,24 @@
     ኤርምያስ 134, 5-6-7-8; 135, 1-9
     ኤፍሬም 9, 4-8
 
-    ሀ
     ሀላ 75, 12
 
-    ወ
     ዓለም (ዐለም) 11, 8; 129, 4; 162, 4; 163, 7; 184, 6
 
-    ዘ
     ገብረመንፈስ 134, 3-4
 
-    ገ
     ብረ 7, 2
 
-    ጊ
     ጊዮርጊስ 94, 15
     ጊዮርስ 149, 1
     ጊዮርጊስ 91, 12; 127, 3; 151, 4
   </bloco>
-  <bloco tipo="rodape" script="misto" bbox="95,910,960,985">
-    1. Cette table ne contient pas les noms propres d'usage courant, comme [ilegivel] Abraham, [ilegivel] Moïse, etc.
+
+  <bloco tipo="rodape" script="misto" bbox="85,900,970,990">
+    1. Cette table ne contient pas les noms propres d'usage courant, comme አብርሃም Abraham, ሙሴ Moïse, etc.
   </bloco>
+
   <notas>
-    Transcrição diplomática do que é legível na imagem. Alguns itens muito pequenos ou desfocados foram marcados [ilegivel]. Os blocos seguem a ordem de leitura por colunas: esquerda, centro, direita.
+    Transcription diplomatique et conservatrice. Les titres et la note française sont lisibles; les entrées éthiopiennes de petit corps restent en partie conjecturales ou [ilegivel] là où l'encre est trop ténue.
   </notas>
 </pagina>

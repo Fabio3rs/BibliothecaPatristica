@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "kg-relation-judge-v2.1"
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fidelity": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context"]
+          },
+          "holder": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context","not_applicable"]
+          },
+          "presenter": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context","not_applicable"]
+          },
+          "presentation": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context"]
+          },
+          "polarity": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context"]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context"]
+          },
+          "sufficiency": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context"]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "context_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["position_id","fidelity","holder","presenter","presentation","polarity","scope","sufficiency","evidence_ids","context_ids","justification"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pair_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shared_issue": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context","not_applicable"]
+          },
+          "predicate": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["SUPPORTS","OBJECTS_TO","REPLIES_TO","INTERPRETS","QUALIFIES","EQUIVALENT_TO","CONTRADICTS","PARTIALLY_AGREES","CONFLICTING_ATTRIBUTION","LEXICAL_PARALLEL","NO_RELATION","SAME_TOPIC_ONLY","INSUFFICIENT_EVIDENCE"]
+          },
+          "direction": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["left_to_right","right_to_left","symmetric","not_applicable"]
+          },
+          "predicate_support": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context","not_applicable"]
+          },
+          "direction_support": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context","not_applicable"]
+          },
+          "sufficiency": {
+            "type": "string",
+            "minLength": 1,
+            "enum": ["supported","partially_supported","unsupported","insufficient_context","not_applicable"]
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "missing_context": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": ["pair_id","shared_issue","predicate","direction","predicate_support","direction_support","sufficiency","justification","missing_context"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": ["schema_version","positions","judgments"],
+  "additionalProperties": false
+}

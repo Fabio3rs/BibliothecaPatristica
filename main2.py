@@ -21,6 +21,7 @@ import cv2
 from PIL import Image
 import pytesseract
 from pdf2image import convert_from_path
+from tools.regional_ocr import TesseractDraft, regional_draft
 from tools.classify_scan_kind import process as classify_scan_page
 from tools.corpus_utils import choose_page_file, page_files, resolve_page_file
 import difflib
@@ -982,6 +983,7 @@ Return ONLY the XML.
 
 PROMPT_CORRECAO_LLM_VS_TESSERACT = """
 Act as a palaeography expert (Patrologia). Transcribe the image to faithful XML, prioritising the image over the OCR drafts (Tesseract/LLM).
+Regional Tesseract blocks may inherit editorial types from the previous LLM draft. Verify types, approximate boxes and reading order against the image. Missing OCR content does not imply a blank area.
 
 Guidelines:
 1. State: Use `vazio` only if there is no ink; otherwise, `com_texto`.
@@ -1833,18 +1835,35 @@ def verify_page(
     #     print(f"[VERIFY] {img_path.name} — padrão de blocos não encontrado")
     #     return False
 
-    tesseract_db = open_tesseract_cache_db()
-    init_tesseract_cache(tesseract_db)
-
-    tesseractres = run_tesseract_cached(
-        tesseract_db,
-        img_path,
-        lang=identificar_idioma_tesseract(txt, lang_inicial=lang),
+    draft = load_tesseract_draft(
+        img_path, lang, previous=txt,
         preprocess_mode=tesseract_preprocess_mode,
         clahe_clip=tesseract_clahe_clip,
         block_size=tesseract_block_size,
         c_value=tesseract_c_value,
     )
+    tesseractres = draft.text
+
+    try:
+        _vdb = ocr_versions_db.open_versions_db()
+        try:
+            retries_until_now = count_reruns_ocr_versions_db(_vdb, img_path)
+        finally:
+            _vdb.close()
+    except Exception as e:
+        print(f"[ERROR] {img_path.name} — erro ao acessar o banco de dados de versões OCR: {e}")
+        retries_until_now = 0  # fallback para não bloquear a verificação
+
+    print(f'[DEBUG] {img_path.name} — Tentativas até agora: {retries_until_now}')
+
+    # Tolerância zero com [ilegivel] durante algumas tentativas
+    if (txt.count("[ilegivel]") + txt.count("[ilegível]")) > max(5 * (retries_until_now - 2), 0):
+        print(f"[VERIFY] {img_path.name} — muitos tokens ilegíveis detectados")
+        return False
+
+    if draft.status != "legacy" and not tesseractres.strip():
+        print(f"[VERIFY] {img_path.name} — comparação lexical indisponível")
+        return True
 
     # Vou descartar os ilegíveis para evitar conflito com o Tesseract que não insere [ilegivel]
     overlap = latin_overlap_result(
@@ -1859,20 +1878,6 @@ def verify_page(
         print(
             f"[VERIFY] {img_path.name} — possível degradação/script complexo (Overlap: {overlap.overlap_ratio:.2f}, Recall: {overlap.recall_ratio:.2f})"
         )
-
-    try:
-        _vdb = ocr_versions_db.open_versions_db()
-        retries_until_now = count_reruns_ocr_versions_db(_vdb, img_path)
-    except Exception as e:
-        print(f"[ERROR] {img_path.name} — erro ao acessar o banco de dados de versões OCR: {e}")
-        retries_until_now = 0  # fallback para não bloquear a verificação
-
-    print(f'[DEBUG] {img_path.name} — Tentativas até agora: {retries_until_now}')
-
-    # Tolerância zero com [ilegivel] durante algumas tentativas
-    if (txt.count("[ilegivel]") + txt.count("[ilegível]")) > max(5 * (retries_until_now - 2), 0):
-        print(f"[VERIFY] {img_path.name} — muitos tokens ilegíveis detectados")
-        return False
 
     recall_ratio_default = 0.6
     overlap_ratio_default = 0.6
@@ -1926,7 +1931,8 @@ def verify_page(
             return True
 
         print(
-            f"[VERIFY] Resultado RAW {img_path.name}; Classificação OpenCV2: {page_stats.classification}; Overlap ratio: {overlap.overlap_ratio:.2f}; Recall ratio: {overlap.recall_ratio:.2f} (LLM): {txt}; (Tesseract): {tesseractres}"
+            f"[VERIFY] Resultado RAW {img_path.name}; Classificação OpenCV2: {page_stats.classification}; Overlap ratio: {overlap.overlap_ratio:.2f}; Recall ratio: {overlap.recall_ratio:.2f}"
+            f"\n(LLM):\n{txt}\n(Tesseract):\n{draft.content}"
         )
 
         is_cover = (
@@ -2307,7 +2313,7 @@ def version_tesseract_result(
             system_prompt="",
             user_prompt="",
         )
-        result_id = ocr_versions_db.record_ocr_result(
+        ocr_versions_db.record_ocr_result(
             _vdb,
             volume_id=volume_id,
             page_num=page_num,
@@ -2317,32 +2323,40 @@ def version_tesseract_result(
             reprocess_reason=reprocess_reason,
             duration_ms=duration_ms,
             image_hash=_img_hash,
+            make_current=prompt_key != "tesseract_cache",
         )
-        if prompt_key == "tesseract_cache":
-            _vdb.execute(
-                "UPDATE ocr_results SET is_current = 0, updated_at = datetime('now') WHERE id = ?",
-                (result_id,),
-            )
-            prev = _vdb.execute(
-                """
-                SELECT id
-                  FROM ocr_results
-                 WHERE volume_id = ?
-                   AND page_num = ?
-                   AND id != ?
-                 ORDER BY created_at DESC, id DESC
-                 LIMIT 1
-                """,
-                (volume_id, page_num, result_id),
-            ).fetchone()
-            if prev is not None:
-                _vdb.execute(
-                    "UPDATE ocr_results SET is_current = 1, updated_at = datetime('now') WHERE id = ?",
-                    (prev["id"],),
-                )
-            _vdb.commit()
     finally:
         _vdb.close()
+
+
+def load_tesseract_draft(
+    img_path: Path, lang: str, *, previous: str = "", force: bool = False,
+    preprocess_mode: str, clahe_clip: float, block_size: int, c_value: int,
+) -> TesseractDraft:
+    if re.fullmatch(r"PO[0-9]+", infer_volume_id(img_path) or ""):
+        page = parse_page_num_from_filename(img_path)
+        if page is None:
+            raise ValueError(f"Imagem sem número de página: {img_path}")
+        return regional_draft(img_path, page, force=force)
+
+    # As demais coleções ainda usam o cache de página inteira.
+    if previous:
+        lang = identificar_idioma_tesseract(previous, lang_inicial=lang)
+    db = open_tesseract_cache_db()
+    try:
+        init_tesseract_cache(db)
+        text = run_tesseract_cached(
+            db, img_path, lang=lang, force=force, preprocess_mode=preprocess_mode,
+            clahe_clip=clahe_clip, block_size=block_size, c_value=c_value,
+        )
+    finally:
+        db.close()
+    return TesseractDraft(text, strip_bidi_markers(text).strip(), lang, "legacy")
+
+
+def embedded_xml(content: str) -> str:
+    """Remove só a declaração XML, inválida dentro de outra tag."""
+    return re.sub(r"^\ufeff?\s*<\?xml\s+[^?]*\?>\s*", "", content)
 
 
 def warm_tesseract_cache_one(
@@ -2357,32 +2371,20 @@ def warm_tesseract_cache_one(
     version_cache: bool = False,
 ) -> str:
     """Gera/aquece o cache do Tesseract para uma imagem."""
-    tesseract_db = open_tesseract_cache_db()
-    init_tesseract_cache(tesseract_db)
-    try:
-        txt = run_tesseract_cached(
-            tesseract_db,
-            img_path,
-            lang=lang,
-            force=force,
-            preprocess_mode=preprocess_mode,
-            clahe_clip=clahe_clip,
-            block_size=block_size,
-            c_value=c_value,
-        )
-    finally:
-        tesseract_db.close()
-
-    if version_cache:
+    draft = load_tesseract_draft(
+        img_path, lang, force=force, preprocess_mode=preprocess_mode,
+        clahe_clip=clahe_clip, block_size=block_size, c_value=c_value,
+    )
+    if version_cache and draft.content:
         version_tesseract_result(
             img_path,
-            lang,
-            txt,
+            draft.model,
+            draft.content,
             prompt_key="tesseract_cache",
             reprocess_reason="tesseract_cache_warm",
         )
 
-    return txt
+    return draft.content
 
 
 def ocr_images_to_text(
@@ -2650,65 +2652,36 @@ def _ocr_one(
         if algorithm in {"ollama", "openai"}:
 
             if reprocess and not do_not_reprocess_compare:
-                tesseract_db = open_tesseract_cache_db()
-                init_tesseract_cache(tesseract_db)
-
-                identified_lang = identificar_idioma_tesseract(
-                    txtoriginal or "", lang_inicial=lang
+                draft = load_tesseract_draft(
+                    img_path, lang, previous=txtoriginal or "",
+                    preprocess_mode=tesseract_preprocess_mode,
+                    clahe_clip=tesseract_clahe_clip,
+                    block_size=tesseract_block_size,
+                    c_value=tesseract_c_value,
                 )
-                tesseractres = strip_bidi_markers(
-                    run_tesseract_cached(
-                        tesseract_db,
-                        img_path,
-                        lang=identified_lang,
-                        preprocess_mode=tesseract_preprocess_mode,
-                        clahe_clip=tesseract_clahe_clip,
-                        block_size=tesseract_block_size,
-                        c_value=tesseract_c_value,
-                    )
-                ).strip()
+                if draft.content:
+                    try:
+                        version_tesseract_result(
+                            img_path, draft.model, draft.content,
+                            prompt_key="tesseract_cache",
+                            reprocess_reason="tesseract_intermediate",
+                        )
+                    except Exception as exc:
+                        print(f"[VERSIONING] Tesseract intermediário — erro ignorado: {exc}")
 
-                # --- Versionar resultado Tesseract intermediário ---
-                try:
-                    version_tesseract_result(
-                        img_path,
-                        identified_lang,
-                        tesseractres,
-                        prompt_key="tesseract_cache",
-                        reprocess_reason="tesseract_intermediate",
-                    )
-                except Exception as _ve:
-                    print(
-                        f"[VERSIONING] Tesseract intermediário — erro ignorado: {_ve}"
-                    )
-
-                if txt is None:
-                    txt = ""
-                    print(
-                        f"[{time.strftime('%H:%M:%S')}] [WARN] {img_path.name} (txt vazio)"
-                    )
-                else:
-                    txt = clean_text_oriental(txt).strip()
-
-                # PROMPT_VERIFY_LLM_VS_TESSERACT
-                prompt_llm_judge = ""
-                user_prompt = ""
-                tesseractres = normalizacao_simples(tesseractres)
-
-                if clean_text_oriental(tesseractres).strip() == txt:
-                    # preferindo este path temporariamente
-                    prompt_llm_judge = PROMPT_VERIFY_TESSERACT
-                    user_prompt = USER_PROMPT_VERIFY_TESSERACT.format(
-                        tesseract_text=tesseractres
-                    )
-                else:
+                tesseractres = (normalizacao_simples(draft.content)
+                                if draft.status == "legacy" else embedded_xml(draft.content))
+                if (txtoriginal or "").strip():
                     prompt_llm_judge = PROMPT_CORRECAO_LLM_VS_TESSERACT
-                    user_prompt = USER_PROMPT_CORRECAO_LLM_VS_TESSERACT.format(
-                        tesseract_text=tesseractres, llm_ocr=txtoriginal
-                    )
-
-                print(f"PROMPT_VERIFY_LLM_VS_TESSERACT  {prompt_llm_judge}")
-                print(f"USER_PROMPT_VERIFY_LLM_VS_TESSERACT  {user_prompt}")
+                    user_template = USER_PROMPT_CORRECAO_LLM_VS_TESSERACT
+                    prompt_key = "PROMPT_CORRECAO_LLM_VS_TESSERACT"
+                else:
+                    prompt_llm_judge = PROMPT_VERIFY_TESSERACT
+                    user_template = USER_PROMPT_VERIFY_TESSERACT
+                    prompt_key = "PROMPT_VERIFY_TESSERACT"
+                user_prompt = user_template.format(
+                    tesseract_text=tesseractres, llm_ocr=embedded_xml(txtoriginal or "")
+                )
 
                 t4 = time.time()
                 txt = llm_process_image_autoretry(
@@ -2760,26 +2733,14 @@ def _ocr_one(
 
             if algorithm in {"ollama", "openai"}:
                 if reprocess and not do_not_reprocess_compare:
-                    # Determinar qual prompt/user_prompt foram usados
-                    _sys_prompt = prompt_llm_judge  # noqa: F821 — atribuído acima no bloco reprocess
-                    _usr_prompt_tpl = (
-                        USER_PROMPT_VERIFY_TESSERACT
-                        if _sys_prompt == PROMPT_VERIFY_TESSERACT
-                        else USER_PROMPT_VERIFY_LLM_VS_TESSERACT
-                    )
-                    _prompt_key = (
-                        "PROMPT_VERIFY_TESSERACT"
-                        if _sys_prompt == PROMPT_VERIFY_TESSERACT
-                        else "PROMPT_VERIFY_LLM_VS_TESSERACT"
-                    )
-                    _meta = json.dumps(
-                        {
-                            "tesseract_text_hash": ocr_versions_db.sha256_str(
-                                tesseractres
-                            )
-                        },  # noqa: F821
-                        ensure_ascii=False,
-                    )
+                    _sys_prompt = prompt_llm_judge
+                    _usr_prompt_tpl = user_template
+                    _prompt_key = prompt_key
+                    _meta = json.dumps({
+                        "tesseract_text_hash": ocr_versions_db.sha256_str(tesseractres),
+                        "tesseract_status": draft.status,
+                        "tesseract_source": draft.source,
+                    }, ensure_ascii=False)
                 else:
                     _sys_prompt = PROMPT
                     _usr_prompt_tpl = "Proceda conforme instruções do system."
@@ -3351,7 +3312,7 @@ def main():
         "--tesseract-cache-only",
         action="store_true",
         default=False,
-        help="Aquece apenas o cache do Tesseract em data/tesseract.db, sem gerar .txt final.",
+        help="Aquece apenas o cache regional em PO ou data/tesseract.db nas demais coleções, sem gerar .txt final.",
     )
     ap.add_argument(
         "--tesseract-cache-force",

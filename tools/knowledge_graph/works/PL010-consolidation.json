@@ -1,0 +1,37 @@
+{
+  "work": "PL010_fragmenta_historica",
+  "sources": [
+    {
+      "run": 12,
+      "sha256": "9447d4d63918ceabd0015cac70ec1c69c73daadbd8af755bf06aff3ef7f6d816"
+    },
+    {
+      "run": 13,
+      "sha256": "c8b0402df21ea943aa527cb5697d2e96a756dabe70e94799e343720caf320b61"
+    },
+    {
+      "run": 14,
+      "sha256": "805794e7b6d8253edf16eff509e722976019ae59422f4cbe05e64fe68219e5ed"
+    },
+    {
+      "run": 15,
+      "sha256": "87d2e67ee68318fad8a9d4ddd0bc333eeef5514f9134b0d05243bad5dc3d314f"
+    }
+  ],
+  "links": [
+    {"from":["s1","a25","e17"],"to":["s2","a12","e18"],"relation":"contestação","reason":"O sínodo infere da presença de catecúmenos que não se celebrava o mistério. A acusação pressupõe o sacrifício em curso."},
+    {"from":["s1","a29","e20"],"to":["s3","a19","e21"],"relation":"atribuições incompatíveis","reason":"O sínodo lê em Marcelo um reino sem princípio nem fim. Os orientais lhe atribuem início e término. A divergência está nos relatos sobre Marcelo."},
+    {"from":["s4","a33","e35"],"to":["s3","a19","e21"],"relation":"oposição de conteúdo","reason":"Os orientais professam um reino sem fim e atribuem a Marcelo a tese oposta. A acusação não expressa a fé dos acusadores."},
+    {"from":["s1","a29","e20"],"to":["s4","a33","e35"],"relation":"convergência parcial","reason":"As duas formulações negam um fim para o reino. A segunda citação não decide a questão do início."},
+    {"from":["s1","a33","e23"],"to":["s4","a16","e14"],"relation":"decisões incompatíveis","reason":"O reconhecimento de Atanásio e Marcelo como bispos inocentes conflita com a recusa oriental de readmiti-los."},
+    {"from":["s1","a18","e13"],"to":["s4","a9","e6"],"relation":"alegações recíprocas","reason":"Cada grupo invoca a recusa do adversário em se submeter a uma prova. As propostas de investigação são distintas."},
+    {"from":["s1","a25","e16"],"to":["s3","a26","e29"],"relation":"relatos em tensão","reason":"Testemunhas negam o episódio ligado a Macário. O decreto narra a quebra do cálice com outra atribuição de agência. A identidade dos fatos exige revisão."},
+    {"from":["s2","a12","e18"],"to":["s3","a26","e29"],"relation":"paralelo narrativo","reason":"As duas acusações envolvem o altar. A primeira menciona a ação de um presbítero e a segunda atribui ação direta a Atanásio."},
+    {"from":["s3","a2","e2"],"to":["s2","a32","e47"],"relation":"comentário sobre fórmula","reason":"Hilário explica por que Deus de Deus e luz de luz permitem leituras diferentes acerca da geração do Filho."},
+    {"from":["s2","a32","e47"],"to":["s4","a31","e34"],"relation":"paralelo lexical","reason":"Sirmium e o credo oriental usam as imagens Deus de Deus e luz de luz. A semelhança verbal não estabelece identidade doutrinal."},
+    {"from":["s3","a11","e12"],"to":["s2","a41","e58"],"relation":"interpretação","reason":"Hilário interpreta a condenação nicena da origem a partir do nada como defesa da eternidade divina."},
+    {"from":["s2","a41","e58"],"to":["s4","a36","e39"],"relation":"convergência parcial","reason":"As fórmulas condenam a tese de que o Filho antes não existia. Em s4 o argumento registra a tese rejeitada, e a citação contém a condenação."},
+    {"from":["s3","a11","e12"],"to":["s2","a36","e52"],"relation":"refutação","reason":"O anátema interpretado por Hilário rejeita a origem do Filho a partir do nada atribuída aos arianos."},
+    {"from":["s3","a32","e40"],"to":["s4","a20","e20"],"relation":"mesma questão disciplinar","reason":"O decreto contesta a revisão de decisões orientais pelos ocidentais. A segunda passagem explicita também a hipótese inversa como posição rejeitada."}
+  ]
+}

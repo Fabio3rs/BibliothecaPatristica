@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bibliotheca — UMAP</title>
+
+  <script src="/static/vendor/graphology.min.js"></script>
+  <script src="/static/vendor/sigma.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #f8fafc;
+    }
+
+    #layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      height: 100vh;
+    }
+
+    #graph {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+    }
+
+    aside {
+      padding: 20px;
+      overflow: auto;
+      border-left: 1px solid #ddd;
+      background: white;
+    }
+
+    #summary {
+      white-space: pre-wrap;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    #status {
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="layout">
+    <div id="graph"></div>
+
+    <aside>
+      <h2>Bibliotheca</h2>
+      <p>Explorador semântico UMAP</p>
+      <p id="status">Conectando...</p>
+      <hr>
+      <h3 id="selected">Selecione uma página</h3>
+      <p id="summary"></p>
+    </aside>
+  </div>
+
+  <script>
+    const graph = new graphology.Graph();
+
+    const statusEl = document.getElementById("status");
+    const selectedEl = document.getElementById("selected");
+    const summaryEl = document.getElementById("summary");
+
+    let renderer = null;
+    let received = 0;
+    let total = 0;
+
+    async function showDetails(id) {
+      selectedEl.textContent = id;
+      summaryEl.textContent = "Carregando resumo...";
+
+      const sep = id.lastIndexOf(":");
+      const doc = id.slice(0, sep);
+      const page = id.slice(sep + 1);
+
+      try {
+        const response = await fetch(
+          `/api/umap/page/${encodeURIComponent(doc)}/${page}`
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        summaryEl.textContent = data.summary || "(Sem resumo)";
+      } catch (err) {
+        summaryEl.textContent = `Erro: ${err.message}`;
+      }
+    }
+
+
+    let temporaryEdges = [];
+    let highlightedNodes = new Map();
+    let neighborRequestId = 0;
+
+    function clearNeighbors() {
+      for (const edge of temporaryEdges) {
+        if (graph.hasEdge(edge)) graph.dropEdge(edge);
+      }
+
+      temporaryEdges = [];
+
+      for (const [id, old] of highlightedNodes) {
+        if (!graph.hasNode(id)) continue;
+        graph.setNodeAttribute(id, "size", old.size);
+        graph.setNodeAttribute(id, "color", old.color);
+      }
+
+      highlightedNodes.clear();
+    }
+
+    function highlightNode(id, color, size) {
+      if (!graph.hasNode(id)) return;
+
+      highlightedNodes.set(id, {
+        size: graph.getNodeAttribute(id, "size"),
+        color: graph.getNodeAttribute(id, "color"),
+      });
+
+      graph.setNodeAttribute(id, "size", size);
+      graph.setNodeAttribute(id, "color", color);
+    }
+
+    async function showNeighbors(id) {
+      const currentRequest = ++neighborRequestId;
+
+      const sep = id.lastIndexOf(":");
+      const doc = id.slice(0, sep);
+      const page = id.slice(sep + 1);
+
+      const response = await fetch(
+        `/api/umap/neighbors/${encodeURIComponent(doc)}/${page}?k=10`
+      );
+
+      if (!response.ok) {
+        throw new Error(`Vizinhos: HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      // Evita resposta atrasada de clique anterior.
+      if (currentRequest !== neighborRequestId) return;
+
+      clearNeighbors();
+
+      highlightNode(id, "#e11d48", 7);
+
+      data.neighbors.forEach((neighbor, i) => {
+        if (!graph.hasNode(neighbor.id)) return;
+
+        highlightNode(neighbor.id, "#eab308", 5);
+
+        const edgeId = `neighbor-preview-${i}`;
+
+        graph.addUndirectedEdgeWithKey(
+          edgeId,
+          id,
+          neighbor.id,
+          {
+            size: 1,
+            color: "#64748b",
+            weight: neighbor.cosine,
+          }
+        );
+
+        temporaryEdges.push(edgeId);
+      });
+
+      console.table(data.neighbors);
+    }
+
+
+    function addNodes(nodes) {
+      for (const node of nodes) {
+        if (graph.hasNode(node.id)) continue;
+
+        graph.addNode(node.id, {
+          x: node.x,
+          y: node.y,
+          size: 2.5,
+          color: node.color,
+          label: node.id,
+        });
+      }
+
+      received += nodes.length;
+
+      if (!renderer && graph.order > 0) {
+        renderer = new Sigma(
+          graph,
+          document.getElementById("graph"),
+          {
+            settings: {
+              itemSizesReference: "screen",
+              renderLabels: true,
+
+              labelDensity: 0.25,
+              labelGridCellSize: 120,
+              labelRenderedSizeThreshold: 6,
+
+              hideLabelsOnMove: true,
+              stagePadding: 30,
+            },
+          }
+        );
+
+        renderer.on("clickNode", ({ node }) => {
+          showDetails(node);
+          showNeighbors(node).catch(console.error);
+        });
+
+        renderer.on("enterNode", ({ node }) => {
+          statusEl.textContent = `Sobre: ${node}`;
+        });
+
+        renderer.on("leaveNode", () => {
+          updateStatus();
+        });
+      }
+
+      updateStatus();
+    }
+
+    function updateStatus() {
+      statusEl.textContent =
+        `${received.toLocaleString("pt-BR")} / ` +
+        `${total.toLocaleString("pt-BR")} pontos`;
+    }
+
+    async function handleMessage(message) {
+      if (message.type === "meta") {
+        total = message.total;
+        updateStatus();
+      }
+
+      if (message.type === "nodes") {
+        addNodes(message.nodes);
+
+        // Cede um frame para o navegador desenhar
+        // os nós recebidos.
+        await new Promise(resolve =>
+          requestAnimationFrame(resolve)
+        );
+      }
+
+      if (message.type === "done") {
+        updateStatus();
+      }
+    }
+
+    async function loadGraph() {
+      const response = await fetch("/api/umap/stream");
+
+      if (!response.ok || !response.body) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      let pending = "";
+
+      async function consumeLines() {
+        let position;
+
+        while ((position = pending.indexOf("\n")) !== -1) {
+          const line = pending.slice(0, position);
+          pending = pending.slice(position + 1);
+
+          if (line.trim()) {
+            await handleMessage(JSON.parse(line));
+          }
+        }
+      }
+
+      while (true) {
+        const { value, done } = await reader.read();
+
+        if (done) break;
+
+        pending += decoder.decode(value, { stream: true });
+        await consumeLines();
+      }
+
+      pending += decoder.decode();
+      await consumeLines();
+
+      if (pending.trim()) {
+        await handleMessage(JSON.parse(pending));
+      }
+    }
+
+    loadGraph().catch(err => {
+      console.error(err);
+      statusEl.textContent = `Erro: ${err.message}`;
+    });
+  </script>
+</body>
+
+</html>

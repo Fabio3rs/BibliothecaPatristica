@@ -1,12 +1,44 @@
 # Grafos da Patrística — documentação reunida
 
+**[Pesquisa manual e agêntica, diagrama da q16 e proposta E2-R](pesquisa_e_grafo.md)**
+**[E2-R · revisão contextual e reavaliação incremental](PL010-E2R.md)**
+**[E4 · extração integrada e grafo temático dos resumos v2](PL010-E4.md)**
+
 Este índice reúne o trabalho de descoberta do benchmark, o playground de extração,
 as decisões de interpretação e os resultados observados. O objetivo é um **grafo
 navegável da Patrística**, com fontes inspecionáveis e possibilidade de revisão.
 
-O estado documentado é de **1 de novembro de 2026**. Já há extração por página,
-interface de inspeção e uma campanha de corpus iniciada pelo usuário. Resolução
-global, publicação e avaliação semântica ampla continuam pendentes.
+**[Arquitetura, estado do piloto e marcos de validação](arquitetura_e_marcos.md)** — 28/12/2026. Da página física à busca multilíngue, com os resultados de D, E2 e o planejamento de J2.
+
+**O [balanço de 26 de dezembro de 2026](estado_e_resultados_2026-12-26.md)**
+reúne os estudos de tokens e fronteiras, a extração por obra, os cruzamentos
+com índices e Bíblia, a reconciliação e os experimentos em aberto. No piloto PL010,
+a delimitação reproduziu o manifesto manual e a reconciliação localizou 112 das
+113 evidências. A avaliação semântica permanece aberta.
+
+- [Métricas, hashes e pendências do piloto](snapshot_2026-12-26.json)
+- [Prompts, literatura e proposta de teste de suporte textual](revisao_prompts_kg.md)
+- [Histórico dos experimentos até 1 de novembro](estado_e_resultados_2026-11-01.md)
+
+## Estudos de extração por obra
+
+1. [Contagem de tokens e janelas de contexto](kg_tokens_por_obra.md) compara o rateio com o envio dos intervalos físicos completos.
+2. [Delimitação dos índices](kg_delimitacao_indices.md) quantifica lacunas e sobreposições e inclui uma [lista de 148 entradas para revisão](kg_pendencias_indices.md).
+3. [Piloto PL010](kg_piloto_pl010.md) verifica trechos de Hilário e Auxêncio e propõe a comparação entre contexto e escopo de extração.
+4. [Playground em C++23 por obra](kg_work_cpp.md) delimita trechos UTF-8 e prepara, envia ou reproduz pedidos de extração por obra e seção.
+5. [Resumos v2 e fronteiras das obras](kg_resumos_v2.md) avalia a cobertura do banco e as transições no piloto PL010.
+6. [POC de delimitação em C++23](kg_boundaries_cpp.md) gera um manifesto candidato e cruza rubricas e referências bíblicas.
+7. [Busca híbrida e candidatos a relações](kg_search_cpp.md) compara embeddings locais, busca lexical e referências no PL010.
+8. [Índice de questões por obra](kg_index_cpp.md) separa titular, voz, referências e relações entre argumentos com evidência verificável.
+9. [Índice v2 com âncoras integradas](kg_index_v2_cpp.md) reconcilia grafias, recortes de OCR e formas latinas.
+10. [Referências bíblicas e vínculos por extremidade](kg_scripture_cpp.md) documenta o inventário sem LLM e a auditoria de suporte no replay.
+11. [Inventário offline por volume](kg_volume_cpp.md) identifica obras candidatas, páginas compartilhadas e pendências de delimitação.
+12. [Fronteiras v2 e planejamento por seção](kg_boundaries_v2_cpp.md) cruza os índices, os resumos e o OCR e simula chamadas por orçamento.
+13. [Obra integral, contexto e agrupamentos](kg_mix_cpp.md) compara cinco estratégias nos mesmos trechos dos Fragmenta historica.
+14. [Recuperação no meio da janela](kg_contexto_posicao.md) reúne os resultados para GPT‑6.2 e 6.3 e propõe um teste no PL010.
+15. [Expansão do KG por tamanho do OCR](kg_expansion_cpp.md) mede a saída visível, o raciocínio informado e a densidade das extrações.
+16. [Contexto de leitura e escopo de extração](kg_contexto_escopo.md) compara as citações de cada unidade nas extrações isolada, contextualizada e integral.
+17. [Censo de tokens do OCR](kg_token_census.md) mede páginas, blocos e obras e simula os cortes de 8k a 12k.
 
 ## Leitura principal
 
@@ -15,6 +47,12 @@ global, publicação e avaliação semântica ampla continuam pendentes.
 | [Estado, decisões e resultados](estado_e_resultados_2026-11-01.md) | Relato consolidado em português: o que foi construído, o que observamos, decisões, resultados e próximos passos. |
 | [Fotografia dos registros](snapshot_2026-11-01.json) | Contagens e metadados selecionados, consultados em leitura; inclui momento da captura e resultados dos testes já registrados. |
 | [Manual do playground](kg_extractor_playground.md) | Arquitetura, CLI/UI, providers, fontes, persistência, comparação, execução contínua e limites operacionais. |
+| [Comparação offline em C++23](kg_prompts_cpp.md) | Dez configurações de prompts com OCR, com e sem unidades estruturais, sem dependência de Python. |
+| [Validação offline em C++23](kg_validation_cpp.md) | Contrato de navegação, integridade Unicode, localização de citações e comparação com 12 respostas arquivadas. |
+| [Extração por provedor em C++23](kg_provider_cpp.md) | Preparação, envio opcional, reprodução e validação de uma página com Ollama ou Chat Completions. |
+| [Experimentos em lote](kg_batch_cpp.md) | Matriz de páginas, modelos e prompts, fila SQLite e concorrência em C++23. |
+| [Avaliação de extrações](kg_evaluation_cpp.md) | Evidências, cobertura de rótulos, redundância, tokens e latência por configuração. |
+| [Revisão semântica com segundo modelo](kg_judge_cpp.md) | Parecer por conceito, argumento e vínculo, com conferência local de IDs e citações. |
 | [Confiança autodeclarada](kg_model_confidence.md) | Pesquisa consultada, protocolo por item, implementação e plano de calibração. |
 | [A/B de navegação v2.3](navigation_ab_v23.md) | Experimento de assuntos e comparação offline do localizador de evidências. |
 | [A/B/C de atribuição v2.4](stance_ab_v24.md) | Novo experimento preparado, prompts com conferência final e exemplos contrastivos, comandos e defeito conhecido do resumo no caso Dodwell. |
@@ -55,10 +93,10 @@ Git. São registros de trabalho; não substituem uma avaliação independente.
 | [Protocolo de confiança](../../tools/knowledge_graph/prompts/model_confidence_v2.txt) | Regras usadas pelas variantes `*-confidence`. |
 | [Starter kit original](../../scripts/playgrounds/kg-extractor-playground-README.md) | Especificação inicial; consultar o manual atual para o comportamento implementado. |
 
-## Coleta dos documentos
+## Pacote histórico de novembro
 
 O pacote local [kg_documentacao_2026-11-01.zip](../../.work/kg_documentation_2026-11-01/kg_documentacao_2026-11-01.zip)
-reúne estes documentos, relatórios de revisão, contratos, prompts, pequenos comprovantes
+reúne documentos daquela data, relatórios de revisão, contratos, prompts, pequenos comprovantes
 e um inventário SHA-256. Mantém os caminhos relativos do repositório.
 
 É um pacote documental: não inclui bancos, chaves, imagens do corpus, respostas brutas

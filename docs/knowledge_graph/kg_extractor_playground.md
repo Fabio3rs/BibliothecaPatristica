@@ -794,3 +794,27 @@ extraction or campaign is migrated. Native structured-output requests and the
 user payload preserve the new discourse-before-claims presentation order, with
 an additional frozen wire hash. Location and reference checks do not adjudicate
 historical interpretation.
+
+## Optional structural segmentation for CLI experiments
+
+Use `run --structural-chunker PATH` with a trusted local cppsemanticchunker executable supporting `chunk-page-v1`. The default experiment still uses the original OCR payload. The following example builds outside both repositories and prepares the same page twice in a temporary playground database. Neither dry run sends a model request.
+
+```bash
+work=$(mktemp -d)
+cmake -S /mnt/projects/Projects/cppsemanticchunker -B "$work/build" -DCMAKE_CXX_COMPILER=/usr/bin/g++-14
+cmake --build "$work/build" -j 3
+ctest --test-dir "$work/build" --output-on-failure
+export CPPSEMANTICCHUNKER="$work/build/cppsemanticchunker"
+python -m pytest -q tests/test_kg_structural_units.py
+common=(--db "$work/experiment.db" --pages PG026:72 --provider ollama --model gemma4
+        --prompts navigation-v1.1-unicode-topics-arguments --facsimile off --dry-run)
+python scripts/playgrounds/kg_extractor_playground.py run "${common[@]}"
+python scripts/playgrounds/kg_extractor_playground.py run "${common[@]}" --structural-chunker "$CPPSEMANTICCHUNKER"
+python scripts/playgrounds/kg_extractor_playground.py inspect --db "$work/experiment.db" --run 2 --output "$work/structure.json"
+```
+
+The adapter sends the prepared OCR to the local program once per case. It checks the input hash, block order and text, UTF-8 boundaries, sentence references and complete coverage. An invalid result stops preparation. A page still uses a single extraction request. The response schema and the evidence locators remain unchanged.
+
+- `run.prepared.user_payload.ocr.structure` contains provisional unit boundaries, section numbers, detected scripts and script warnings. Literal prefixes help locate divisions within blocks. Prefixes can repeat.
+- `run.prepared.ocr_preparation.structure` holds local audit data, including script runs and sentence spans. Byte offsets are relative to the prepared block. Unit `start` and `end` are half-open Python string indices on that same text. These positions do not apply to the original XML.
+- The test switches on structural guidance only. It does not request embeddings, translation, cross-page links or bilingual alignment. Compare paired results using the same source snapshot, model and input settings.

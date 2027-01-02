@@ -1,0 +1,378 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "kg-integrated-v1"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "group",
+              "institution",
+              "council",
+              "work",
+              "place",
+              "other"
+            ]
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "probable",
+              "unresolved"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "type",
+          "resolution"
+        ]
+      },
+      "minItems": 0
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "predicate": {
+                  "type": "string",
+                  "enum": [
+                    "RELATED_TO",
+                    "BROADER_THAN",
+                    "NARROWER_THAN",
+                    "DISTINCT_FROM"
+                  ]
+                },
+                "target": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "predicate",
+                "target",
+                "reason"
+              ]
+            },
+            "minItems": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "definition",
+          "links"
+        ]
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "block",
+          "passage"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "block": {
+            "type": "integer"
+          },
+          "passage": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "quote"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "string"
+                  },
+                  "end": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "start",
+                  "end"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "question",
+          "scope"
+        ]
+      },
+      "minItems": 1
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "issue_id": {
+            "type": "string"
+          },
+          "holder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "presenter_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "presentation": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "reported",
+              "quotation",
+              "editorial",
+              "uncertain"
+            ]
+          },
+          "stance": {
+            "type": "string",
+            "enum": [
+              "editorial",
+              "endorsed",
+              "hypothetical",
+              "refuted",
+              "reported",
+              "uncertain"
+            ]
+          },
+          "proposition": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "issue_id",
+          "holder_id",
+          "presenter_id",
+          "presentation",
+          "stance",
+          "proposition",
+          "concepts",
+          "evidence"
+        ]
+      },
+      "minItems": 1
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "predicate": {
+            "type": "string",
+            "enum": [
+              "EQUIVALENT_TO",
+              "PARTIALLY_AGREES",
+              "CONTRADICTS",
+              "CONFLICTING_ATTRIBUTION",
+              "SUPPORTS",
+              "OBJECTS_TO",
+              "INTERPRETS",
+              "QUALIFIES",
+              "LEXICAL_PARALLEL",
+              "COMMENTS_ON"
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "inferred"
+            ]
+          },
+          "scope": {
+            "type": "string"
+          },
+          "justification": {
+            "type": "string"
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1
+          },
+          "target_refs": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "target",
+          "predicate",
+          "basis",
+          "scope",
+          "justification",
+          "source_refs",
+          "target_refs"
+        ]
+      },
+      "minItems": 0
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "source_ids"
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "entities",
+    "concepts",
+    "evidence",
+    "issues",
+    "positions",
+    "relations",
+    "warnings"
+  ]
+}

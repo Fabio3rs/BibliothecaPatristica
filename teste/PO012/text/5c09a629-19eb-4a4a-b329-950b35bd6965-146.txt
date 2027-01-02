@@ -1,15 +1,13 @@
 <pagina estado="com_texto" tipo="texto">
-  <bloco tipo="cabecalho" script="latino" bbox="90,65,940,115">
-    136
-    SÉVÈRE D'ANTIOCHE.
-    418
+  <bloco tipo="cabecalho" script="latino" bbox="110,100,915,155">
+    136    SÉVÈRE D'ANTIOCHE.    418
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="95,125,930,545">
-    ܒܠܚܘܕܝܢ ܢܗܘܐ [ilegivel] ܕܒܬܫܡ̈ܫܬܐ ܐܠܗ̈ܝܬܐ ܡܟܬܒܝܝܢ ܚܢܝܢ܇.
+  <bloco tipo="texto_principal" script="siriaco" bbox="110,170,975,610">
+    ܒܠܚܘܕܝܢ ܢܗܘܐ [ilegivel] ܕܒܬܫܡ̈ܫܬܐ ܐܠܗ̈ܝܬܐ ܡܟܬܒܝܢ ܚܢܝܢ܇.
     ܘܕܚܢܝܢ ܠܢ ܡܡܕܒܪܝܢ ܗܘܝܢ ܘܡܫܬܡܗܝܢ ܗܘܝܢ ܒܗ ܘܡܫܬܘܕܥܝܢ.
-    ܘܒܗ ܠܐ ܡܕܒܪܝܢܝܢ ܗܘܝ ܡܢ ܠܚܫܐ.
+    ܘܒܗ ܠܐ ܡܕܒܪܝܢܢ ܗܘܝܢ ܡܢ ܠܚܫܐ.
     ܐܠ ܒܓܝܒܐ ܘܒܣܬܝܐ ܐܪܚܡ ܗܘ. ܘܒܩܝܩܬܐ ܐܚܪܝ ܒܬܗܘܢ ܗܘ ܡܓܠܐ
-    ܗܘܐ. ܘܒܗܝܢ ܗܘ ܗܘ ܥܠܝܡ ܗܘ. ܘܠܠܗ ܗܘܢ ܡܓܠܐ ܗܘ.
+    ܗܘܐ. ܘܒܗܝܢ ܗܘ ܗܘ ܥܠܝܡ ܗܘ. ܘܠܗܘܢ ܡܓܠܐ ܗܘ.
     ܟ ܡܕܪܫܐ ܕܡܕܡ ܘܠܡܬܐ ܡܕܝܢܬܐ:
     ܘܡܢܐ ܒܝ ܐܢܬܘܢ ܗܘܐ ܕܐ ܗܘ ܓܒܪܐ ܒܡܐ ܘܒܫܡܐ ܢܫܪܐ.
     ܘܡܢܐ ܒܟܪܐ ܩܕܫ ܘܠܦܬܬܝܐ ܐܢܘܢ ܒܓܢ ܗܝܡܢܘܬܐ ܘܒܕ ܚܝܡܢܐ ܠܗܘܘܕܝܐ
@@ -21,17 +19,20 @@
     ܕܢ ܡܢܓܡ ܗܘܘ ܢܗܝܪܐ: ܒܓܠ ܘܡܢܗ ܒܗܘܢ ܒܓܥܝܣܐ ܒܓܗ: ܗܐ ܦܝܡܐ ܠܐ ܠܗ
     ܡܠܠܡܝܐ ܗܠܐ ܒܫ ܐܢܘܢ ܘܡܝܚܐܡ: ܘܡܕܢܥܡܐ ܗܘ ܗܠܐ ܐܡܠ
   </bloco>
-  <bloco tipo="nota_marginal" script="latino" bbox="930,290,985,540">
+  <bloco tipo="nota_marginal" script="latino" bbox="946,500,982,585">
     5
     10
+    15
   </bloco>
-  <bloco tipo="nota_marginal" script="latino" bbox="20,620,145,770">
+  <bloco tipo="nota_marginal" script="latino" bbox="28,690,175,845">
     * V fol. 128
-    r° a.
-    * L fol. 157
-    r° a.
+      r° a.
   </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="95,700,940,975">
+  <bloco tipo="nota_marginal" script="latino" bbox="24,845,175,980">
+    * L fol. 157
+      r° a.
+  </bloco>
+  <bloco tipo="texto_principal" script="misto" bbox="120,620,970,985">
     être comptés dans les offices divins, que nous célébrions et que nous étions
     célébrés, que nous nous menions nous-mêmes plutôt que (μᾶλλον ἢ) nous
     n'allions à la tête des autres, que nous entonnions les prières des suppli-
@@ -50,12 +51,7 @@
     clairement que toute commémoraison de ceux qui se sont endormis dans le
     Christ monte jusqu'à la résurrection et à la vie qui est attendue, et que le
   </bloco>
-  <bloco tipo="nota_marginal" script="latino" bbox="930,705,985,965">
-    5
-    10
-    15
-  </bloco>
   <notas>
-    Texte supérieur en siriaque, texte inférieur en français avec termes grecs insérés. Les numéros de ligne de la marge droite ont été séparés en notes marginales. Les références de folio en marge gauche sont conservées comme notes marginales distinctes.
+    Page bilingue imprimée, avec texte syriaque dans la moitié supérieure et traduction française dans la moitié inférieure. Les chiffres 5, 10 et 15 à la marge droite ont été relevés comme nota_marginal. Les renvois de folio en marge gauche sont conservés séparément. Les segments syriaques peu lisibles ont été marqués [ilegivel].
   </notas>
 </pagina>

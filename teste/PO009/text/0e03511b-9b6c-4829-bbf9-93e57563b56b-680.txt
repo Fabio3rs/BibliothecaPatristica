@@ -1,16 +1,20 @@
 <pagina estado="com_texto" tipo="texto">
-  <bloco tipo="cabecalho" script="latino" bbox="170,160,830,320">
+  <bloco tipo="cabecalho" script="latino" bbox="190,160,810,285">
 TABLE ALPHABÉTIQUE
+
 DES NOMS PROPRES SYRIAQUES ET DES MOTS
 ÉTRANGERS OU REMARQUABLES
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="90,380,350,950">
+  <bloco tipo="nota_marginal" script="latino" bbox="220,330,255,390">
+7
+  </bloco>
+  <bloco tipo="texto_principal" script="siriaco" bbox="70,350,330,965">
 ܐܐܛܣ 104
 ܐܟܐ ܕܡ̈ܠܟܐ 93
 ܐܒܘܒܐ 82
 ܡܪܝ 100
 ܐܒܪܗܡ ܙܝ ܐܒܙܘ̈ܬܐ 143
-ܡܦܫܩܢܐ 129 123 132 143
+ܡܦܫܩܢܐ 129 132 143
 ܐܓܘܢܐ 40 44
 ܐܓܘܪ̈ܣܐ 45 96
 ܣܗܕܐ ܐܓܢܛܝܣ 169
@@ -36,24 +40,8 @@ DES NOMS PROPRES SYRIAQUES ET DES MOTS
 ܐܢܙܝܢܙܘ
 ܐܢܙܪܒܐ 18
 ܐܢܛܝܘܟܝܐ 42 55 74 88 152
-ܐܣܛܘܡܟܐ 32
-ܐܣܛܣܚܝܚܣ 58
-ܐܣܛܣܝܪ̈ܝܗܘܢ 53
-ܐܣܛܪ̈ܛܝܘܛܐ
-ܐܣܛܪܛܠܛܝܣ 4
-ܐܣܐ 02
-ܐܣܟ̈ܘܠܐ 7
-ܐܸܣܟܘܠܝ̈ܐ 120
-ܐܣܟܘܦܬܐ 18
-ܐܣܟܚܡܬܢܐܝܬ 124
-ܐܣܢܟܡܐ 101 190 1314
-ܐܣܟܡܐ 113 112
-ܐܣܬܪ̈ܐ 136
-ܐܦܘܠܝܢܪܝܘܣ
-ܐܦܡܝܐ 27
-ܐܦܣܘܣ 23 11
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="360,380,640,950">
+  <bloco tipo="texto_principal" script="siriaco" bbox="350,350,650,965">
 ܐܝܘܣ 108 109 110 112 115
 119 120 127
 ܐܝܬܝܐ 136
@@ -93,7 +81,7 @@ DES NOMS PROPRES SYRIAQUES ET DES MOTS
 ܐܢܬ 3
 ܐܦܣܩܘܦܐ 6-7 9-11
   </bloco>
-  <bloco tipo="texto_principal" script="misto" bbox="650,380,940,950">
+  <bloco tipo="texto_principal" script="siriaco" bbox="660,350,950,965">
 ܐܒܪܗܡ 10 11 16 29 30 38 54 55 59 60 74 76 84 85 89 91 98
 — 119 126
 ܐܢܠ 38 105
@@ -101,7 +89,6 @@ DES NOMS PROPRES SYRIAQUES ET DES MOTS
 ܐܦܪܡ 34
 ܐܦܣܘܦܐ 32
 ܐܦܣܘܦܐ 58
-ܐܦܣܘܦܝ 58
 ܦܣܩܘܦܝܢ 56
 ܐܦܣܩܘܦܝܢ 76
 ܐܡܐ 62
@@ -140,10 +127,8 @@ DES NOMS PROPRES SYRIAQUES ET DES MOTS
 ܐܢܫܐ 55 78 82 86
 ܐܢܫܐ 9 10 41 43
   </bloco>
-  <bloco tipo="nota" script="latino" bbox="680,705,910,780">
+  <bloco tipo="nota" script="latino" bbox="705,705,930,740">
 écrit d'ordinaire
   </bloco>
-  <notas>
-Transcrição diplomática com leitura parcial de linhas muito esmaecidas/compactadas. A página é um índice alfabético com entradas em siriaco e referências numéricas; o cabeçalho está em francês. A leitura segue a ordem visual: coluna esquerda, depois coluna central e coluna direita.
-  </notas>
+  <notas>Le titre est lu TABLE (non FABLE). Page imprimée en trois colonnes; lecture rendue de gauche à droite. Le chiffre isolé 7 apparaît en marge gauche. La locution française «écrit d'ordinaire» est visible dans la colonne de droite et a été notée séparément.</notas>
 </pagina>

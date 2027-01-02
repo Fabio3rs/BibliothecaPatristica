@@ -92,6 +92,54 @@ export Recognition recognize_png(std::string_view png) {
     return recognize(image.get(), nullptr, false);
 }
 
+// A 34 x 2 punctuation crop triggered a native crash during multilingual
+// recognition in Tesseract 5.3.4. Preserve the box for review instead.
+export bool too_small_for_ocr(Box box) {
+    return box.width < 3 || box.height < 3;
+}
+
+export struct ScriptDetection {
+    std::string script;
+    float confidence = 0;
+    int orientation = 0;
+};
+
+export class ScriptDetector {
+    tesseract::TessBaseAPI engine;
+    std::unique_ptr<Pix, PixDeleter> image;
+
+  public:
+    explicit ScriptDetector(std::string_view png)
+        : image(pixReadMemPng(reinterpret_cast<const unsigned char *>(png.data()), png.size())) {
+        if (!image || engine.Init(nullptr, "osd", tesseract::OEM_TESSERACT_ONLY) != 0) {
+            throw std::runtime_error("Não foi possível inicializar o OSD");
+        }
+    }
+
+    ScriptDetection detect(Box region) {
+        if (too_small_for_ocr(region)) {
+            return {};
+        }
+        auto destroy = [](BOX *box) { boxDestroy(&box); };
+        std::unique_ptr<BOX, decltype(destroy)> box(
+            boxCreate(region.left, region.top, region.width, region.height), destroy);
+        std::unique_ptr<Pix, PixDeleter> crop(
+            box ? pixClipRectangle(image.get(), box.get(), nullptr) : nullptr);
+        if (!crop) {
+            throw std::runtime_error("Recorte inválido para OSD");
+        }
+        engine.SetImage(crop.get());
+        ScriptDetection result;
+        const char *script = nullptr;
+        float orientation_confidence = 0;
+        if (engine.DetectOrientationScript(&result.orientation, &orientation_confidence,
+                                           &script, &result.confidence) && script) {
+            result.script = script;
+        }
+        return result;
+    }
+};
+
 export class TesseractPage {
     std::unique_ptr<Pix, PixDeleter> image;
     std::map<std::string, std::unique_ptr<tesseract::TessBaseAPI>> profiles;
@@ -118,6 +166,9 @@ export class TesseractPage {
             throw std::runtime_error("Região fora da imagem");
         }
 
+        if (too_small_for_ocr(box)) {
+            throw std::invalid_argument("Recorte menor que três pixels em um dos eixos");
+        }
         auto [it, inserted] = profiles.try_emplace(profile);
         auto &api = it->second;
         if (inserted) {

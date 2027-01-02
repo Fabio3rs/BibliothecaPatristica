@@ -1,9 +1,9 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="100,30,900,60">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="110,60,890,120">
     672 TROISIÈME LIVRE DE EZRA. VII, 15-21. [32]
   </bloco>
-  <bloco tipo="texto_principal" script="ethiopico" bbox="100,70,950,360">
-    15 አ : ይርኢዎ : ሐገ : እምለኣኮ : ዘውስተ : እያንስ :: * መርዓ : ውብሩ : ፊ
+  <bloco tipo="texto_principal" script="ethiopico" bbox="120,145,885,360">
+    15 እ : ገንዘብ : ሐገ : እምለኣኮ : ዘውስተ : እያንስ :: * መርዓ : ውብሩ : ፊ
     ውኃ : ንጉሠ : ወመምራነ : ለቤተ : እየሩሳሌም : እምለ : አስራአስረ :
     16 በድሕ : ውስተ : የሩሳሌም :: * ወበደንገ : ገሠ : መርዓ : ውብሩ :
     በተረከበ : በነገሠ : ደወ : ባሲላ : ወዘን : መለኣኮ : ለነገሠ : ወዘሀ
@@ -18,8 +18,8 @@
     21 ግሥተ : ዐጋ : * ወነሰ : አርተሰስታ : ንጉሠ : ትእዛዝ : አዘዝኩ : ለነ
     ሰ : ዜ : ዘእ : አልግ : ነገሠ : ዘአስተምሩ : ገረ : ሀን : ወ
   </bloco>
-  <bloco tipo="aparato_critico" script="misto" bbox="100,370,950,530">
-    15. መርዓ : ውብሩ : B — ፊው :] ፊን : B. — 16. ወበደንገ : A — ወበብሩ : B —
+  <bloco tipo="aparato_critico" script="misto" bbox="120,365,885,545">
+    15. መርዓ : ውብሩ : B — ፊ :] ፊን : B. — 16. ወበደንገ : A — ወበብሩ : B —
     መንገ : A. — 17. ዘተመሥዋ : B — ወለመሥዋት : B — በትንቢ : B — ምሥዋት : B — እምለኣኮ :
     A — ወመሐረ : B — ወእንበላ : A, ወእንበላ : B — አብያ :] አብያ : B. — 18. በዘ :] ወእም
     አ : በ : B — መርዓ : ውብሩ : B — ውብሩ :] o A — አዘዝኩ :] ብዘ : B — ወምር :] ወ
@@ -28,12 +28,15 @@
     B. — 20. ወበደንገ : B — ዘተ :] ገ : B — መንግሥተ : B. — 21. አርተሰስ :] አርተሰስታ,
     A, አስተ : B — ዘአስተምሩ : B — ነገሠ : B — ዐገረ : (?) A.
   </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="100,550,950,950">
-    15 les envoyer, afin d'examiner la loi de leur Dieu, qui (est) en ta main. 16 Le roi
+  <bloco tipo="nota_marginal" script="misto" bbox="120,360,885,545">
+    A B
+  </bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="120,565,890,875">
+    15 Les envoyer, afin d'examiner la loi de leur Dieu, qui (est) en ta main. 16 Le roi
     et ses conseillers envoient de l'or et de l'argent pour le temple du Seigneur,
     16 Dieu d'Israël, qui habite à Jérusalem. 16 Que tout autre or et argent, qui
     aura été trouvé dans toute la province de Babilon, (soit) l'offrande du peuple
-    17 et des prêtres, qu'ils feront au temple du Seigneur de Jérusalem. 17 J'ai pres-
+    et des prêtres, qu'ils feront au temple du Seigneur de Jérusalem. 17 J'ai pres-
     crit tout cet ordre dans cette lettre. Pour les sacrifices et pour les libations
     qui seront faits à l'autel du temple de votre Dieu qui est à Jérusalem,
     18 (apportez) des bœufs, des moutons et des agneaux. 18 Avec l'or et l'argent
@@ -46,10 +49,6 @@
     qui sont au delà du fleuve : Tout ce que vous demandera 'Ezrà, prêtre et
   </bloco>
   <notas>
-    A página contém uma edição crítica do Terceiro Livro de Esdras (1 Esdras).
-    - O texto superior está em Geez (Etíope).
-    - O bloco central é o aparato crítico com variantes em Geez e letras latinas (A, B).
-    - O texto inferior é a tradução francesa.
-    - Script identificado: Etíópico (Geez) e Latino.
+    BBOX approximatifs sur échelle 0-1000. Le bloc supérieur est l'en-tête. Le bloc central est l'appareil critique; les sigles A/B ont été signalés séparément en nota_marginal.
   </notas>
 </pagina>

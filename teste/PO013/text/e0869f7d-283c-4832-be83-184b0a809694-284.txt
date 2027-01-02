@@ -1,22 +1,16 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="350,315,680,345">
-    MANUSCRITS UTILISÉS
-  </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="150,375,700,420">
-    Pour la lettre à Cosme :
-    Vatican, Borg. Siro 82 K, VI, 4, du xixe siècle (A).
-  </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="150,425,700,505">
-    Pour l'hymne de Šliba :
-    Brit. Mus., Or. 7460, du xviie au xviiie siècle (A).
-    Berlin, Oriental fol. 619, écrit en 1715 (B).
-    — Sachau 330, du xve au xvie siècle (C).
-  </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="150,510,550,550">
-    Pour la conjuration de Nestorius :
-    Paris, syr. n° 347, écrit en 1734.
-  </bloco>
-  <notas>
-    Texto em francês listado em formato de catálogo bibliográfico. Títulos de seções seguidos por descrições de manuscritos com datas e siglas entre parênteses (A, B, C). Presença de caracteres especiais como 'Š' em Šliba e indicadores ordinais em expoente (xe, xe).
-  </notas>
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="350,340,660,382">MANUSCRITS UTILISÉS</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="148,404,430,448">Pour la lettre à Cosme :</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="286,454,710,500">Vatican, Borg. Siro 82 K, VI, 4, du xixe siècle</bloco>
+  <bloco tipo="nota_marginal" script="latino" bbox="712,460,744,494">A</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="148,512,430,554">Pour l'hymne de Sliba :</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="242,562,790,606">Brit. Mus., Or. 7460, du xviie au xviiie siècle</bloco>
+  <bloco tipo="nota_marginal" script="latino" bbox="734,564,766,596">A</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="242,614,788,659">Berlin, Oriental fol. 619, écrit en 1715</bloco>
+  <bloco tipo="nota_marginal" script="latino" bbox="760,618,792,648">B</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="242,670,826,714">— Sachau 330, du xve au xvie siècle</bloco>
+  <bloco tipo="nota_marginal" script="latino" bbox="776,674,806,704">C</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="148,726,470,770">Pour la conjuration de Nestorius :</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="286,780,748,826">Paris, syr. n° 347, écrit en 1734.</bloco>
+  <notas>Leitura diplomática conforme a página impressa. Os identificadores A, B e C foram destacados em blocos de nota_marginal separados, sem serem incorporados ao texto principal. A grafia de "Sliba" e o detalhe de "Borg. Siro 82 K" seguem a leitura visual mais plausível, com pontuação preservada apenas quando visível no corpo do texto.</notas>
 </pagina>

@@ -1,178 +1,141 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="misto" bbox="50,50,950,100">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="50,85,860,150">
     [609] TABLE DES NOMS PROPRES SYRIAQUES. 165
   </bloco>
-  
-  <!-- Coluna Esquerda Superior (Aleph) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="50,100,300,250">
-    — ܐܝ ܐܠܦܐ 493₇ 583₅ 596₁₁ 597₁ 598₂₋₁₃
-    600₆₋₁₄ 601₅ 602₅ 604₆
-    — ܐܝܬ ܐܚܪܢܐ 508₁ 513₈ 522₁₂
-    — ܐܝܬ ܐܚܪܢܐ 509₁₃
-    — ܐܝܬ ܐܠܦ 598₁₀
-    ܐܚܕ 499₆
-    — ܐܚܕ 528₁
-    ܐܣܦܐ 481₃ 505₁₁ 506₁ 507₁₃ 509₄₋₇₋₁₁
-    513₁₂ 514₅₋₁₀ 520₁ 524₁ 526₁₂ 532₈ 533₂
-    550₂ 556₁₄ 559₁ 562₉ 574₅ cf. 498₁₂
-    499₄ 513₁₁ 514₁₂ 515₂
+
+  <bloco tipo="texto_principal" script="misto" bbox="55,155,335,980">
+    — ܒܪܗ 493, 583, 596, 597, 598, 2-13
+    600, 601, 602, 604,
+
+    — ܒܪܐ ܕܝܘܣܦ 508, 513, 522, 12
+    — ܒܪܬܫܒܥ 499,
+    — ܒܬܫܒܥ
+    — ܒܬܘܠܬܐ 480
+
+    — ܕܝܘܕܘܪܘܣ 468, 6-15
+    — ܕܝܘܣܩܘܐܘܣ 488, 2
+    — ܕܢܝܐܝܠ 404
+
+    — ܗܘܐ 503, 11
+    — ܗܘܫܥ 503, 11
+    — ܗܡܢ
+    — ܗܪܘܕܝܣ
+
+    — ܘܠܝܣ
+
+    — ܙܒܕܝ
+    — ܙܘܣ
+
+    — ܐܘܠܘܡܦܝܘܣ οὗ ܙܘܣ [ilegivel]
+
+    — ܝܙܪܐܡܫܐܝܠ
+    — ܝܗܘܕ
+    — ܝܗܘܕ̈ܝܐ
   </bloco>
 
-  <!-- Coluna Central Superior (Aleph - letra I) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="320,100,600,250">
-    ܐ
-    ܐܒܐ 566₁₄
-    ܐܗܐ 539₁
-    — ܐܗܐ ܘܐܡܗܬܗ 538₈
-    — ܐܗܐ ܘܗܘ ܕܐܩܠ 538₆
-    ܐܘܚܕܚܐ 529₁₂ 530₅
-    ܐܢܬ 521₇
-    ܐܢܬ 493₁
+  <bloco tipo="nota_marginal" script="misto" bbox="165,445,260,535">
+    [ilegivel]
   </bloco>
 
-  <!-- Coluna Direita Superior (Aleph cont.) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="620,100,950,320">
-    ܐܢܬ ܐܢܬ 505₁₁ 514₅ 520₁ 522₈₋ 524₁
-    530₂ 556₁₄ 558₁₃ 582₆
-    ܐܒܪܗܡ patriarche 582₂
-    ܐܒܪܡ père de Joseph 524₁ 527₁
-    3-4
-    — ܐܒܪܗܡ ܐܒ 563₉
-    ܐܒܐ 500₆ 505₁₄ 509₁₃ 513₇ 514₁₋₁₋₇ 522₁₁
-    533₄ 534₄₋₅ 593₁₀₋₁₃₋₁₅ 586₆ 587₆ 593₈
-    594₈₋₁₀₋₁₂ 601₁₃
-    — ܐܒܐ ܐܦܣܩܦܐ 471₆ 473₁₂ 489₃ 495₃
-    497₂ 502₅ 518₅ 519₃₋₋₁₀₋₂₀₁ 531₁₄
-    532₄ 541₃ 543₆ 551₉ 593₃ 607₇
-    — ܐܒܐ ܐܦܣܩܦܐ ܕܗܘ ܢܨܝܒܝܢ 567₆
-    ܐܒܐ ܕܢ ܩܘܪܝ 456₄₋₅ 510₁₁
-    — ܐܒܐ ܕܢܝܢܘܐ 456 n. 1 n. 2
+  <bloco tipo="texto_principal" script="misto" bbox="340,155,640,980">
+    — ܝܘܚܢܢ
+
+    Baptiste 477, 13, 478, 26, 479, 2
+    Evangéliste 503, 3, 514, 2, 517, 9, 586, 6, 593, 8
+
+    — ܝܘܢܝܐ 480 n. 1, 568 n. 1, 593 n. 1
+
+    — ܝܘܣܦ fils de Jacob 460, 12-14
+
+    — ܝܥܩܘܒ
+    patriarche 532, 2
+    père de Joseph 524, 527,
+
+    — ܝܫܘܥ 600, 509, 509, 522
+    — ܝܫܘܥ ܡܫܝܚܐ 471, 473, 80
+    — ܝܫܘܥ ܒܪ ܢܘܢ 400, 430
+
+    — ܠܐܘܢܛܝܘܣ
+
+    — Matthieu 473, 47, 474, 2
+    — nom de personne 529, 2
+    — ܠܘܝ
+    — ܠܘܩܐ
+    — ܠܥܙܪ 513
+
+    — ܡܐܐܠܘܢ
+    — ܡܐܩܕܘܢܝܘܣ
+    — ܡܘܐܒܝܬܐ
   </bloco>
 
-  <!-- Coluna Esquerda Média (Dalath - letra L) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="50,320,300,450">
-    ܕ
-    ܕܝܘܢܝܣܝܘܣ 593₉
-    ܕܝܠܡܢ 462₂
-    ܕܢܚܐ ܕܡܕܚܐ 538₁₀
-    ܕܢܚܐ ܐܠܐ 509₁₀ 533₂ 556₁₃ 558₆
-    ܕܗܠܡ 467₆
-    ܕܚܠܐ 503₁₁ 509₁₄ 586₁₂
+  <bloco tipo="nota_marginal" script="misto" bbox="445,485,525,560">
+    [ilegivel]
   </bloco>
 
-  <!-- Coluna Central Média (Beth e Gamal) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="320,320,600,450">
-    ܒ
-    ܒܪܗܝ 528₂
-    ܒܪܐ 532₁₁ 559₃
-    ܒܐܪܡܐ 476₁₄ 503₁ 554₃
-    
-    ܓ
-    ܓܕܢܝܐ 529₁₀ 556₁₁ 557₉₋₁₁
-    ܓܙܪܐ 523
-    ܓܘܡ 509₁₄ 567₆ 586₁₂
+  <bloco tipo="texto_principal" script="misto" bbox="645,155,965,980">
+    — ܡܠܬܐ 505, 11, 514, 5, 520, 522, 8-9, 524, 1
+    530, 2, 556, 14, 558, 13, 582, 6
+
+    patriarche 532, 2
+    père de Joseph 524, 527,
+
+    — ܡܪܝܡ 563, 9
+    — ܡܪܝܡ 500, 505, 509, 513, 514, 522, 11
+      533, 4, 534, 5, 563, 10-13-15, 586, 6, 587, 6, 593, 8
+      594, 8-10-12, 601, 13
+
+    — ܡܪܝܢ 471, 6, 473, 12, 489, 3, 495, 3
+      497, 2, 502, 5, 518, 5, 519, 3-10, 531, 14
+      532, 4, 541, 3, 543, 6, 551, 9, 593, 3, 607, 7
+
+    — ܡܪܝܐ 567, 8
+    — ܡܪܝܢ 456, 4-5, 510, 11
+    — ܡܪܝܢ 456 n. 1, n. 2
+
+    — Matthieu 473, 14, 474, 2
+    — nom de personne 529, 2
+    — ܡܬܝ 547, 8
+
+    — ܡܬܝ 473, 14, 509, 10, 513, 4, 519, 2, 522, 9, 523, 11
+      524, 2-7, 527, 5-8, 528, 7-12, 529, 9-10-13, 530, 8
+      531, 5-7, 532, 13, 534, 5, 563, 12
+
+    — ܡܬܝ 571, 1
+    — ܡܬܝ 539, 3
+    — ܡܬܝ 513, 14
+    — ܡܬܝ 525, 13, 526, 4
+    — ܡܬܝ 602, 9
+
+    — ܡܬܝ 451, 6-8, 507, 10, 508, 5, 524, 9, 531, 11, 547, 8
+      550, 5, 553, 12, 556, 1, 605, 12
+
+    — ܡܬܝ 468, 12, 494, 3, 496, 14, 497, 4, 500, 5, 519, 10
+    — ܡܬܝ 457, 5-8, 508, 4
+    — ܡܬܝ 463, 7
+    — ܡܬܝ 480, 9, 499, 3-4
+    — ܡܬܝ 603, 9-11
+    — ܡܬܝ 499, 11
+    — ܡܬܝ 491, 2, 492, 3-5-8, 548, 1, 560, 2-4
+    — ܡܬܝ 488, 2-7-8, 491, 1-2-7-9, 492, 3-7-8-9, 493, 9-13
+    — ܡܬܝ 444, 7, 473, 12, 475, 11, 486, 7, 488, 5-7
+      491, 1-2-7-9, 493, 3-5, 510, 12-13-14, 515, 2, 518, 9, 519, 3, 521, 13, 535, 1, 541, 3, 546, 4, 548, 8, 550, 14, 552, 11
+      556, 1-11, 585, 13, 593, 3, 594, 12, 602, 8, 605, 1, 606, 9
+
+    — ܡܬܝ 460, 12-14
+    — ܡܬܝ 501, 8
+    — ܡܬܝ 523, 1
+    — ܡܬܝ 586, 593
   </bloco>
 
-  <!-- Coluna Direita Média (Teth - letra //) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="620,320,950,550">
-    ܛ
-    ܛܘܒܝܗ 467₅
-    ܛܘܒ Matthieu 473₁₄ 474₂
-    ܛܘܒ nom de personne 529₂
-    ܛܠܐ 547₈
-    ܛܡܐ 473₁₄ 509₁₀ 513₄ 519₂ 522₉ 523₁₁
-    524₂₋₇ 527₅₋ 528₇₁₂ 529₋₁₀₋₁₃ 530₈
-    531₅₋ 532₁₃ 534₅ 563₁₂
-    ܛܩܘܡܬܐ 571₁
-    ܛܪ 539₃
-    ܛܪܦ 513₁₄ 514₃
+  <bloco tipo="nota_marginal" script="misto" bbox="705,615,790,700">
+    [ilegivel]
   </bloco>
 
-  <!-- Coluna Esquerda Inferior (He - letra ?) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="50,450,300,650">
-    ܗ
-    ܗܒܠ 539₃
-    ܗܦܐ 470₇ 517₁₃ 519₃ 521₁ 537₆ 539₂
-    ܗܡ 475₁₀ 481₂ 483₅ 484₇ 486₆ 488₅ 497₂
-    498₁ 499₆ 502₅₋₇₁₀₋₁₁₁₄ 503₂₋₄₋₋₈₋₁₂₋₁₃
-    504₅ 505₂ 506₆ 509₃₋₁₁₁₄ 510₁₋₂ 520₁
-    527₁₀₋₁₁₁₃₋₁ 528₂₋₆₋₇₋₁₃ 530₁ 531₄ 532₁
-    542₁ 544₃₋₆₋₁₄ 546₅₋ 548₅ 551₈₋₋₁₁
-    556₁₂₋₁₅ 557₉ 558₄ 565₃ 566₃₋₈ 568 n. 1
-    569₄ 571₇ 575₁₁ 592₁₁
-    ܗܘܢܝܗܒ 468₉₋₁₅
-    ܗܘܢܝܗܒܗ 488₂ 490₃
-    ܗܢܝܢ 464₈ 505₅ 579₅
-  </bloco>
-
-  <!-- Coluna Central Inferior (Gamal cont.) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="320,450,600,900">
-    ܓܘܒܐ fils de Jacob 498₁ 509₃ 528₁₀
-    546₁₁ 547₄ 549₄₋₈ 550₁₂ 557₁₀
-    ܓܘܒܐ nom de personne 529₂
-    ܓܘܝ 501₅₋₉₋₁₄ 502₇ 503₈₋₉ 513₁₀ 514₄₋₁₁
-    516₂ 520₈ 552₁ 554₁₁ 557₁₃ 579₄ 588₁₀
-    590₁₃ 591₁₃ 592₄ 597₁₀ 598₄
-    — ܓܘܢܝ 556₆ 591₉
-    ܓܘܡܪܝܢ 549₈
-    ܓܙܪܬܐ 523₇
-    ܓܕ 544₉₋₁₁ 549₁₂ 552₂ 555₃₋₁₀
-    ܓܢܬ 529₃
-    ܓܡܠ Bapti-te 477₇₋₁₃ 478₂₋₆ 479₂
-    501₈ 533₁
-    ܓܡ Évangéliste 503₉ 514₂ 517₉
-    586₅ 593₃
-    ܓܠܝܢܗ 465₁₀
-    ܓܢܐ 480 n. 1 568 n. 1 593 n. 1
-    ܓܦܐ époux de Marie 505₁₂ 506₆
-    507₁₂ 508₁ 509₁₋₈₋₁₁₋₁₄ 511₁₃ 512₇ 514₁₀
-    520₃ 522₈₋₁₀ 524₁₃ 526₁₂ 527₃₋₄₈₋₉ 530₂₋
-    5-7 531₄ 532₃ 559₁₋₁₂ 560₂ 563₁₀₋₁₁
-    ܓܦܐ fils de Jacob 460₁₂₋₁₄
-    ܓܢܚܬ 546₁₀ 547₁₃ 550₁₂ 551₂ 554₁₃
-    ܓܢܕܐ 481₆ 533₅
-    ܓܢ 544₁₀ 549₈ 552₃
-    ܓܕܐ ܐܦܣ 585₆
-  </bloco>
-
-  <!-- Coluna Direita Inferior (Kaph - letra X) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="620,550,950,950">
-    ܟ
-    ܟܕܝܫܐ 525₁₃ 526₄
-    ܟܕܝܫܐ ܕܡܝ 602₉
-    ܟܕܝܐ ܕܡܪܝ 526₄
-    ܟܗܢ 451₄₈ 507₁₀ 508₅ 524₉ 531₁₁ 547₈
-    550₅ 553₁₂ 556₁ 605₁₂
-    ܟܕܠ 468₁₂ 494₃ 496₁₄ 497₄ 500₅ 519₁₀
-    — ܟܕܠ ܐܢܬ 457₅₋ 598₄
-    — ܟܕ ܐܢܬ 468₇
-    — ܟܕ ܕܗܘ ܐܢ 480₉ 499₃₋
-    — ܟܠ ܕܗܘ ܐܢ 603₋₁₀
-    ܟܢܝܫܬܐ 499₁₁
-    ܟܪܗ 491₂ 492₃₋₅₋₈ 548₁₄ 560₂₋₄
-    — ܟܪܝܗ 488₇₋₈ 491₁₋₄₋₋₁₂₁₃ 492₆₋₇₋₈₋₉
-    493₉₋₁₃
-    ܟܪܝܗ ܟܪܗ 464₇ 473₁₂ 475₁₁ 486₇ 488₅₋₇
-    489₃ 491₁₋₂₋₇₋₉ 495₃ 502₁₁ 503₃₋₅ 510₁₂₋
-    13-14 515₂ 518₉ 519₃ 521₁₃ 535₁ 541₃
-    546₄ 548₈ 550₁₄ 552₁₁ 556₁₋₁₁ 585₁₃
-    593₃ 594₁₂ 602₈ 605₁ 606₉
-  </bloco>
-
-  <!-- Coluna Esquerda Inferior (Waw - letra 9) -->
-  <bloco tipo="texto_principal" script="siriaco" bbox="50,650,300,950">
-    ܘ
-    ܘܚܝܐ 451₈
-    ܘܐܘܘ 593 n. 1
-    ܘܗܠܡ 521₇
-    ܘܡ 521₇
-    ܘܗܝܘܢ 560₅
-    
-    ܡ (ou circulo)
-    ܡܠܦ 465₁₀
+  <bloco tipo="nota_marginal" script="misto" bbox="430,900,490,965">
+    [ilegivel]
   </bloco>
 
   <notas>
-    Documento contendo uma tabela de nomes próprios em Siriaco (script Estrangelo) com índices de página e linha em numerais arábicos. O texto de apoio está em francês. A página está organizada em três colunas principais, com grandes letras siríacas servindo como cabeçalhos de seção (Alaph, Beth, Gamal, Dalath, He, Waw, Teth, Kaph). Alguns caracteres siríacos podem parecer símbolos abstratos (ex: He parece um ponto de interrogação, Teth parece duas barras paralelas).
+    Transcrição por colunas, priorizando a imagem sobre os OCRs; vários itens e referências numéricas permanecem parcialmente incertos no impresso. As formas grandes isoladas no espaço intercolunar foram tratadas como nota_marginal. Onde a leitura não foi segura, mantive [ilegivel].
   </notas>
 </pagina>

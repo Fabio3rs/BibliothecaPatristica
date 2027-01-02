@@ -1,89 +1,126 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="150,80,850,210">
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="200,140,820,250">
 III
 
 TABLE DES MOTS GRECS CITÉS DANS LES MSS.
   </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="80,230,320,620">
+
+  <bloco tipo="nota_marginal" script="latino" bbox="205,305,250,345">
 A
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="90,335,420,520">
+Αἵρες 164n.1, 188n.1
+αἷον 29n.1
+ἀνωνητός 294n.2
+ἀξίωμα 134,
+ἄρθρον, ἄρθρα 189, 235n.2
+  </bloco>
 
-Aires 164n.1, 188n.1
-αἷτον 29n.1
-ἀγωνιτής 29n.2
-ἀξίωμα 134.
-ἀφρον, ἄφρα 182, 235n.2
-
+  <bloco tipo="nota_marginal" script="latino" bbox="205,530,250,570">
 B
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="90,575,300,650">
+βάτος 256n.1,
+βατός 256n.1
+  </bloco>
 
-βάτος 256n.1,
-βατος 256n.1
-
+  <bloco tipo="nota_marginal" script="grego" bbox="205,685,250,725">
 Δ
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="90,725,320,780">
+δημοσίος 128,
+  </bloco>
 
-δημοσίος 128,
-
+  <bloco tipo="nota_marginal" script="grego" bbox="205,800,250,845">
 E
-
-ἐγκαῖνια 239,2-5
-ἐνέργεια 259n.1
   </bloco>
-  <bloco tipo="texto_principal" script="grego" bbox="320,230,570,620">
-ἐνέργημα 25n.1
-ἐνεργήματα 20n.1
+  <bloco tipo="texto_principal" script="grego" bbox="90,835,660,930">
+ἐγκαίνια 239,2-5
+ἐνέργεια 259n.1
+ἐνέργημα 259n.1
+ἐνεργήματα 239n.1
+  </bloco>
 
+  <bloco tipo="nota_marginal" script="grego" bbox="515,620,560,665">
 Η
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="500,650,690,705">
+Ἡλιούπολις 164n.1
+  </bloco>
 
-Ἡλιούπολις 164n.1
-
-(-)
-
+  <bloco tipo="nota_marginal" script="grego" bbox="515,715,560,760">
 Θ
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="500,760,760,845">
+Θέλλελεος (sic) 276n.1
+  </bloco>
 
-Θάλλελεος (sic) 276n.1
-
+  <bloco tipo="nota_marginal" script="grego" bbox="515,840,560,885">
 Κ
-
-καταστραφισθέντες 257n.1
-κήραον 123n.1
-χόσμος 239n.2
-
-O
-
-οὐδετέρως 238,2-11
-
-Πάσ/α 257,
   </bloco>
-  <bloco tipo="texto_principal" script="grego" bbox="570,230,880,620">
-προθέσεις 194,
-πρόθεσις 211n.
+  <bloco tipo="texto_principal" script="grego" bbox="500,885,740,990">
+κατασφαλισθέντες 257n.1
+κῆνσον 123n.1
+κόσμος 239n.2
+  </bloco>
 
-P
+  <bloco tipo="nota_marginal" script="grego" bbox="515,990,560,1035">
+Ο
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="500,1035,730,1095">
+οὐδτέρως 238,2-11
+  </bloco>
 
-Ῥινοχόρου 164n.1
+  <bloco tipo="nota_marginal" script="grego" bbox="515,1095,560,1140">
+Π
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="500,1140,865,1245">
+Πάσα 257,
+προθέσεις 194,
+πρόθεσις 211n.
+  </bloco>
 
+  <bloco tipo="nota_marginal" script="grego" bbox="780,1035,835,1090">
+Ρ
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="770,1090,920,1180">
+Ῥινοκούορα 164n.1
+  </bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="780,1180,835,1230">
 Σ
-
-στρατηγὸς 276,
-
-T
-
-τετραχία 125n.2
-
-Φ
-
-Φακίδα 164n.1
-Φάκις 164n.1
-φωνιστήριον 154n.1
-
-Ω
-
-ὦν 222n.1
-ὤντος 21n.1
   </bloco>
-  <bloco tipo="rodape" script="latino" bbox="120,840,880,960">
+  <bloco tipo="texto_principal" script="grego" bbox="760,1230,920,1288">
+στρατηγός 276,
+  </bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="780,1290,835,1340">
+T
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="760,1340,920,1395">
+τετραρχία 125n.2
+  </bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="780,1400,835,1450">
+Φ
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="760,1450,930,1580">
+Φάκιδα 164n.1
+Φάκις 164n.1
+φωτιστήριον 154n.1
+  </bloco>
+
+  <bloco tipo="nota_marginal" script="grego" bbox="780,1580,835,1630">
+Ω
+  </bloco>
+  <bloco tipo="texto_principal" script="grego" bbox="760,1630,930,1715">
+ὧν 232n.1
+ὤνητός 294n.1
+  </bloco>
+
+  <bloco tipo="rodape" script="latino" bbox="120,930,910,970">
 PATR. OR. — T. XXV. — F. 4.                                                          53
   </bloco>
-  <notas>
-Página com texto em dois scripts: header e rodapé em latino (francês e abreviação editorial), colunas centrais com entradas em grego (alfabeto grego; alguns sinais editoriais como (sic) e referências de notas). Identifiquei letras maiúsculas latinas usadas como rubricas de secção (A, B, Δ, E, Η, Θ, Κ, O, P, Σ, T, Φ, Ω). Não há áreas completamente vazias; transcrevi todos os vestígios de tinta visíveis.
-  </notas>
+
+  <notas>Transcrição feita por blocos seguindo a ordenação visual da página em colunas. Os cabeçalhos de seção foram separados em blocos de nota_marginal. Algumas leituras no corpo do índice são parcialmente incertas por desgaste/baixa resolução, sobretudo em entradas isoladas e referências numéricas.</notas>
 </pagina>

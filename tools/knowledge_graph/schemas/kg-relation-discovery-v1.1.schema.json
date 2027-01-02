@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "kg-relation-discovery-v1.1"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pair_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "LINKED",
+              "TOPIC_ONLY",
+              "NO_RELATION",
+              "INSUFFICIENT_CONTEXT",
+              "POSITION_CONFLICT"
+            ]
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "predicate": {
+                  "type": "string",
+                  "enum": [
+                    "EQUIVALENT",
+                    "CONTRADICTORY",
+                    "PARTIAL_AGREEMENT",
+                    "ENTAILS",
+                    "SUPPORTS",
+                    "OBJECTS_TO",
+                    "REFUTES",
+                    "QUALIFIES",
+                    "REPLIES_TO",
+                    "INTERPRETS",
+                    "COMMENTS_ON",
+                    "QUOTES",
+                    "PARAPHRASES",
+                    "CONFLICTING_ATTRIBUTION",
+                    "CORROBORATING_ATTRIBUTION",
+                    "DISPUTED_ATTRIBUTION",
+                    "LEXICAL_PARALLEL",
+                    "CONTEXTUAL_EQUIVALENCE",
+                    "TERMINOLOGICAL_DIVERGENCE",
+                    "TRANSLATION_PARALLEL"
+                  ]
+                },
+                "from_position_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "explicit",
+                    "inferred"
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "left_evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "right_evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "justification": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "predicate",
+                "from_position_id",
+                "basis",
+                "scope",
+                "left_evidence_ids",
+                "right_evidence_ids",
+                "justification"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "context_requests": {
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimension": {
+                  "type": "string",
+                  "enum": [
+                    "logical",
+                    "argumentative",
+                    "discursive",
+                    "attribution",
+                    "terminological"
+                  ]
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "missing_preceding_text",
+                    "missing_following_text",
+                    "missing_document_context",
+                    "unclear_speaker",
+                    "unclear_referent",
+                    "incomplete_quotation",
+                    "ocr_corruption"
+                  ]
+                },
+                "evidence_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "dimension",
+                "side",
+                "reason",
+                "evidence_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "pair_id",
+          "outcome",
+          "relations",
+          "note",
+          "context_requests"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "decisions"
+  ],
+  "additionalProperties": false
+}

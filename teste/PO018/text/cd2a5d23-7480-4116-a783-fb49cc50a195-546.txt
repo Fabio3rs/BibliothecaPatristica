@@ -1,10 +1,12 @@
-<pagina estado="com_texto">
-  <bloco tipo="cabecalho" script="latino" bbox="80,30,920,60">
-    334 JOHN OF EPHESUS. 332
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="80,145,920,220">
+    334    JOHN OF EPHESUS.    332
   </bloco>
-  <bloco tipo="texto_principal" script="siriaco" bbox="80,70,920,440">
-    .ܘܐܡܪܝܢ ܗܘ ܕܐܢܬ ܗܘ ܕܥܒܕܬ ܠܟ ܐܠܗܐ ܠܐ ܢܫܬܒܩ ܠܟ. ܗܘ ܐܡܪ ܠܗܘܢ.
-    ܘܐܢܬܘܢ. ܗܠܐ ܡܕܡ. ܦܚܿ. ܐܝܬ ܠܟܘܢ ܥܡ. ܐܦܠܐ ܗܿܘ. ܩܛܝܝܢ ܕܐ ܒܐܦܣܐ..
+
+  <bloco tipo="texto_principal" script="siriaco" bbox="80,230,920,760">
+    ܘܐܡܪܝܢ ܗܘ ܕܐܢܬ ܗܘ ܕܥܒܕܬ ܠܟ ܐܠܗܐ ܠܐ ܢܫܬܒܩ ܠܟ. ܗܘ ܐܡܪ ܠܗܘܢ.
+    ܘܐܢܬܘܢ. ܗܠܐ ܡܕܡ. ܦܚܿ. ܐܝܬ ܠܟܘܢ ܥܡ. ܐܦܠܐ ܗܿܘ.
+    ܩܛܝܝܢ ܕܐ ܒܐܦܣܐ..
     ܘܐܠܐ ܚܕ ܡܢܟܘܢ. ܘܐܦ ܗܘ ܡܕܡ ܐܚܪܢܐ ܡܥ ܩܛܝܪܝܢ. ܘܗܟܢܐ ܐܢܬ ܚܙܝ ܠܗ.
     ܒܐܠܨܚܦ. ܡ ܒܗ ܡܠܦܐ ܒܐ ܡܡ ܘܗܘ ܒܠܗ ܩܒܗ ܡܢܗ ܦܬܡܐ: ܗܘܢ
     ܐܡܪ ܒܠܚܫܐ ܠܩܛܪܝܢ. ܩܛܝܝ ܘܗܦܩܝܗܘܢ ܠܐ ܥܕܟܝܠܝܗܘܢ ܐܦܐ. ܡ ܐܦܠܐ.
@@ -16,13 +18,12 @@
     ܘܗܘ ܒܗ ܐܝܕܢ ܗܠ. ܘܠܐ ܚܪܝ ܐܢ. ܘܠ ܒܥܐ ܒܠܗ ܢܫܐ ܐܡܪ ܠܗ ܗܢܐ ܡܡܕܒܪܢܐ.
     ܐܠܐ ܠܚܢ ܦܠܗܡܬ ܘܗܘ ܒܐܦܣܐ ܠܡܕܠܚܡܘܬ ܒܐܦܣܝܒ ܠܗ. ܒܕܢܝܚܢܗܡܝ
   </bloco>
-  <bloco tipo="nota_marginal" script="latino" bbox="10,360,70,380">
-    Sir b.
-  </bloco>
-  <bloco tipo="aparato_critico" script="misto" bbox="100,450,300,470">
+
+  <bloco tipo="aparato_critico" script="siriaco" bbox="85,760,360,790">
     1. Ms. ܥܡ. — 2. Ms. ܐܢ.
   </bloco>
-  <bloco tipo="texto_principal" script="latino" bbox="80,500,920,890">
+
+  <bloco tipo="texto_principal" script="latino" bbox="90,830,925,955">
     has injured you, sir? What is this affair? ». And he said : « Who has
     injured and disturbed me or God's church except you and your husband? »
     And she was astonished, and said : « For what reason? Who has said
@@ -42,13 +43,14 @@
     desire for this business, I was just about to request your majesty to order me
     to go out to a villa outside for a secret retreat of thirty or forty days, as I now
   </bloco>
-  <bloco tipo="rodape" script="latino" bbox="100,910,620,940">
+
+  <bloco tipo="rodape" script="latino" bbox="95,960,690,990">
     1. Pl. — 2. Sing. — 3. Sic syr. — 4. Sc. the palace of Anthemius.
   </bloco>
+
   <notas>
-    A página contém texto em Siriaco (parte superior) e Inglês (parte inferior), típico de edições da Patrologia Orientalis.
-    Há palavras em Grego inseridas no texto inglês entre parênteses: χειροτονίας e παλάτιον.
-    As notas de rodapé do texto siríaco usam abreviaturas ou numerais siríacos (ܥܡ, ܢ).
-    Numeração de página no topo: 334 (esquerda) e 332 (direita).
+    Upper portion is Syriac; lower portion is the English translation, with Greek terms in parentheses.
+    No marginal A, B, C, or D identifiers are visible on this page.
+    Bboxes are approximate on a 0-1000 scale.
   </notas>
 </pagina>

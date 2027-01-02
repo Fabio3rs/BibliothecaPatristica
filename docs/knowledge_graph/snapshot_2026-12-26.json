@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-26",
+  "volume": "PL010",
+  "work_key": "PL010_contra_arianos_auxentium",
+  "boundaries": {
+    "summary_run": 22,
+    "pages_checked": [
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314
+    ],
+    "candidates": [
+      {
+        "block_id": "b6",
+        "kind": "title",
+        "page": 309,
+        "start_byte": 0
+      },
+      {
+        "block_id": "b4",
+        "kind": "rubric",
+        "page": 313,
+        "start_byte": 263
+      },
+      {
+        "block_id": "b6",
+        "end_byte": 2001,
+        "kind": "end_of_selection",
+        "method": "explicit",
+        "page": 313
+      }
+    ],
+    "matches_manual_manifest": true,
+    "spans": 23,
+    "manifest_sha256": "661d7c9a4cee481585e297a9c8cec62ab7d5ceac74a8e87f80e822f9b914fd34",
+    "alphabetical_entries": [
+      "PL010:entry:0005",
+      "PL010:entry:0198"
+    ],
+    "bible_version": "VulgClementine",
+    "scripture": [
+      {
+        "locator": "PL010:p309:b9@0",
+        "raw": "I Joan. II, 18",
+        "book": "I John",
+        "chapter": 2,
+        "verse": 18,
+        "alternative_for_review": null
+      },
+      {
+        "locator": "PL010:p309:b8@0",
+        "raw": "Joan. xx, 19",
+        "book": "John",
+        "chapter": 20,
+        "verse": 19,
+        "alternative_for_review": null
+      },
+      {
+        "locator": "PL010:p310:b7@0",
+        "raw": "II Cor. xi, 14",
+        "book": "II Corinthians",
+        "chapter": 11,
+        "verse": 14,
+        "alternative_for_review": null
+      },
+      {
+        "locator": "PL010:p310:b13@0",
+        "raw": "Joan. x, 30",
+        "book": "John",
+        "chapter": 10,
+        "verse": 30,
+        "alternative_for_review": null
+      },
+      {
+        "locator": "PL010:p312:b15@0",
+        "raw": "Exod. VII, 1",
+        "book": "Exodus",
+        "chapter": 7,
+        "verse": 1,
+        "alternative_for_review": null
+      },
+      {
+        "locator": "PL010:p313:b6@0",
+        "raw": "Joan. xvI, 5",
+        "book": "John",
+        "chapter": 16,
+        "verse": 5,
+        "alternative_for_review": {
+          "chapter": 17,
+          "verse": 3
+        }
+      },
+      {
+        "locator": "PL010:p313:b6@0",
+        "raw": "Matth. xxvIII,\n    19",
+        "book": "Matthew",
+        "chapter": 28,
+        "verse": 19,
+        "alternative_for_review": null
+      },
+      {
+        "locator": "PL010:p313:b6@0",
+        "raw": "I Cor. vIII, 6",
+        "book": "I Corinthians",
+        "chapter": 8,
+        "verse": 6,
+        "alternative_for_review": null
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": 1,
+      "started_at_utc": "2026-12-26 03:02:42",
+      "finished_at_utc": "2026-12-26 03:03:30",
+      "request_sha256": "d2af5422333cc90f0d105940707c9725a9e1b46e24153e292b597f00135f4861",
+      "user_sha256": "b644c3a7ba3397a71fc158a186bf0d6262c1cbe116aa2d2c65beef3b5d1fad9a",
+      "system_sha256": "da593549383be78f289c5935094908a1b02a3728719780c68c24e33d0f32feef",
+      "schema_sha256": "2bf5786b3764c4db218f168e0b5b9def6b1e2b819b99865363a60255470356a6",
+      "model": "deepseek-v4.1-flash:cloud",
+      "max_tokens": 16384,
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 16384,
+        "prompt_tokens": 7518,
+        "total_tokens": 23902
+      },
+      "elapsed_ms": 47802,
+      "status": "truncated"
+    },
+    {
+      "id": 2,
+      "started_at_utc": "2026-12-26 03:08:27",
+      "finished_at_utc": "2026-12-26 03:10:30",
+      "request_sha256": "ed7ed87fe091eca1ce4e574a4ce325591699edaf67fb83b9ee433866b8776de6",
+      "user_sha256": "b644c3a7ba3397a71fc158a186bf0d6262c1cbe116aa2d2c65beef3b5d1fad9a",
+      "system_sha256": "da593549383be78f289c5935094908a1b02a3728719780c68c24e33d0f32feef",
+      "schema_sha256": "2bf5786b3764c4db218f168e0b5b9def6b1e2b819b99865363a60255470356a6",
+      "model": "deepseek-v4.1-flash:cloud",
+      "max_tokens": 163840,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 45902,
+        "prompt_tokens": 7518,
+        "total_tokens": 53420
+      },
+      "elapsed_ms": 123636,
+      "status": "review"
+    }
+  ],
+  "reconciliation": {
+    "run_id": 2,
+    "policy": "kg-work-reconcile-v1",
+    "raw_response_sha256": "416c006d9aff594c6086d70533b72fe71d1d6271a3fbdb0b4274bdca9a71421e",
+    "summary": {
+      "accepted_after": 112,
+      "accepted_before": 95,
+      "corrected": 17,
+      "pending": [
+        "E65"
+      ],
+      "total": 113
+    },
+    "changes": [
+      {
+        "action": "locator",
+        "evidence_ids": [
+          "E48",
+          "E49",
+          "E50",
+          "E51",
+          "E52",
+          "E53",
+          "E70",
+          "E71",
+          "E72",
+          "E73",
+          "E100",
+          "E101",
+          "E102",
+          "E103"
+        ]
+      },
+      {
+        "action": "whitespace",
+        "evidence_ids": [
+          "E98",
+          "E104",
+          "E105"
+        ]
+      }
+    ],
+    "errors": [
+      "literal_evidence_required:E65"
+    ],
+    "semantic_support": "not_evaluated"
+  },
+  "extraction": {
+    "concepts": 20,
+    "arguments": 37,
+    "warnings": [
+      "OCR_AMBIGUITY",
+      "INTERPRETATION_AMBIGUITY",
+      "COVERAGE_LIMIT",
+      "OTHER"
+    ],
+    "attributions": [
+      {
+        "speaker": "Auxêncio",
+        "stance": "refuted",
+        "count": 4
+      },
+      {
+        "speaker": "Auxêncio",
+        "stance": "reported",
+        "count": 3
+      },
+      {
+        "speaker": "Auxêncio e os arianos",
+        "stance": "refuted",
+        "count": 2
+      },
+      {
+        "speaker": "Hilário",
+        "stance": "endorsed",
+        "count": 28
+      }
+    ]
+  }
+}

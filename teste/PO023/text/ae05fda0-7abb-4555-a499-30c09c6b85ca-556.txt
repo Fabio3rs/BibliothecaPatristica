@@ -1,25 +1,10 @@
-<pagina estado="com_texto">
-  <bloco tipo="texto_principal" script="ethiopico" bbox="50,20,950,400">
-እቶ : ወለ። :: ወሐ። : ነገ : ሸንኩ : ወለ። : እሱዅኂ : ወለ። : ሐነ : ወለ
-። : ብስሓ : ወሐ። : ሐኹለው : በነብር : ነገር : እምስ : እሱ : ማለኸ : ብለና :: 
-ወሐኸው : ለግ : በነን።። እምስ : ወሐኸው : ወለ። ብከለት : ሐነ : ወለ። በልእል : 
-ወለ። : ወሐ። : እምኺ : መን : እምስ : ወለ። ይኽእል : እምስለ : ወለ። : ወሐ። :: እምስ : ወለ። : ወሐ። : ነበረ:: ሐነ : ብርሃን : እምስ : ወለ። ገርም: ወለ። : አለና : ወለ። : ብኪዳ : ወለ። : እምስ :: 
-[ilegivel] ወለ። : እምስ : ወለ። : ሐነ : እምስ : ወለ። : እምስ : ወለ። : ሐነ : ወለ።
-</bloco>
-
-  <bloco tipo="aparato_critico" script="misto" bbox="50,400,950,650">
-ib. ወለ። P ወለ። — ib. ነገ] A ነገ. — ib. ወሐ።] P ወለ።. — 5. ማሓን] A ሐስማ።. — 
-ib. ወሐ።] P ወለ።. — ib. ነገ] A ሐነ. — ib. ወሐ።] P ወለ።; A ወሐ።. — ib. እሱነ] A እም
-እ. — 6. ሐነ። : እምስነ : ከርእስ] A እምስ።. — ib. ርእስ] P እምስ። — 7. ሐለ።] P ወለ። ሳህ። sic. — 8. ሐለ። A እሽር. — ib. ወሐ። P ወለ። — እስር። A
-አር።. — ib. ነገ] A ነገ. — ib. እም።] A ሐለ።. — 10. ወእሽ። መራሕ. — 11. ወሐ። P ፈልሽ። sic. — ib. እምስ።
-A ወለ። — ib. ወሐ።] P ወለ።. — 12. ሐነ። ወሐ። A ሐቤር። — ib. ወሐ።] P ሐቤር። — 13. ነገ] ወሐ። A እምስ። — 14. መልእክ] P ወለ።; A መልእክ.  A om. Φ.
-</bloco>
-
-  <bloco tipo="texto_principal" script="latino" bbox="50,670,950,980">
-Les descendants de Gouag furent Sèmê'i son fils, 5 Samàmika fils (du précédent), Rêka fils (du précédent), Be'al 6 et Balhîra, que Toukliêta, roi de 'Asor, déporta. Ce dernier (Balhira) fut prince de Robel. 7 Ses collatéraux, selon le dénombrement des familles de leurs princes, furent 'Iyohèl, Zakâryas 8 et Qêbalé, fils de 'Azaz, fils de Sema, fils de 'Iyohèl. Celui-ci demeura à Yerobon, à Nabaw et à Ba'èlmahon. 9 Du côté de l'orient il demeura jusqu'à l'entrée du désert vers le fleuve 'Ephrâtes, car leurs animaux (de lui et des siens) étaient nombreux dans la terre de Gala'ad. 10 Dans les jours de Sa'ol ils firent la guerre contre les étrangers, qui tombèrent sur leur face. Ils demeurèrent sous des tentes à l'est de Gala'ad. 11 Les fils de Gâd demeurèrent en face d'eux depuis Basân jusqu'à Salk. 12 Yohel fut l'aîné; Sofem fut le second. 'Iyona'a et Sefat (demeurèrent) à Basân. 13 Leurs frères, selon la descendance paternelle, furent Mika'èl, Mousoulom, Sobâbâ, 'Iyora'e, Yakan, Bou'a et 'Obed; ils furent sept. 14 Ce furent les fils de
-</bloco>
-
-  <notas>
-    Identificação de scripts: bloco superior em ethiopico (Ge'ez); bloco intermédio mistura de ethiopico e abreviações latinas/críticas (script="misto"); bloco inferior em latino (francês). O texto ethiópico apresenta degradação e alguns traços ilegíveis; usei a marca [ilegivel] para palavras isoladas. Mantive a ordem visual de cima para baixo e preservei quebras de linha.
-  </notas>
+<pagina estado="com_texto" tipo="texto">
+  <bloco tipo="cabecalho" script="latino" bbox="120,90,880,135">546 LES PARALIPOMÈNES. [26]</bloco>
+  <bloco tipo="texto_principal" script="ethiopico" bbox="120,150,930,495">ወልዶሙ፡ ሴሜዒ፡ ወልዱ፡ ሳማኒካ፡ ወልዱ፡ ረካ፡ ወቤዓል፡ ወባሂራ፡ ዘቶንክሌታ፡ ንጉሥ ዘኣሶር አስወረደ።
+ወባሂራ ርእሰ ሮቤል ነበረ። ወእሕዋቶሙ በቁጽረ ቤተ አበዊሆሙ ዮአኤል፡ ወዘካርያስ፡ ወቄባሌ፡ ዘአዛዝ፡ ዘሰማ፡ ዘዮአኤል። ወእሱ ተቀመጠ በይሮሆም፡ ወበናባው፡ ወበባእልማኦን።
+ወበአቅጣጫ ምሥራቅ ተቀመጠ እስከ መግቢያ በረኃ እንተ ወንዝ ኤፍራትስ፤ እስመ እንስሶሙ ወእንስሶቶሙ ብዙኀት ነበሩ በምድረ ገላዓድ። ወበመዋዕሊሁ ለሳኦል ገብሩ ቀትለ ምስለ ፈላሲያን ወወድቁ በገጾሙ።
+ወበትዕይንታት አስከ በጽሐ ጽበሐ። ወደቂቀ ጋድ አንጻረ ዚያሆሙ ኀደሩ በበሳን አስክ ሰልክ። ወዮሄል በዙሩ ወሰፍም ካዕብ ወኢዮናአ ወስፋጥ በበሳን። ወአሣቁሁ በልደተ አበዊሆሙ ሚክኤል ወመሙሱሎም ወሰበበ ወኢዮሪክ ወያክን ወቡዓ ወፆቤድ ወክኑ ሰብዐቱ። ወእሉ፡</bloco>
+  <bloco tipo="aparato_critico" script="misto" bbox="120,500,950,845">70. ወልዳ] P ወስዶ. — ib. ጐግ] A ጉግ. — id. ወልዳ] P ወስዶ. — 5. ee ln] A ስሞሜሚካ. — ib. ወልዱ] P ወወለዶ. — ib. an] A 4n. — ናዕ. ወልዳ] P ወወለዶ; A ወወልዱ. — ibh. RAA] A ቡኑል. — 6. በሒፍ : ከአፍስዕ £ ENAT] A ዘኦራ : ወልዱ + ዘአፍስሶ £ ቢሔራ : me.4... — 7. ልደቱ] P ልዴደሙ. — id. λδΑου·] P “Φου· sic. — 8. ቁበሌገ] A ቁባል. — ܐ ወልደ] P ወለደ. — 25. አዘዝ] A nu. — ib. Λο] A ስማ. — ib. .·A] A ####. — ἐἰb. በይሮሆም ፡ ወበናበው A ውስተ : በአኛኡር ፡ እስህ £ ናባው. — 10. νυ&amp;] A ወቦ : ኤልማሆመሙ. — 9. ይበጽሕ] P ይጸብሕ. — ἱb. ae : ተዝሁ] P በድው : aOn.. — ib. እፍራጤስገ A ኤፍራጥስ. — ἐἰbh. ብዙኃ μλου·] A μλαυ. s ue. — ib. በምድረ] A ውስተ. — 10. no] P ገብረ, — ἱb. ፈላሲያን] P «λ' sic. — 0. nav] A በእዴሆመሙ, — ib. ee] P እስ : eſ.. — ἱb. በጽሓ] A ይበዕሕ. ع 11. 4477 A 4494, — 12. vA] P on. ወ. — ib. በዙሩ] A ርእስ. — id. ሶፍም] A ስፋንም. — bh. ካስብ ፡ ܐ 9497 P ወካዕበ ## የዳኣ፡ A ወኢዮናአ.. — 0. ወስፋጥ د በበሳሣገ ኮ ጸሓፌ : በሳን. — 13. ሙሉሎም] A “وموم — ib. Իባባ] A ሶበል. — ib. ኢ.ዮራእገ] A ኢዮራኢ. — ἰh. env] A ܬܙ — iib. me] An. — .ܐ pie] A አቢድ. — .ܐ ΑΠΟ] ኋ ስብሓት. — 14. ወእሉ] P ;הל A om. ®.</bloco>
+  <bloco tipo="texto_principal" script="latino" bbox="135,860,965,995">Les descendants de Gouag furent Sémé'i son fils, Samämika fils (du précédent), Rèka fils (du précédent), Bé'al et Bahirà, que Tonkleta, roi de 'Asor, déporta. Ce dernier (Bahira) fut prince de Robèl. Ses collatéraux, selon le dénombrement des familles de leurs princes, furent 'Iyohèl, Zakaryàs et Qébalé, fils de 'Azaz, fils de Sema, fils de 'Iyohèl. Celui-ci demeura à Yerohom, à Nâbaw et à Ba'èlmahon. Du côté de l'orient il demeura jusqu'à l'entrée du désert vers le fleuve 'Efratès, car leurs animaux (de lui et des siens) étaient nombreux dans la terre de Gala'ad. Dans les jours de Sa'ol ils firent la guerre contre les étrangers, qui tombèrent sur leur face. Ils demeurèrent sous des tentes à l'est de Gala'ad. Les fils de Gad demeurèrent en face d'eux depuis Basân jusqu'à Salk. Yobël fut l'aîné; Sofem fut le second. 'Iyoua'a et Sefat (demeurèrent) à Basân. Leurs frères, selon la descendance paternelle, furent Mika'él, Mousoulom, Sobâbâ, 'Iyorâ'e, Yakân, Bou'a et 'Obed; ils furent sept. Ce furent les fils de</bloco>
+  <notas>Lecture conservée d’après l’impression; plusieurs segments du bloc éthiopien et de l’apparat critique restent difficiles à distinguer en raison du contraste et de la résolution. Les sigles critiques A/P ont été maintenus.</notas>
 </pagina>
